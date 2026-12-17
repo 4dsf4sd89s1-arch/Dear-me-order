@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Dear Me · phone preview</title>
+<style>
+  html,body{margin:0;padding:0;background:#F7F5F0}
+  #stage{width:780px;overflow:hidden}
+  #f{width:390px;border:0;display:block;transform:scale(2);transform-origin:0 0;background:#F7F5F0}
+</style>
+</head>
+<body>
+<div id="stage"><iframe id="f" src="index.html?pv=1" title="phone preview"></iframe></div>
+<script>
+(function(){
+  var mode = new URLSearchParams(location.search).get('mode') || 'main';
+  var f = document.getElementById('f');
+  var stage = document.getElementById('stage');
+  function setVal(d, id, v){
+    var el = d.getElementById(id);
+    el.value = v;
+    el.dispatchEvent(new Event('input', {bubbles:true}));
+  }
+  f.addEventListener('load', function(){
+    var w = f.contentWindow, d = f.contentDocument;
+    w.fetch = function(){ return Promise.resolve({}); };
+    setTimeout(function(){
+      if(mode === 'oil'){
+        d.querySelectorAll('#presetList .preset')[0].click();
+      }
+      if(mode === 'done'){
+        d.querySelectorAll('#presetList .preset')[2].click();
+        setVal(d,'branch','성수점');
+        setVal(d,'name','김지은');
+        setVal(d,'phone','010-2345-6789');
+        setVal(d,'address','서울 성동구 성수일로 10, 3층');
+        setVal(d,'request','포장은 선물용으로 부탁드려요');
+        d.getElementById('consent').click();
+        setTimeout(function(){ d.getElementById('btnSubmit').click(); }, 200);
+      }
+      setTimeout(function(){
+        var h = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+        f.style.height = h + 'px';
+        stage.style.height = (h * 2) + 'px';
+        document.title = 'H=' + h;
+      }, 900);
+    }, 500);
+  });
+})();
+</script>
+</body>
+</html>

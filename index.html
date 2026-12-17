@@ -466,6 +466,11 @@
   function persist(){
     try{ localStorage.setItem(KEY, JSON.stringify(saved)); }catch(e){}
   }
+  function hasSaved(){
+    var d = readSaved();
+    if(!d) return false;
+    return !!(d.branch || d.name || d.phone || d.address);
+  }
   function loadSavedIntoForm(){
     var d = readSaved();
     if(!d) return;
@@ -774,7 +779,7 @@
     $('hero').hidden = false;
     $('main').hidden = false;
     $('bar').hidden = false;
-    $('saveNotice').hidden = !readSaved();
+    $('saveNotice').hidden = !hasSaved();
     $('oilSearch').value = '';
     Array.prototype.forEach.call(grid.children, function(c){ c.classList.remove('hide'); });
     window.scrollTo(0, 0);

@@ -724,6 +724,10 @@
       }).then(function(){
         finish();
       }).catch(function(){
+        if(navigator.sendBeacon && navigator.sendBeacon(formUrl, params)){
+          finish();
+          return;
+        }
         sending = false; btn.disabled = false; btn.textContent = '주문서 보내기';
         toast('전송에 문제가 생겼어요. 잠시 후 다시 눌러 주세요');
       });

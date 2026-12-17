@@ -14,9 +14,11 @@
 <div id="stage"><iframe id="f" src="index.html?pv=1" title="phone preview"></iframe></div>
 <script>
 (function(){
-  var mode = new URLSearchParams(location.search).get('mode') || 'main';
+  var qs = new URLSearchParams(location.search);
+  var mode = qs.get('mode') || 'main';
   var f = document.getElementById('f');
   var stage = document.getElementById('stage');
+  f.src = 'index.html?v=' + (qs.get('v') || '1');
   function setVal(d, id, v){
     var el = d.getElementById(id);
     el.value = v;

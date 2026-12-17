@@ -18,7 +18,8 @@
   var mode = qs.get('mode') || 'main';
   var f = document.getElementById('f');
   var stage = document.getElementById('stage');
-  f.src = 'index.html?v=' + (qs.get('v') || '1');
+  var ver = qs.get('v') || '1';
+  f.src = 'index.html?v=' + ver;
   function setVal(d, id, v){
     var el = d.getElementById(id);
     el.value = v;
@@ -26,6 +27,7 @@
   }
   f.addEventListener('load', function(){
     var w = f.contentWindow, d = f.contentDocument;
+    if(!d || !d.location || String(d.location.search).indexOf('v=' + ver) === -1) return;
     w.fetch = function(){ return Promise.resolve({}); };
     setTimeout(function(){
       if(mode === 'oil'){

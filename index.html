@@ -659,30 +659,23 @@
   /* ===== 8. 제출 ===== */
   var sending = false;
 
-  function buildFormData(){
-    var form = $('gf');
-    form.innerHTML = '';
-    function add(name, value){
-      var input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = name;
-      input.value = value;
-      form.appendChild(input);
-    }
-    add(ENTRY.consent, '위 내용에 동의합니다');
-    add(ENTRY.branch, fields.branch.value.trim());
-    add(ENTRY.name, fields.name.value.trim());
-    add(ENTRY.phone, fields.phone.value.trim());
-    add(ENTRY.address, fields.address.value.trim());
+  function buildFormParams(){
+    var params = new URLSearchParams();
+    params.append(ENTRY.consent, '위 내용에 동의합니다');
+    params.append(ENTRY.branch, fields.branch.value.trim());
+    params.append(ENTRY.name, fields.name.value.trim());
+    params.append(ENTRY.phone, fields.phone.value.trim());
+    params.append(ENTRY.address, fields.address.value.trim());
     Object.keys(picked).map(Number).sort(function(a,b){ return a-b; }).forEach(function(i){
-      add(ENTRY.oils, OILS[i]);
+      params.append(ENTRY.oils, OILS[i]);
     });
-    add(ENTRY.extra, extraFields.extra.value.trim());
-    add(ENTRY.request, extraFields.request.value.trim());
-    add(ENTRY.card, extraFields.card.value.trim());
-    add('fvv', '1');
-    add('pageHistory', PAGE_HISTORY);
-    add('submit', '제출');
+    params.append(ENTRY.extra, extraFields.extra.value.trim());
+    params.append(ENTRY.request, extraFields.request.value.trim());
+    params.append(ENTRY.card, extraFields.card.value.trim());
+    params.append('fvv', '1');
+    params.append('pageHistory', PAGE_HISTORY);
+    params.append('submit', '제출');
+    return params;
   }
 
   function submitOrder(){
@@ -709,9 +702,6 @@
     btn.disabled = true;
     btn.textContent = '보내는 중...';
 
-    buildFormData();
-
-    var frame = $('gfi');
     var done = false;
     function finish(){
       if(done) return;
@@ -721,20 +711,43 @@
       btn.textContent = '주문서 보내기';
       showDone();
     }
-    frame.onload = function(){ setTimeout(finish, 300); };
 
+    var formUrl = $('gf').action;
+    var params = buildFormParams();
+
+    if(window.fetch){
+      fetch(formUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: params.toString()
+      }).then(function(){
+        finish();
+      }).catch(function(){
+        sending = false; btn.disabled = false; btn.textContent = '주문서 보내기';
+        toast('전송에 문제가 생겼어요. 잠시 후 다시 눌러 주세요');
+      });
+      return;
+    }
+
+    var form = $('gf');
+    form.innerHTML = '';
+    params.forEach(function(val, key){
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = val;
+      form.appendChild(input);
+    });
+    $('gfi').onload = function(){ setTimeout(finish, 300); };
     try{
-      $('gf').submit();
+      form.submit();
     }catch(e){
       sending = false; btn.disabled = false; btn.textContent = '주문서 보내기';
       toast('전송에 문제가 생겼어요. 잠시 후 다시 눌러 주세요');
       return;
     }
-
-    // 응답 페이지를 읽을 수 없어도 시간이 지나면 완료 화면으로 넘어간다
-    setTimeout(function(){
-      if(!done){ finish(); }
-    }, 7000);
+    setTimeout(function(){ if(!done){ finish(); } }, 7000);
   }
 
   $('btnSubmit').addEventListener('click', submitOrder);

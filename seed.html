@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>seed</title></head>
+<body>
+<p>최근 주문 내역을 심고 주문서로 이동합니다…</p>
+<script>
+try{
+  localStorage.setItem('dearme_last_order_v1', JSON.stringify({
+    dateStr: '2026.12.17',
+    branch: '성수점',
+    name: '',
+    oils: ['라벤더','페퍼민트','블랙페퍼','로즈마리','로즈우드','클라리세이지','그레이프프루트'],
+    extra: '',
+    request: '',
+    card: '',
+    slipText: '[Dear Me · 디어미 연구소] 주문 접수 완료\n2026.12.17\n\n지점명 · 성수점\n\n오일 구성 · 7종\n 01  라벤더\n 02  페퍼민트\n 03  블랙페퍼\n 04  로즈마리\n 05  로즈우드\n 06  클라리세이지\n 07  그레이프프루트\n\n확인 후 결제 링크를 보내드리겠습니다.\n— Dear Me'
+  }));
+}catch(e){}
+location.replace('./index.html?v=5');
+</script>
+</body>
+</html>

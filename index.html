@@ -292,7 +292,7 @@
     <div class="field" id="f-phone">
       <label for="phone">연락처 <span class="req">*</span></label>
       <input id="phone" type="tel" inputmode="tel" placeholder="010-1234-5678" autocomplete="tel" enterkeyhint="next">
-      <div class="errmsg">010-1234-5678 형식으로 입력해 주세요.</div>
+      <div class="errmsg" id="phoneErr">010-1234-5678 형식으로 입력해 주세요.</div>
     </div>
 
     <div class="field" id="f-address">
@@ -644,8 +644,8 @@
     };
     if(!v.branch){ setFieldError('f-branch', true); errors.push({ id:'sec-info', msg:'지점명을 적어 주세요' }); }
     if(!v.name){ setFieldError('f-name', true); errors.push({ id:'sec-info', msg:'받으시는 분 성함을 적어 주세요' }); }
-    if(!v.phone){ setFieldError('f-phone', true); errors.push({ id:'sec-info', msg:'연락처를 적어 주세요' }); }
-    else if(!PHONE_RE.test(v.phone)){ setFieldError('f-phone', true); errors.push({ id:'sec-info', msg:'연락처 형식을 확인해 주세요' }); }
+    if(!v.phone){ $('phoneErr').textContent = '연락처를 적어 주세요.'; setFieldError('f-phone', true); errors.push({ id:'sec-info', msg:'연락처를 적어 주세요' }); }
+    else if(!PHONE_RE.test(v.phone)){ $('phoneErr').textContent = '010-1234-5678 형식으로 입력해 주세요.'; setFieldError('f-phone', true); errors.push({ id:'sec-info', msg:'연락처 형식을 확인해 주세요' }); }
     if(!v.address){ setFieldError('f-address', true); errors.push({ id:'sec-info', msg:'주소를 적어 주세요' }); }
     if(count() !== SET_SIZE){ errors.push({ id:'sec-oils', msg:'오일을 7가지 골라 주세요' }); }
     if(!$('consent').checked){ setFieldError('f-consent', true); errors.push({ id:'sec-consent', msg:'개인정보 수집·이용에 동의해 주세요' }); }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F5F0">
 <title>Dear Me 주문서 | 디어미 연구소</title>
-<meta name="description" content="디어미 연구소 엔라이팅 7구함 오일 주문서. 한 번 작성하면 배송 정보가 이 휴대폰에 저장되어 다음 주문 때 자동으로 채워집니다.">
+<meta name="description" content="디어미 연구소 엔라이팅 7구함 오일 주문서. 한 번 작성하면 배송 정보가 이 휴대폰에 저장되고, 다음 주문 때는 지난번 오일 7종을 한 번에 담을 수 있습니다.">
 <meta property="og:title" content="Dear Me 주문서 | 디어미 연구소">
 <meta property="og:description" content="34가지 오일 중 7가지를 골라 담는 엔라이팅 7구함 주문서. 한 번 작성하면 다음 주문 때 배송 정보가 자동으로 채워져요.">
 <meta property="og:image" content="https://4dsf4sd89s1-arch.github.io/dearme-order/icon.png">
@@ -92,6 +92,42 @@
   .save-notice button{
     background:transparent;border:1px solid var(--line);color:var(--bronze);
     border-radius:2px;padding:6px 11px;font-size:10.5px;letter-spacing:.1em;white-space:nowrap;
+  }
+
+  /* ---------- recent order ---------- */
+  .recent{
+    margin:24px 0 0;border:1px solid var(--line);background:#FCFBF8;
+    border-radius:2px;padding:20px 18px 18px;
+  }
+  .recent-head{display:flex;align-items:center;gap:8px;margin:0 0 15px}
+  .recent-head .lab{
+    font-family:var(--serif);font-size:10.5px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--bronze);
+  }
+  .recent-head .sep{font-size:11px;line-height:1;color:var(--line);flex:0 0 auto}
+  .recent-head .kr{font-size:10.5px;letter-spacing:.06em;color:var(--bronze-soft)}
+  .recent-meta{
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;
+    margin:0 0 14px;font-size:11.5px;letter-spacing:.01em;color:var(--muted);
+  }
+  .recent-meta .branch{color:var(--espresso-soft);font-weight:600}
+  .recent-meta .date{font-family:var(--serif);font-size:12px;letter-spacing:.08em;color:var(--bronze)}
+  .recent-meta .dot{width:2px;height:2px;border-radius:50%;background:var(--line);flex:0 0 2px;align-self:center}
+  .recent-oils{
+    list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;
+  }
+  .recent-oils li{display:flex;gap:6px;font-size:12.5px;color:var(--espresso-soft);line-height:1.5;word-break:keep-all}
+  .recent-oils b{font-family:var(--serif);font-weight:400;font-size:11px;color:var(--bronze-soft);min-width:15px;flex:0 0 auto}
+  .recent-actions{display:flex;flex-direction:column;gap:7px;margin-top:17px;padding-top:15px;border-top:1px solid var(--line-soft)}
+  .rc-btn{
+    display:block;width:100%;border:0;border-radius:2px;padding:14px 12px;min-height:47px;
+    background:var(--espresso);color:var(--alabaster);font-size:12px;font-weight:500;
+    letter-spacing:.09em;transition:opacity .18s;
+  }
+  .rc-btn:active{opacity:.85}
+  .rc-btn.ghost{
+    background:transparent;border:1px solid var(--line);color:var(--bronze);
+    font-weight:400;font-size:11.5px;letter-spacing:.06em;min-height:44px;
   }
 
   /* ---------- sections ---------- */
@@ -329,6 +365,10 @@
   }
   .save-tip b{color:var(--espresso-soft);font-weight:600}
   .done .actions{display:flex;flex-direction:column;gap:9px}
+  .done .kakao-tip{
+    margin:0 0 2px;font-size:11px;color:var(--bronze-soft);letter-spacing:.01em;
+    line-height:1.75;text-align:center;word-break:keep-all;
+  }
   .btn-primary{
     display:block;text-align:center;text-decoration:none;border:0;border-radius:2px;padding:17px;
     background:var(--espresso);color:var(--alabaster);font-weight:500;font-size:12.5px;letter-spacing:.1em;
@@ -366,6 +406,25 @@
   <div class="save-notice" id="saveNotice" hidden>
     <span class="txt">저장된 정보를 불러왔어요</span>
     <button type="button" id="btnResetInfo">정보 초기화</button>
+  </div>
+
+  <!-- 최근 주문 내역 -->
+  <div class="recent" id="recentCard" hidden>
+    <div class="recent-head">
+      <span class="lab">Recent Order</span>
+      <span class="sep">·</span>
+      <span class="kr">최근 주문 내역</span>
+    </div>
+    <div class="recent-meta">
+      <span class="date" id="recentDate"></span>
+      <span class="dot" id="recentDot"></span>
+      <span class="branch" id="recentBranch"></span>
+    </div>
+    <ol class="recent-oils" id="recentOilList"></ol>
+    <div class="recent-actions">
+      <button class="rc-btn" type="button" id="btnReorder">지난번 오일 7종 그대로 담기</button>
+      <button class="rc-btn ghost" type="button" id="btnRecopy">내역 복사</button>
+    </div>
   </div>
 
   <!-- 1. 주문 정보 -->
@@ -509,6 +568,7 @@
   </div>
 
   <div class="actions">
+    <p class="kakao-tip">카톡 대화방에도 남기시려면 아래 버튼을 눌러 채팅창에 붙여넣기 → 전송해 주세요.</p>
     <button class="btn-primary" type="button" id="btnCopyKakao">📋 주문 내역 복사하고 카톡 채널에 보내기</button>
     <button class="btn-ghost" type="button" id="btnCopyOnly">주문 내역만 다시 복사</button>
     <button class="btn-ghost" type="button" id="btnAgain">주문서 한 장 더 쓰기</button>
@@ -579,7 +639,9 @@
 
   /* ===== 2. 저장 키 ===== */
   var KEY = 'dearme_order_v1';
+  var LAST_KEY = 'dearme_last_order_v1';
   var saved = { branch:'', name:'', phone:'', address:'' };
+  var lastOrder = null;
 
   var $ = function(id){ return document.getElementById(id); };
   var fields = { branch: $('branch'), name: $('name'), phone: $('phone'), address: $('address') };
@@ -626,6 +688,85 @@
       $('saveNotice').hidden = false;
     }
   }
+
+  /* ===== 3-2. 최근 주문 내역 (원클릭 재주문) ===== */
+  function readLastOrder(){
+    try{
+      var raw = localStorage.getItem(LAST_KEY);
+      if(!raw) return null;
+      var d = JSON.parse(raw);
+      if(!d || typeof d !== 'object') return null;
+      if(!Array.isArray(d.oils) || !d.oils.length) return null;
+      return d;
+    }catch(e){ return null; }
+  }
+
+  function renderRecent(){
+    lastOrder = readLastOrder();
+    var card = $('recentCard');
+    if(!lastOrder){ card.hidden = true; return; }
+
+    var dateStr = String(lastOrder.dateStr || '');
+    var branch = String(lastOrder.branch || '');
+    $('recentDate').textContent = dateStr;
+    $('recentDate').hidden = !dateStr;
+    $('recentBranch').textContent = branch;
+    $('recentBranch').hidden = !branch;
+    $('recentDot').hidden = !(dateStr && branch);
+
+    var oils = lastOrder.oils.slice(0, SET_SIZE);
+    $('recentOilList').innerHTML = oils.map(function(n, i){
+      return '<li><b>' + pad2(i + 1) + '</b><span>' + escapeHtml(n) + '</span></li>';
+    }).join('');
+
+    card.hidden = false;
+  }
+
+  function saveLastOrder(rec){
+    try{ localStorage.setItem(LAST_KEY, JSON.stringify(rec)); }catch(e){}
+    renderRecent();
+  }
+
+  /* 지난번 오일 그대로 담기 */
+  $('btnReorder').addEventListener('click', function(){
+    if(!lastOrder) return;
+    var set = {};
+    var n = 0;
+    lastOrder.oils.forEach(function(name){
+      var i = OILS.indexOf(name);
+      if(i !== -1 && !set[i] && n < SET_SIZE){ set[i] = true; n++; }
+    });
+    picked = set;
+    $('oilSearch').value = '';
+    activeFamily = '전체';
+    buildFamilies();
+    renderOils();
+    toast(count() === SET_SIZE ? '지난번 고르신 7종을 담았어요' : '지난번 오일 ' + count() + '종을 담았어요');
+    var target = $('sec-oils');
+    if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  /* 최근 주문 내역 복사 */
+  $('btnRecopy').addEventListener('click', function(){
+    if(!lastOrder) return;
+    var text = lastOrder.slipText;
+    if(!text){
+      text = buildSlipText({
+        dateStr: lastOrder.dateStr || '',
+        branch: lastOrder.branch || '',
+        name: lastOrder.name || '',
+        phone: '',
+        address: '',
+        oils: lastOrder.oils || [],
+        extra: lastOrder.extra || '',
+        request: lastOrder.request || '',
+        card: lastOrder.card || ''
+      });
+    }
+    copyText(text).then(function(){
+      toast('최근 주문 내역이 복사됐어요');
+    });
+  });
 
   /* ===== 4. 자동 저장 (입력할 때마다) ===== */
   function markSaved(){
@@ -1008,6 +1149,29 @@
     return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
   }
 
+  /* 카톡으로 붙여넣을 주문서 텍스트 */
+  function buildSlipText(o){
+    var oils = o.oils || [];
+    var lines = [];
+    lines.push('[Dear Me · 디어미 연구소] 주문 접수 완료');
+    lines.push(o.dateStr || '');
+    lines.push('');
+    lines.push('지점명 · ' + (o.branch || '-'));
+    lines.push('받으시는 분 · ' + (o.name || '-'));
+    lines.push('연락처 · ' + (o.phone || '-'));
+    lines.push('주소 · ' + (o.address || '-'));
+    lines.push('');
+    lines.push('오일 구성 · ' + oils.length + '종');
+    oils.forEach(function(n, i){ lines.push(' ' + pad2(i + 1) + '  ' + n); });
+    [['추가주문', o.extra], ['요청사항', o.request], ['손편지', o.card]].forEach(function(p){
+      if(p[1]) lines.push('', p[0] + ' · ' + p[1]);
+    });
+    lines.push('');
+    lines.push('확인 후 결제 링크를 보내드리겠습니다.');
+    lines.push('— Dear Me');
+    return lines.join('\n');
+  }
+
   function showDone(){
     var list = $('summaryList');
     var oilNames = Object.keys(picked).map(Number).sort(function(a,b){return a-b;}).map(function(i){return OILS[i];});
@@ -1024,26 +1188,29 @@
     if(extraFields.card.value.trim()) rows.push(['손편지', extraFields.card.value.trim()]);
 
     /* 카톡으로 붙여넣을 주문서 */
-    var lines = [];
-    lines.push('[Dear Me · 디어미 연구소] 주문 접수 완료');
-    lines.push(todayString());
-    lines.push('');
-    lines.push('지점명 · ' + (rows[0][1] || '-'));
-    lines.push('받으시는 분 · ' + (rows[1][1] || '-'));
-    lines.push('연락처 · ' + (rows[2][1] || '-'));
-    lines.push('주소 · ' + (rows[3][1] || '-'));
-    lines.push('');
-    lines.push('오일 구성 · ' + oilNames.length + '종');
-    oilNames.forEach(function(n, i){ lines.push(' ' + pad2(i + 1) + '  ' + n); });
-    ['추가주문','요청사항','손편지'].forEach(function(label){
-      var found = null;
-      rows.forEach(function(r){ if(r[0] === label) found = r[1]; });
-      if(found) lines.push('', label + ' · ' + found);
+    lastOrderText = buildSlipText({
+      dateStr: todayString(),
+      branch: rows[0][1],
+      name: rows[1][1],
+      phone: rows[2][1],
+      address: rows[3][1],
+      oils: oilNames,
+      extra: extraFields.extra.value.trim(),
+      request: extraFields.request.value.trim(),
+      card: extraFields.card.value.trim()
     });
-    lines.push('');
-    lines.push('확인 후 결제 링크를 보내드리겠습니다.');
-    lines.push('— Dear Me');
-    lastOrderText = lines.join('\n');
+
+    /* 다음 방문 때 원클릭 재주문할 수 있게 최근 주문 저장 */
+    saveLastOrder({
+      dateStr: todayString(),
+      branch: rows[0][1],
+      name: rows[1][1],
+      oils: oilNames.slice(),
+      extra: extraFields.extra.value.trim(),
+      request: extraFields.request.value.trim(),
+      card: extraFields.card.value.trim(),
+      slipText: lastOrderText
+    });
 
     /* 화면 주문서 */
     list.innerHTML = rows.map(function(r){
@@ -1108,6 +1275,7 @@
 
   /* ===== 시작 ===== */
   loadSavedIntoForm();
+  renderRecent();
   renderOils();
 })();
 </script>

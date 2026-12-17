@@ -394,7 +394,8 @@
   </div>
 
   <div class="actions">
-    <a class="btn-primary" href="http://pf.kakao.com/_xfubDX/chat" target="_blank" rel="noopener">카카오톡 채널 열기</a>
+    <button class="btn-primary" type="button" id="btnCopyKakao">📋 주문 내역 복사하고 카톡 채널에 보내기</button>
+    <button class="btn-ghost" type="button" id="btnCopyOnly">주문 내역만 다시 복사</button>
     <button class="btn-ghost" type="button" id="btnAgain">주문서 한 장 더 쓰기</button>
   </div>
 </section>
@@ -757,18 +758,49 @@
   $('btnSubmit').addEventListener('click', submitOrder);
 
   /* ===== 9. 완료 화면 ===== */
+  var lastOrderText = '';
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).catch(function(){
+        return fallbackCopy(text);
+      });
+    }
+    return fallbackCopy(text);
+  }
+
+  function fallbackCopy(text){
+    return new Promise(function(resolve){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      resolve();
+    });
+  }
+
   function showDone(){
     var list = $('summaryList');
+    var oilsText = Object.keys(picked).map(Number).sort(function(a,b){return a-b;}).map(function(i){return OILS[i];}).join(', ');
     var rows = [
       ['지점명', fields.branch.value.trim()],
       ['받으시는 분', fields.name.value.trim()],
       ['연락처', fields.phone.value.trim()],
       ['주소', fields.address.value.trim()],
-      ['오일', Object.keys(picked).map(Number).sort(function(a,b){return a-b;}).map(function(i){return OILS[i];}).join(', ')]
+      ['오일', oilsText]
     ];
     if(extraFields.extra.value.trim()) rows.push(['추가주문', extraFields.extra.value.trim()]);
     if(extraFields.request.value.trim()) rows.push(['요청사항', extraFields.request.value.trim()]);
     if(extraFields.card.value.trim()) rows.push(['손편지', extraFields.card.value.trim()]);
+
+    lastOrderText = '[Dear Me 주문 완료]\n' + rows.map(function(r){
+      return '- ' + r[0] + ': ' + (r[1] || '-');
+    }).join('\n');
 
     list.innerHTML = rows.map(function(r){
       return '<dt>' + r[0] + '</dt><dd>' + escapeHtml(r[1] || '-') + '</dd>';
@@ -780,6 +812,21 @@
     $('done').hidden = false;
     window.scrollTo(0, 0);
   }
+
+  $('btnCopyKakao').addEventListener('click', function(){
+    copyText(lastOrderText).then(function(){
+      toast('주문 내역이 복사됐어요! 카톡 채팅창에 붙여넣기 해주세요');
+      setTimeout(function(){
+        window.location.href = 'http://pf.kakao.com/_xfubDX/chat';
+      }, 450);
+    });
+  });
+
+  $('btnCopyOnly').addEventListener('click', function(){
+    copyText(lastOrderText).then(function(){
+      toast('주문 내역이 복사됐어요! 카톡 채팅창에 붙여넣기 해주세요');
+    });
+  });
 
   function escapeHtml(s){
     return String(s).replace(/[&<>"']/g, function(c){

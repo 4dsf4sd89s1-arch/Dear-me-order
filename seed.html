@@ -14,7 +14,18 @@
 (function(){
   var y = Number(new URLSearchParams(location.search).get('y') || 0);
   var fr = document.getElementById('fr');
-  function go(){ try{ fr.contentWindow.scrollTo(0, y); }catch(e){} }
+  function go(){
+    try{
+      var d = fr.contentDocument;
+      if(d && !d.getElementById('hide-sb')){
+        var st = d.createElement('style');
+        st.id = 'hide-sb';
+        st.textContent = '::-webkit-scrollbar{display:none!important}html{scrollbar-width:none!important}';
+        d.head.appendChild(st);
+      }
+      fr.contentWindow.scrollTo(0, y);
+    }catch(e){}
+  }
   fr.addEventListener('load', function(){ setTimeout(go, 300); });
   if(document.readyState === 'complete') setTimeout(go, 300);
 })();

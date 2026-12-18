@@ -216,16 +216,77 @@
   .fam button.on{background:var(--espresso);border-color:var(--espresso);color:var(--alabaster)}
   .fam button i{font-style:normal;font-size:9.5px;opacity:.6;letter-spacing:0}
 
-  .search-wrap{position:relative;margin-bottom:18px}
+  .search-wrap{position:relative;margin-bottom:6px}
+  .search-wrap.no-meta{margin-bottom:18px}
   .search-wrap input{
     width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;
-    border-radius:0;padding:8px 26px 10px 1px;font-size:13.5px;outline:none;letter-spacing:.01em;
+    border-radius:0;padding:8px 38px 10px 26px;font-size:13.5px;outline:none;letter-spacing:.01em;
+    -webkit-appearance:none;appearance:none;
   }
+  .search-wrap input::-webkit-search-cancel-button,
+  .search-wrap input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
   .search-wrap input:focus{border-bottom-color:var(--espresso)}
+  .search-wrap input::placeholder{color:#B5ADA2}
   .search-wrap .ico{
-    position:absolute;right:2px;top:50%;transform:translateY(-60%);color:var(--bronze-soft);
-    font-size:13px;pointer-events:none;
+    position:absolute;left:2px;top:50%;transform:translateY(-56%);color:var(--bronze-soft);
+    font-size:14px;pointer-events:none;
   }
+  .search-clear{
+    position:absolute;right:0;top:50%;transform:translateY(-52%);
+    width:28px;height:28px;border:0;border-radius:50%;background:var(--stone-soft);
+    color:var(--bronze);font-size:11px;line-height:1;padding:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .search-clear:active{background:var(--stone)}
+  .search-meta{
+    margin:0 0 14px;font-size:10.5px;letter-spacing:.04em;color:var(--bronze-soft);
+    line-height:1.5;word-break:keep-all;
+  }
+
+  /* ---------- my favorites ---------- */
+  .myfav{margin:0 0 30px}
+  .fav-list{display:flex;flex-direction:column;gap:7px}
+  .fav-item{
+    display:flex;align-items:stretch;border:1px solid var(--line-soft);
+    background:#FCFBF8;border-radius:2px;transition:border-color .18s,background .18s;
+  }
+  .fav-item:active{background:var(--stone-soft)}
+  .fav-apply{
+    display:flex;align-items:center;gap:13px;flex:1;min-width:0;text-align:left;
+    border:0;background:transparent;padding:14px 4px 14px 15px;
+  }
+  .fav-item .ic{font-size:13px;line-height:1;flex:0 0 auto;color:var(--bronze)}
+  .fav-item .info{min-width:0;flex:1}
+  .fav-item .t{
+    display:block;font-family:var(--serif);font-size:14.5px;color:var(--espresso);
+    letter-spacing:.02em;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .fav-item .s{
+    display:block;font-size:10.5px;color:var(--muted);margin-top:4px;letter-spacing:.01em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .fav-item .go2{
+    flex:0 0 auto;font-size:9.5px;letter-spacing:.18em;color:var(--bronze);
+    border-left:1px solid var(--line-soft);padding-left:12px;
+  }
+  .fav-del{
+    flex:0 0 auto;width:40px;border:0;border-left:1px solid var(--line-soft);
+    background:transparent;color:var(--bronze-soft);font-size:12px;line-height:1;
+    display:flex;align-items:center;justify-content:center;padding:0;
+  }
+  .fav-del:active{background:var(--stone-soft);color:var(--warn)}
+  .fav-confirm{
+    display:flex;align-items:center;gap:8px;width:100%;padding:11px 12px 11px 15px;
+    background:#FCFBF8;font-size:11.5px;color:var(--espresso-soft);min-height:54px;
+  }
+  .fav-confirm .q{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fav-confirm .acts{margin-left:auto;display:flex;gap:6px;flex:0 0 auto}
+  .fav-confirm button{
+    border:1px solid var(--line);background:transparent;border-radius:2px;
+    padding:7px 11px;font-size:10.5px;letter-spacing:.04em;white-space:nowrap;
+  }
+  .fav-confirm .ok{border-color:var(--warn);color:var(--warn)}
+  .fav-confirm .no{color:var(--muted)}
 
   .oil-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
   .oil{
@@ -269,6 +330,14 @@
     width:16px;height:16px;border-radius:50%;border:0;background:transparent;color:var(--bronze);
     font-size:10px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;opacity:.7;
   }
+  .fav-save-btn{
+    display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;
+    border:1px dashed var(--bronze-soft);background:transparent;color:var(--bronze);
+    border-radius:2px;padding:13px 12px;font-size:12px;letter-spacing:.05em;min-height:46px;
+    transition:background .18s,border-color .18s,color .18s;
+  }
+  .fav-save-btn:active{background:var(--stone-soft)}
+  .fav-save-btn.saved{border-style:solid;border-color:var(--sage);color:var(--sage);background:var(--sage-bg)}
   .set-note{
     margin:22px 0 0;font-size:11.5px;color:var(--muted);line-height:1.8;
     border-top:1px solid var(--line-soft);padding-top:16px;letter-spacing:.01em;
@@ -310,11 +379,43 @@
   .go:active{opacity:.85}
   .go[disabled]{opacity:.5}
 
+  /* ---------- favorite save modal ---------- */
+  .fav-modal{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+  .fav-modal-back{position:absolute;inset:0;background:rgba(35,31,28,.45)}
+  .fav-modal-card{
+    position:relative;width:100%;max-width:600px;background:var(--alabaster);
+    border-top:1px solid var(--line);border-radius:10px 10px 0 0;
+    padding:24px 22px calc(20px + env(safe-area-inset-bottom));
+    box-shadow:0 -14px 40px rgba(35,31,28,.18);
+    animation:sheetUp .22s ease-out;
+  }
+  @keyframes sheetUp{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+  .fav-modal-card .eyebrow{
+    margin:0 0 8px;font-family:var(--serif);font-size:10px;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--bronze);
+  }
+  .fav-modal-card h3{
+    margin:0 0 8px;font-family:var(--serif);font-size:21px;font-weight:400;
+    color:var(--espresso);letter-spacing:.01em;
+  }
+  .fav-modal-sub{margin:0 0 14px;font-size:11.5px;color:var(--muted);line-height:1.75;word-break:keep-all}
+  .fav-modal-oils{
+    font-size:11.5px;color:var(--espresso-soft);line-height:1.7;background:#FCFBF8;
+    border:1px solid var(--line-soft);border-radius:2px;padding:11px 13px;margin:0 0 18px;
+    word-break:keep-all;
+  }
+  .fav-modal-card .field{margin-bottom:16px}
+  .fav-modal-actions{display:flex;gap:8px;margin-top:4px}
+  .fav-modal-actions button{border-radius:2px;padding:14px 12px;min-height:48px;font-size:12px;letter-spacing:.08em}
+  .fm-cancel{flex:0 0 34%;border:1px solid var(--line);background:transparent;color:var(--bronze);font-weight:400}
+  .fm-save{flex:1;border:0;background:var(--espresso);color:var(--alabaster);font-weight:500}
+  .fm-save:active{opacity:.85}
+
   /* ---------- toast ---------- */
   .toast{
     position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
     background:rgba(35,31,28,.95);color:#F7F5F0;font-size:12px;letter-spacing:.02em;padding:12px 18px;
-    border-radius:2px;max-width:86vw;text-align:center;z-index:60;opacity:0;pointer-events:none;
+    border-radius:2px;max-width:86vw;text-align:center;z-index:80;opacity:0;pointer-events:none;
     transition:opacity .22s, transform .22s;line-height:1.5;
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -378,6 +479,7 @@
     padding:15px;background:transparent;color:var(--bronze);font-weight:400;font-size:11.5px;
     letter-spacing:.06em;width:100%;
   }
+  .btn-ghost.saved{border-color:var(--sage);color:var(--sage);background:var(--sage-bg)}
   .foot{
     text-align:center;font-size:10.5px;color:var(--bronze-soft);letter-spacing:.06em;
     padding:34px 22px 44px;line-height:2;
@@ -388,7 +490,7 @@
     .oil .nm{font-size:13.5px}
     .oil-grid{gap:8px}
   }
-  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
 </style>
 </head>
 <body>
@@ -475,13 +577,20 @@
     <div class="block-label">한 번에 고르기</div>
     <div class="presets" id="presetList"></div>
 
+    <div class="myfav" id="myFavBlock" hidden>
+      <div class="block-label">My Presets · 내 즐겨찾기</div>
+      <div class="fav-list" id="favList"></div>
+    </div>
+
     <div class="block-label">향으로 찾기</div>
     <div class="fam" id="famChips"></div>
 
-    <div class="search-wrap">
-      <input id="oilSearch" type="search" placeholder="오일 이름으로 찾기" autocomplete="off" enterkeyhint="search">
-      <span class="ico">⌕</span>
+    <div class="search-wrap no-meta" id="searchWrap">
+      <input id="oilSearch" type="search" placeholder="오일 이름 · 초성 검색 (ㄹㅂㄷ)" aria-label="오일 이름 또는 초성으로 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <span class="ico" aria-hidden="true">⌕</span>
+      <button type="button" class="search-clear" id="btnSearchClear" aria-label="검색어 지우기" hidden>✕</button>
     </div>
+    <p class="search-meta" id="searchMeta" hidden></p>
 
     <div class="oil-grid" id="oilGrid"></div>
     <p class="oil-empty" id="oilEmpty" hidden>해당하는 오일이 없어요. 다른 향이나 이름으로 찾아보세요.</p>
@@ -492,6 +601,7 @@
         <button type="button" id="btnClearOils">전체 지우기</button>
       </div>
       <div class="chips" id="chips"><span class="empty">아직 고르지 않았어요</span></div>
+      <button type="button" class="fav-save-btn" id="btnSaveFav" hidden>☆ 이 조합 즐겨찾기 저장</button>
     </div>
 
     <p class="set-note">34가지 오일 중 <b>7가지</b>를 골라 주세요. 오일은 1병씩 담깁니다.<br>2세트 이상 필요하시면 맨 아래 <b>요청사항</b>에 적어 주세요.</p>
@@ -570,6 +680,7 @@
   <div class="actions">
     <p class="kakao-tip">카톡 대화방에도 남기시려면 아래 버튼을 눌러 채팅창에 붙여넣기 → 전송해 주세요.</p>
     <button class="btn-primary" type="button" id="btnCopyKakao">📋 주문 내역 복사하고 카톡 채널에 보내기</button>
+    <button class="btn-ghost" type="button" id="btnSaveFavDone">☆ 이 조합 즐겨찾기 저장</button>
     <button class="btn-ghost" type="button" id="btnCopyOnly">주문 내역만 다시 복사</button>
     <button class="btn-ghost" type="button" id="btnAgain">주문서 한 장 더 쓰기</button>
   </div>
@@ -586,6 +697,26 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- 즐겨찾기 조합 이름 입력 -->
+<div class="fav-modal" id="favModal" hidden role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+  <div class="fav-modal-back" id="favModalBack"></div>
+  <div class="fav-modal-card">
+    <p class="eyebrow">My Preset</p>
+    <h3 id="favModalTitle">이 조합을 즐겨찾기에 저장</h3>
+    <p class="fav-modal-sub">7종 조합에 이름을 붙여 두면 다음 주문 때 한 번에 담을 수 있어요. 이 휴대폰에만 저장됩니다.</p>
+    <div class="fav-modal-oils" id="favModalOils"></div>
+    <div class="field" id="f-favname">
+      <label for="favName">조합 이름 <span class="req">*</span></label>
+      <input id="favName" type="text" maxlength="20" placeholder="예: 시그니처 1, 관리용 A" autocomplete="off" enterkeyhint="done">
+      <div class="errmsg" id="favNameErr">조합 이름을 적어 주세요.</div>
+    </div>
+    <div class="fav-modal-actions">
+      <button type="button" class="fm-cancel" id="btnFavCancel">취소</button>
+      <button type="button" class="fm-save" id="btnFavConfirm">저장하기</button>
+    </div>
+  </div>
+</div>
 
 <form id="gf" action="https://docs.google.com/forms/d/e/1FAIpQLSciognKGrowgXpo8ZlQIvtCGd2EhLBGtdzFA5GxD_wo-nAkag/formResponse" method="POST" target="gfi" accept-charset="UTF-8"></form>
 <iframe name="gfi" id="gfi" title="제출"></iframe>
@@ -640,8 +771,13 @@
   /* ===== 2. 저장 키 ===== */
   var KEY = 'dearme_order_v1';
   var LAST_KEY = 'dearme_last_order_v1';
+  var FAV_KEY = 'dearme_favorites_v1';
+  var MAX_FAV = 20;
   var saved = { branch:'', name:'', phone:'', address:'' };
   var lastOrder = null;
+  var favorites = [];
+  var pendingFavDelete = -1;
+  var favModalOils = [];
 
   var $ = function(id){ return document.getElementById(id); };
   var fields = { branch: $('branch'), name: $('name'), phone: $('phone'), address: $('address') };
@@ -879,17 +1015,71 @@
 
   function count(){ return Object.keys(picked).length; }
 
+  /* ===== 5-1. 오일 검색 (일반 부분 일치 + 초성 검색) ===== */
+  var CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  function chosungOf(ch){
+    var code = ch.charCodeAt(0);
+    if(code >= 0xAC00 && code <= 0xD7A3){
+      return CHOSUNG[Math.floor((code - 0xAC00) / 588)];
+    }
+    return ch;
+  }
+  function isJamo(ch){ return ch >= 'ㄱ' && ch <= 'ㅎ'; }
+  function normQuery(s){ return String(s).toLowerCase().replace(/\s+/g, ''); }
+
+  /* 검색어의 한글은 초성으로도 비교한다.
+     예: 'ㄹㅂㄷ' → 라벤더, 'ㅍㅍㅁㅌ' → 페퍼민트, 'ㄹㅈ' → 로즈마리·로즈우드·로즈 앱솔루트, '라벤' → 라벤더 */
+  function oilMatches(name, qNorm){
+    if(!qNorm) return true;
+    var nm = normQuery(name);
+    if(nm.indexOf(qNorm) !== -1) return true;
+    var qChars = qNorm.split('');
+    var nChars = nm.split('');
+    if(qChars.length > nChars.length) return false;
+    for(var s = 0; s <= nChars.length - qChars.length; s++){
+      var ok = true;
+      for(var j = 0; j < qChars.length; j++){
+        var qc = qChars[j], nc = nChars[s + j];
+        if(isJamo(qc)){
+          if(chosungOf(nc) !== qc){ ok = false; break; }
+        } else if(nc !== qc){ ok = false; break; }
+      }
+      if(ok) return true;
+    }
+    return false;
+  }
+
   function applyVisibility(){
-    var q = $('oilSearch').value.trim();
+    var raw = $('oilSearch').value;
+    var q = raw.trim();
+    var qNorm = normQuery(q);
     var shown = 0;
     Array.prototype.forEach.call(grid.children, function(card, i){
       var famOK = activeFamily === '전체' || card.getAttribute('data-fam') === activeFamily;
-      var qOK = !q || OILS[i].indexOf(q) !== -1;
+      var qOK = oilMatches(OILS[i], qNorm);
       var show = famOK && qOK;
       card.classList.toggle('hide', !show);
       if(show) shown++;
     });
+
+    $('btnSearchClear').hidden = !raw;
+
+    var meta = $('searchMeta');
+    if(q){
+      meta.textContent = (activeFamily !== '전체' ? activeFamily + ' · ' : '') + '‘' + q + '’ 검색 결과 ' + shown + '종';
+      meta.hidden = false;
+    } else {
+      meta.hidden = true;
+    }
+    $('searchWrap').classList.toggle('no-meta', meta.hidden);
+
     $('oilEmpty').hidden = shown !== 0;
+    if(shown === 0){
+      var msg = q ? ('‘' + q + '’ 검색 결과가 없어요.') : '해당하는 오일이 없어요.';
+      if(q && activeFamily !== '전체') msg += ' ‘전체’ 향에서 다시 찾아보세요.';
+      else if(q) msg += ' 다른 이름이나 초성(예: ㄹㅂㄷ)으로 찾아보세요.';
+      $('oilEmpty').textContent = msg;
+    }
   }
 
   function renderOils(){
@@ -918,6 +1108,7 @@
     }
     renderChips();
     applyVisibility();
+    updateFavButtons();
   }
 
   function renderChips(){
@@ -971,6 +1162,207 @@
 
   $('oilSearch').addEventListener('input', function(){
     applyVisibility();
+  });
+
+  $('btnSearchClear').addEventListener('click', function(){
+    $('oilSearch').value = '';
+    applyVisibility();
+  });
+
+  /* ===== 5-2. 내 즐겨찾기 조합 (dearme_favorites_v1) ===== */
+  function readFavorites(){
+    try{
+      var raw = localStorage.getItem(FAV_KEY);
+      if(!raw) return [];
+      var arr = JSON.parse(raw);
+      if(!Array.isArray(arr)) return [];
+      var out = [];
+      arr.forEach(function(f){
+        if(!f || typeof f !== 'object') return;
+        var name = String(f.name || '').trim().slice(0, 20);
+        if(!name || !Array.isArray(f.oils)) return;
+        var seen = {}, uniq = [];
+        f.oils.forEach(function(n){
+          if(typeof n === 'string' && OILS.indexOf(n) !== -1 && !seen[n]){ seen[n] = 1; uniq.push(n); }
+        });
+        if(uniq.length !== SET_SIZE) return;
+        out.push({ name: name, oils: uniq, at: String(f.at || '') });
+      });
+      return out;
+    }catch(e){ return []; }
+  }
+  function persistFavorites(){
+    try{ localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); }catch(e){}
+  }
+  function favoriteSummary(oils){
+    var head = oils.slice(0, 3).join(' · ');
+    return head + (oils.length > 3 ? ' 외 ' + (oils.length - 3) + '종' : '');
+  }
+  function renderFavorites(){
+    var block = $('myFavBlock');
+    var box = $('favList');
+    if(!favorites.length){
+      block.hidden = true;
+      box.innerHTML = '';
+      pendingFavDelete = -1;
+      return;
+    }
+    block.hidden = false;
+    box.innerHTML = '';
+    favorites.forEach(function(f, idx){
+      var item = document.createElement('div');
+      item.className = 'fav-item';
+      if(idx === pendingFavDelete){
+        item.innerHTML =
+          '<div class="fav-confirm">' +
+            '<span class="q">‘' + escapeHtml(f.name) + '’ 삭제할까요?</span>' +
+            '<span class="acts">' +
+              '<button type="button" class="ok" data-act="del-yes">삭제</button>' +
+              '<button type="button" class="no" data-act="del-no">취소</button>' +
+            '</span>' +
+          '</div>';
+      } else {
+        item.innerHTML =
+          '<button type="button" class="fav-apply" data-act="apply" aria-label="' + escapeHtml(f.name) + ' 즐겨찾기 7종 담기">' +
+            '<span class="ic">★</span>' +
+            '<span class="info">' +
+              '<span class="t">' + escapeHtml(f.name) + '</span>' +
+              '<span class="s">' + escapeHtml(favoriteSummary(f.oils)) + '</span>' +
+            '</span>' +
+            '<span class="go2">담기</span>' +
+          '</button>' +
+          '<button type="button" class="fav-del" data-act="del" aria-label="' + escapeHtml(f.name) + ' 삭제">✕</button>';
+      }
+      box.appendChild(item);
+    });
+  }
+  function favIndexOf(el){
+    return Array.prototype.indexOf.call($('favList').children, el);
+  }
+  function applyFavorite(f){
+    var set = {}, n = 0;
+    f.oils.forEach(function(name){
+      var i = OILS.indexOf(name);
+      if(i !== -1 && !set[i] && n < SET_SIZE){ set[i] = true; n++; }
+    });
+    picked = set;
+    pendingFavDelete = -1;
+    renderOils();
+    toast('‘' + f.name + '’ 7종을 담았어요');
+    var target = $('sec-oils');
+    if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  $('favList').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    var act = btn.getAttribute('data-act');
+    var item = btn.closest('.fav-item');
+    var idx = item ? favIndexOf(item) : -1;
+    if(act === 'apply'){
+      if(favorites[idx]) applyFavorite(favorites[idx]);
+    } else if(act === 'del'){
+      if(idx !== -1){ pendingFavDelete = idx; renderFavorites(); }
+    } else if(act === 'del-yes'){
+      var f = favorites[idx];
+      if(f){
+        favorites.splice(idx, 1);
+        persistFavorites();
+        toast('‘' + f.name + '’ 즐겨찾기를 삭제했어요');
+      }
+      pendingFavDelete = -1;
+      renderFavorites();
+      updateFavButtons();
+    } else if(act === 'del-no'){
+      pendingFavDelete = -1;
+      renderFavorites();
+    }
+  });
+
+  function currentOilNames(){
+    return Object.keys(picked).map(Number).sort(function(a,b){ return a-b; }).map(function(i){ return OILS[i]; });
+  }
+  function sameOilSet(a, b){
+    if(!a || !b || a.length !== b.length) return false;
+    var sa = a.slice().sort(), sb = b.slice().sort();
+    for(var i = 0; i < sa.length; i++){ if(sa[i] !== sb[i]) return false; }
+    return true;
+  }
+  function findFavoriteByOils(names){
+    for(var i = 0; i < favorites.length; i++){
+      if(sameOilSet(favorites[i].oils, names)) return favorites[i];
+    }
+    return null;
+  }
+  function updateFavButtons(){
+    var full = count() === SET_SIZE;
+    var match = full ? findFavoriteByOils(currentOilNames()) : null;
+    var label = match
+      ? ('★ 즐겨찾기 ‘' + match.name + '’ 저장됨 · 이름 바꾸기')
+      : '☆ 이 조합 즐겨찾기 저장';
+    var a = $('btnSaveFav');
+    a.hidden = !full;
+    a.classList.toggle('saved', !!match);
+    a.textContent = label;
+    var b = $('btnSaveFavDone');
+    b.classList.toggle('saved', !!match);
+    b.textContent = label;
+  }
+  function openFavModal(){
+    var names = currentOilNames();
+    if(names.length !== SET_SIZE){
+      toast('오일 7종을 모두 고른 뒤 저장할 수 있어요');
+      return;
+    }
+    favModalOils = names.slice();
+    var match = findFavoriteByOils(names);
+    $('favModalOils').textContent = names.join(' · ');
+    $('favName').value = match ? match.name : '';
+    setFieldError('f-favname', false);
+    $('favModalTitle').textContent = match ? '이름을 바꿔 저장할까요?' : '이 조합을 즐겨찾기에 저장';
+    $('btnFavConfirm').textContent = match ? '덮어 저장' : '저장하기';
+    $('favModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ try{ $('favName').focus(); }catch(e){} }, 80);
+  }
+  function closeFavModal(){
+    $('favModal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function confirmFavSave(){
+    var inp = $('favName');
+    var name = inp.value.trim().replace(/\s+/g, ' ');
+    if(!name){
+      $('favNameErr').textContent = '조합 이름을 적어 주세요.';
+      setFieldError('f-favname', true);
+      try{ inp.focus(); }catch(e){}
+      return;
+    }
+    if(name.length > 20) name = name.slice(0, 20);
+    var existing = -1;
+    for(var i = 0; i < favorites.length; i++){ if(favorites[i].name === name){ existing = i; break; } }
+    if(existing === -1 && favorites.length >= MAX_FAV){
+      toast('즐겨찾기는 ' + MAX_FAV + '개까지 저장할 수 있어요');
+      return;
+    }
+    var rec = { name: name, oils: favModalOils.slice(), at: new Date().toISOString() };
+    if(existing !== -1) favorites[existing] = rec; else favorites.push(rec);
+    persistFavorites();
+    renderFavorites();
+    updateFavButtons();
+    closeFavModal();
+    toast('‘' + name + '’ 조합을 즐겨찾기에 저장했어요');
+  }
+  $('btnSaveFav').addEventListener('click', openFavModal);
+  $('btnSaveFavDone').addEventListener('click', openFavModal);
+  $('btnFavCancel').addEventListener('click', closeFavModal);
+  $('btnFavConfirm').addEventListener('click', confirmFavSave);
+  $('favModalBack').addEventListener('click', closeFavModal);
+  $('favName').addEventListener('input', function(){
+    setFieldError('f-favname', false);
+  });
+  $('favName').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); confirmFavSave(); }
+    else if(e.key === 'Escape'){ closeFavModal(); }
   });
 
   /* ===== 6. 토스트 ===== */
@@ -1228,6 +1620,7 @@
     $('hero').hidden = true;
     $('bar').hidden = true;
     $('done').hidden = false;
+    updateFavButtons();
     window.scrollTo(0, 0);
   }
 
@@ -1276,6 +1669,8 @@
   /* ===== 시작 ===== */
   loadSavedIntoForm();
   renderRecent();
+  favorites = readFavorites();
+  renderFavorites();
   renderOils();
 })();
 </script>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Dear me v9 preview</title>
+<style>
+  html,body{margin:0;padding:0;background:#F7F5F0}
+  iframe{width:390px;height:844px;border:0;display:block;margin:0}
+  #out{position:fixed;left:400px;top:0;font:12px monospace;white-space:pre-wrap;width:560px;margin:0;padding:6px}
+</style>
+</head>
+<body>
+<iframe id="fr" title="phone preview"></iframe>
+<pre id="out"></pre>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var stage = qs.get('s') || '1';
+  var out = document.getElementById('out');
+  function log(s){ out.textContent += s + '\n'; }
+
+  var LAST = {
+    dateStr: '2026.12.18',
+    branch: '성수점',
+    name: '테스트 고객',
+    phone: '010-1234-5678',
+    address: '서울 성동구 연무장길 12 101동 1203호',
+    oils: ['라벤더','베르가못','로즈마리','시더우드','프랑킨센스','일랑일랑','제라늄'],
+    extra: '[세트 추가] 동일 7종 ×1세트\n[오일 추가] 라벤더 2병\n[상품 추가] 공병 2개, 정제수 1개, 우드 트레이 1개',
+    request: '지난번 요청사항(전송되면 안 됨)',
+    card: '지난번 손편지(전송되면 안 됨)',
+    slipText: 'seed'
+  };
+  if(stage === '4'){
+    localStorage.setItem('dearme_last_order_v1', JSON.stringify(LAST));
+  } else {
+    localStorage.removeItem('dearme_last_order_v1');
+  }
+  localStorage.removeItem('dearme_order_v1');
+  localStorage.removeItem('dearme_favorites_v1');
+
+  var fr = document.getElementById('fr');
+  function ready(){
+    var d = fr.contentDocument;
+    return d && d.getElementById('goodsList') && d.getElementById('goodsList').children.length === 6
+      && d.getElementById('oilGrid') && d.getElementById('oilGrid').children.length === 34;
+  }
+  function clickPlus(d, key){
+    d.querySelector('#goodsList .g-row[data-key="' + key + '"] [data-act="plus"]').click();
+  }
+  function selectGoodsAndCustom(d, w){
+    d.getElementById('btnCustomGoodsToggle').click();
+    log('toggle: form hidden=' + d.getElementById('customGoodsForm').hidden + ' btn=' + JSON.stringify(d.getElementById('btnCustomGoodsToggle').textContent));
+    d.getElementById('customGoodsName').value = '우드 트레이';
+    d.getElementById('btnAddCustomGoods').click();
+    log('after custom add: input=' + JSON.stringify(d.getElementById('customGoodsName').value) + ' rows=' + d.getElementById('customGoodsList').children.length + ' toast=' + JSON.stringify(d.getElementById('toast').textContent));
+    clickPlus(d, 'bottle'); clickPlus(d, 'bottle');
+    clickPlus(d, 'water');
+    clickPlus(d, 'postcard'); // 세트 단위 확인용 (나중에 뺌)
+    log('postcard val=' + JSON.stringify(d.querySelector('#goodsList .g-row[data-key="postcard"] .st-val').textContent));
+    // 엽서는 빼고 최종 상태는 공병2, 정제수1, 우드트레이1
+    d.querySelector('#goodsList .g-row[data-key="postcard"] [data-act="minus"]').click();
+    log('postcard after minus=' + JSON.stringify(d.querySelector('#goodsList .g-row[data-key="postcard"] .st-val').textContent));
+  }
+  function fillInfo(d, w){
+    var vals = { branch:'성수점', name:'테스트 고객', phone:'010-1234-5678', address:'서울 성동구 연무장길 12 101동 1203호' };
+    Object.keys(vals).forEach(function(k){
+      var el = d.getElementById(k);
+      el.value = vals[k];
+      el.dispatchEvent(new w.Event('input', { bubbles:true }));
+    });
+    d.getElementById('consent').checked = true;
+    d.getElementById('consent').dispatchEvent(new w.Event('change', { bubbles:true }));
+    d.querySelector('#presetList .preset').click();
+    log('picked cnt=' + d.getElementById('cntTop').textContent);
+  }
+  function installFetchHook(w){
+    var cap = { url:'', body:'' };
+    window.__cap = cap;
+    w.fetch = function(url, opts){
+      cap.url = String(url);
+      cap.body = String((opts && opts.body) || '');
+      return Promise.resolve({ ok:true, status:200 });
+    };
+    return cap;
+  }
+  function dumpPayload(cap){
+    var p = new URLSearchParams(cap.body);
+    var keys = {};
+    p.forEach(function(v, k){ (keys[k] = keys[k] || []).push(v); });
+    log('CAP_URL ' + cap.url);
+    log('CAP_EXTRA ' + JSON.stringify(keys['entry.1095613069']));
+    log('CAP ' + JSON.stringify(keys));
+  }
+
+  function run(){
+    if(!ready()){ setTimeout(run, 150); return; }
+    var w = fr.contentWindow, d = fr.contentDocument;
+    if(!d.getElementById('hide-sb')){
+      var st = d.createElement('style');
+      st.id = 'hide-sb';
+      st.textContent = '::-webkit-scrollbar{display:none!important}html{scrollbar-width:none!important}';
+      d.head.appendChild(st);
+    }
+    w.scrollTo(0, 0);
+
+    if(stage === '1'){
+      selectGoodsAndCustom(d, w);
+      log('chips=' + d.getElementById('goodsChips').textContent);
+      log('rows: ' + Array.prototype.map.call(d.querySelectorAll('#goodsList .g-row'), function(r){
+        return r.getAttribute('data-key') + '=' + r.querySelector('.st-val').textContent;
+      }).join(' | '));
+      log('custom rows: ' + Array.prototype.map.call(d.querySelectorAll('#customGoodsList .g-row'), function(r){
+        return r.querySelector('.set-ttl').textContent + '=' + r.querySelector('.st-val').textContent;
+      }).join(' | '));
+      setTimeout(function(){
+        var blk = d.getElementById('extraGoodsBlock');
+        var top = blk.getBoundingClientRect().top + w.scrollY - 18;
+        w.scrollTo(0, top);
+        log('scrollY=' + Math.round(w.scrollY) + ' blockTop=' + Math.round(blk.getBoundingClientRect().top) + ' blockBottom=' + Math.round(blk.getBoundingClientRect().bottom));
+      }, 250);
+      return;
+    }
+
+    if(stage === '2'){
+      selectGoodsAndCustom(d, w);
+      fillInfo(d, w);
+      var cap = installFetchHook(w);
+      d.getElementById('btnSubmit').click();
+      setTimeout(function(){
+        dumpPayload(cap);
+        log('done hidden=' + d.getElementById('done').hidden + ' main hidden=' + d.getElementById('main').hidden + ' bar hidden=' + d.getElementById('bar').hidden);
+        log('slip=' + d.getElementById('summaryList').textContent);
+        var lo = JSON.parse(w.localStorage.getItem('dearme_last_order_v1'));
+        log('lastOrder.extra=' + JSON.stringify(lo.extra));
+        log('slipText=' + JSON.stringify(lo.slipText));
+        w.scrollTo(0, 0);
+      }, 500);
+      return;
+    }
+
+    if(stage === '3'){
+      selectGoodsAndCustom(d, w);
+      fillInfo(d, w);
+      var cap3 = installFetchHook(w);
+      d.getElementById('btnSubmit').click();
+      setTimeout(function(){
+        log('before again: rows=' + d.getElementById('goodsList').children.length + ' custom=' + d.getElementById('customGoodsList').children.length + ' chips=' + JSON.stringify(d.getElementById('goodsChips').textContent));
+        d.getElementById('btnAgain').click();
+        setTimeout(function(){
+          log('after again: done hidden=' + d.getElementById('done').hidden + ' main hidden=' + d.getElementById('main').hidden + ' bar hidden=' + d.getElementById('bar').hidden);
+          log('after again rows: ' + Array.prototype.map.call(d.querySelectorAll('#goodsList .g-row'), function(r){
+            return r.getAttribute('data-key') + '=' + r.querySelector('.st-val').textContent + '/' + r.querySelector('.st-val').className;
+          }).join(' | '));
+          log('after again custom list hidden=' + d.getElementById('customGoodsList').hidden + ' children=' + d.getElementById('customGoodsList').children.length);
+          log('after again chips=' + JSON.stringify(d.getElementById('goodsChips').textContent));
+          log('after again form hidden=' + d.getElementById('customGoodsForm').hidden + ' input=' + JSON.stringify(d.getElementById('customGoodsName').value) + ' toggle=' + JSON.stringify(d.getElementById('btnCustomGoodsToggle').textContent));
+          log('after again oil cnt=' + d.getElementById('cntTop').textContent + ' extra=' + JSON.stringify(d.getElementById('extra').value));
+          // 제출 텍스트에 상품 추가가 남아있지 않은지: 다시 오일+정보 채워서 제출
+          var cap = installFetchHook(w);
+          fillInfo(d, w);
+          d.getElementById('btnSubmit').click();
+          setTimeout(function(){
+            log('second submit CAP_EXTRA=' + JSON.stringify(new URLSearchParams(cap.body).getAll('entry.1095613069')));
+            w.scrollTo(0, 0);
+          }, 400);
+        }, 300);
+      }, 450);
+      return;
+    }
+
+    if(stage === '4'){
+      log('recent hidden=' + d.getElementById('recentCard').hidden + ' text=' + d.getElementById('recentCard').textContent);
+      d.getElementById('btnQuickOrder').click();
+      setTimeout(function(){
+        log('sheet hidden=' + d.getElementById('quickSheet').hidden);
+        log('qsExtraWrap hidden=' + d.getElementById('qsExtraWrap').hidden + ' text=' + JSON.stringify(d.getElementById('qsExtraText').textContent));
+        var cap = installFetchHook(w);
+        d.getElementById('btnQuickGo').click();
+        setTimeout(function(){
+          dumpPayload(cap);
+          log('done hidden=' + d.getElementById('done').hidden + ' slip=' + d.getElementById('summaryList').textContent);
+          w.scrollTo(0, 0);
+        }, 450);
+      }, 350);
+      return;
+    }
+
+    if(stage === '5'){
+      selectGoodsAndCustom(d, w);
+      var chipBox = d.getElementById('goodsChips');
+      log('initial chips=' + chipBox.textContent);
+      // 칩에서 공병 +1 → 3
+      chipBox.querySelector('.gchip[data-key="bottle"] [data-act="plus"]').click();
+      log('after chip plus bottle: ' + d.querySelector('#goodsList .g-row[data-key="bottle"] .st-val').textContent);
+      // 행에서 공병 −2 → 1
+      var bm = d.querySelectorAll('#goodsList .g-row[data-key="bottle"] [data-act="minus"]');
+      bm[0].click(); bm[0].click();
+      log('after row minus x2 bottle: ' + d.querySelector('#goodsList .g-row[data-key="bottle"] .st-val').textContent);
+      // 칩에서 우드 트레이 − → 0, 행 유지
+      chipBox.querySelector('.gchip[data-cid] [data-act="minus"]').click();
+      log('after chip minus custom: chip=' + JSON.stringify(chipBox.textContent) + ' rowVal=' + JSON.stringify(d.querySelector('#customGoodsList .st-val').textContent));
+      // 직접 추가 행의 + → 2
+      d.querySelector('#customGoodsList .g-row [data-act="plus"]').click();
+      log('after custom row plus: ' + JSON.stringify(d.querySelector('#customGoodsList .st-val').textContent));
+      // 직접 추가 ✕ 삭제
+      d.querySelector('#customGoodsList .g-rm').click();
+      log('after custom remove: custom hidden=' + d.getElementById('customGoodsList').hidden + ' children=' + d.getElementById('customGoodsList').children.length + ' chips=' + chipBox.textContent);
+      // 중복 이름 추가 → 수량 증가
+      d.getElementById('btnCustomGoodsToggle').click();
+      d.getElementById('customGoodsName').value = '정제수';
+      d.getElementById('btnAddCustomGoods').click();
+      log('dup add 정제수: water=' + d.querySelector('#goodsList .g-row[data-key="water"] .st-val').textContent + ' toast=' + JSON.stringify(d.getElementById('toast').textContent));
+      d.getElementById('customGoodsName').value = '우드 트레이';
+      d.getElementById('btnAddCustomGoods').click();
+      d.getElementById('customGoodsName').value = '우드 트레이';
+      d.getElementById('btnAddCustomGoods').click();
+      log('custom twice: val=' + JSON.stringify(d.querySelector('#customGoodsList .st-val').textContent) + ' chips=' + chipBox.textContent);
+      // 최대 20 제한
+      d.getElementById('customGoodsName').value = '미스트병';
+      d.getElementById('btnAddCustomGoods').click();
+      for(var k = 0; k < 21; k++){ d.querySelector('#customGoodsList .g-row:last-child [data-act="plus"]').click(); }
+      log('cap 20: ' + JSON.stringify(d.querySelector('#customGoodsList .g-row:last-child .st-val').textContent) + ' toast=' + JSON.stringify(d.getElementById('toast').textContent));
+      // 전체 비우기
+      d.getElementById('btnClearGoods').click();
+      log('after clear: chips=' + JSON.stringify(chipBox.textContent) + ' customHidden=' + d.getElementById('customGoodsList').hidden + ' bottle=' + d.querySelector('#goodsList .g-row[data-key="bottle"] .st-val').textContent + ' toast=' + JSON.stringify(d.getElementById('toast').textContent));
+      // 기타 메모는 유지되는지
+      d.getElementById('extra').value = '선물 포장 부탁드려요';
+      clickPlus(d, 'bottle');
+      log('extramemo kept=' + JSON.stringify(d.getElementById('extra').value));
+      renderReady = true;
+      return;
+    }
+  }
+  var renderReady = false;
+
+  fr.addEventListener('load', function(){ setTimeout(run, 400); });
+  fr.src = './?v=9';
+})();
+</script>
+</body>
+</html>

@@ -1068,7 +1068,8 @@
     if(res.ok) return true;
     var d = await res.json().catch(function(){ return {}; });
     if(res.status === 400 && /does not exist/i.test(d.message || '')) return false;
-    if(res.status === 401 || res.status === 403) throw makeErr('로그인 세션이 만료되었어요.', 'SESSION_EXPIRED');
+    if(res.status === 401) throw makeErr('로그인 세션이 만료되었어요.', 'SESSION_EXPIRED');
+    if(res.status === 403) throw makeErr((d && d.message) ? ('권한 오류: ' + d.message) : '조회 권한(403)이 없어요. DB 권한(GRANT/RLS)과 로그인 이메일을 확인해 주세요.', 'FORBIDDEN');
     return true;
   }
 
@@ -1424,7 +1425,8 @@
         renderBanner();
         throw makeErr('DB에 ' + (m ? m[1] : '관리자') + ' 컬럼이 아직 없어요. 안내된 SQL을 실행한 뒤 새로고침 해 주세요.', 'NO_COLUMN');
       }
-      if(res.status === 401 || res.status === 403) throw makeErr('로그인 세션이 만료되었어요.', 'SESSION_EXPIRED');
+      if(res.status === 401) throw makeErr('로그인 세션이 만료되었어요.', 'SESSION_EXPIRED');
+      if(res.status === 403) throw makeErr((data && data.message) ? ('수정 권한 오류: ' + data.message) : '수정 권한(403)이 없어요. DB 권한(GRANT/RLS)과 로그인 이메일을 확인해 주세요.', 'FORBIDDEN');
       throw makeErr('저장하지 못했어요' + (data && data.message ? ' (' + data.message + ')' : ''));
     }
     if(!Array.isArray(data) || !data.length){

@@ -124,17 +124,25 @@
   }
   .recent-oils li{display:flex;gap:6px;font-size:12.5px;color:var(--espresso-soft);line-height:1.5;word-break:keep-all}
   .recent-oils b{font-family:var(--serif);font-weight:400;font-size:11px;color:var(--bronze-soft);min-width:15px;flex:0 0 auto}
-  .recent-actions{display:flex;flex-direction:column;gap:7px;margin-top:17px;padding-top:15px;border-top:1px solid var(--line-soft)}
+  .recent-actions{display:flex;flex-direction:column;gap:8px;margin-top:17px;padding-top:15px;border-top:1px solid var(--line-soft)}
   .rc-btn{
     display:block;width:100%;border:0;border-radius:2px;padding:14px 12px;min-height:47px;
     background:var(--espresso);color:var(--alabaster);font-size:12px;font-weight:500;
     letter-spacing:.09em;transition:opacity .18s;
   }
   .rc-btn:active{opacity:.85}
+  .rc-btn.quick{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:55px;padding:16px 12px;font-size:13.5px;font-weight:600;letter-spacing:.05em;
+    background:var(--espresso);box-shadow:0 8px 22px rgba(35,31,28,.18);
+  }
+  .rc-btn.quick .zap{font-size:16px;line-height:1}
+  .rc-sub-actions{display:flex;gap:7px}
   .rc-btn.ghost{
     background:transparent;border:1px solid var(--line);color:var(--bronze);
     font-weight:400;font-size:11.5px;letter-spacing:.06em;min-height:44px;
   }
+  .rc-sub-actions .rc-btn.ghost{flex:1;min-width:0;padding:11px 6px;font-size:11px;letter-spacing:.02em;min-height:42px;white-space:nowrap}
 
   /* ---------- sections ---------- */
   .sec{padding:38px 0 34px;border-top:1px solid var(--line-soft)}
@@ -466,11 +474,11 @@
     animation:sheetUp .22s ease-out;
   }
   @keyframes sheetUp{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
-  .fav-modal-card .eyebrow{
+  .fav-modal-card .eyebrow,.quick-sheet-card .eyebrow{
     margin:0 0 8px;font-family:var(--serif);font-size:10px;letter-spacing:.34em;
     text-transform:uppercase;color:var(--bronze);
   }
-  .fav-modal-card h3{
+  .fav-modal-card h3,.quick-sheet-card h3{
     margin:0 0 8px;font-family:var(--serif);font-size:21px;font-weight:400;
     color:var(--espresso);letter-spacing:.01em;
   }
@@ -486,6 +494,43 @@
   .fm-cancel{flex:0 0 34%;border:1px solid var(--line);background:transparent;color:var(--bronze);font-weight:400}
   .fm-save{flex:1;border:0;background:var(--espresso);color:var(--alabaster);font-weight:500}
   .fm-save:active{opacity:.85}
+
+  /* ---------- quick reorder sheet (v8) ---------- */
+  .quick-sheet{position:fixed;inset:0;z-index:75;display:flex;align-items:flex-end;justify-content:center}
+  .quick-sheet-back{position:absolute;inset:0;background:rgba(35,31,28,.5)}
+  .quick-sheet-card{
+    position:relative;width:100%;max-width:600px;max-height:88vh;overflow-y:auto;
+    background:var(--alabaster);border-top:1px solid var(--line);border-radius:14px 14px 0 0;
+    padding:22px 22px calc(18px + env(safe-area-inset-bottom));
+    box-shadow:0 -14px 40px rgba(35,31,28,.24);
+    animation:sheetUp .22s ease-out;
+  }
+  .quick-sheet-card h3{margin-bottom:5px;font-size:20px}
+  .qs-sub{margin:0 0 14px;font-size:11.5px;color:var(--muted);line-height:1.7;letter-spacing:0;word-break:keep-all}
+  .qs-summary{
+    margin:0 0 13px;padding:12px 14px;background:#FCFBF8;border:1px solid var(--line-soft);border-radius:2px;
+    display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:12px;line-height:1.55;
+  }
+  .qs-summary dt{color:var(--bronze);font-size:10.5px;letter-spacing:.08em;white-space:nowrap;padding-top:2px}
+  .qs-summary dd{margin:0;color:var(--espresso);word-break:keep-all;overflow-wrap:anywhere}
+  .qs-block{margin:0 0 13px}
+  .qs-lab{
+    font-size:10px;letter-spacing:.2em;color:var(--bronze);text-transform:uppercase;margin:0 0 7px;
+  }
+  .qs-oils{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+  .qs-oils li{display:flex;gap:6px;font-size:12px;color:var(--espresso);line-height:1.5;word-break:keep-all}
+  .qs-oils b{font-family:var(--serif);font-weight:400;font-size:10.5px;color:var(--bronze-soft);min-width:15px;flex:0 0 auto}
+  .qs-extra{
+    padding:10px 13px;background:#FCFBF8;border:1px solid var(--line-soft);border-radius:2px;
+    font-size:11.5px;color:var(--espresso-soft);line-height:1.65;white-space:pre-line;word-break:keep-all;
+  }
+  .qs-consent{margin:0 0 14px;font-size:10.5px;color:var(--muted);line-height:1.6;letter-spacing:0}
+  .qs-actions{display:flex;gap:8px}
+  .qs-actions button{border-radius:2px;min-height:52px;font-size:12.5px;letter-spacing:.06em;transition:opacity .18s}
+  .qs-cancel{flex:0 0 30%;border:1px solid var(--line);background:transparent;color:var(--bronze);font-weight:400}
+  .qs-go{flex:1;border:0;background:var(--espresso);color:var(--alabaster);font-weight:600}
+  .qs-go:active{opacity:.85}
+  .qs-go[disabled]{opacity:.55}
 
   /* ---------- toast ---------- */
   .toast{
@@ -601,8 +646,11 @@
     </div>
     <ol class="recent-oils" id="recentOilList"></ol>
     <div class="recent-actions">
-      <button class="rc-btn" type="button" id="btnReorder">지난번 오일 7종 그대로 담기</button>
-      <button class="rc-btn ghost" type="button" id="btnRecopy">내역 복사</button>
+      <button class="rc-btn quick" type="button" id="btnQuickOrder"><span class="zap">⚡</span> <span>지난번 그대로 바로 주문</span></button>
+      <div class="rc-sub-actions">
+        <button class="rc-btn ghost" type="button" id="btnReorder">오일 7종만 다시 담기</button>
+        <button class="rc-btn ghost" type="button" id="btnRecopy">내역 복사</button>
+      </div>
     </div>
   </div>
 
@@ -814,6 +862,30 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- ⚡ 단골 3초 바로 주문 확인 시트 (v8) -->
+<div class="quick-sheet" id="quickSheet" hidden role="dialog" aria-modal="true" aria-labelledby="qsTitle">
+  <div class="quick-sheet-back" id="quickSheetBack"></div>
+  <div class="quick-sheet-card">
+    <p class="eyebrow">Quick Reorder</p>
+    <h3 id="qsTitle">⚡ 지난번 그대로 주문할까요?</h3>
+    <p class="qs-sub">아래 내용 그대로 바로 접수됩니다. 수정하려면 취소를 누르고 고쳐 주세요.</p>
+    <dl class="qs-summary" id="qsSummary"></dl>
+    <div class="qs-block">
+      <div class="qs-lab">오일 7종</div>
+      <ol class="qs-oils" id="qsOils"></ol>
+    </div>
+    <div class="qs-block" id="qsExtraWrap" hidden>
+      <div class="qs-lab">추가주문</div>
+      <div class="qs-extra" id="qsExtraText"></div>
+    </div>
+    <p class="qs-consent">제출 시 개인정보 수집·이용에 동의한 것으로 처리됩니다.</p>
+    <div class="qs-actions">
+      <button type="button" class="qs-cancel" id="btnQuickCancel">취소</button>
+      <button type="button" class="qs-go" id="btnQuickGo">이대로 주문 접수하기</button>
+    </div>
+  </div>
+</div>
+
 <!-- 즐겨찾기 조합 이름 입력 -->
 <div class="fav-modal" id="favModal" hidden role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
   <div class="fav-modal-back" id="favModalBack"></div>
@@ -954,6 +1026,15 @@
       var d = JSON.parse(raw);
       if(!d || typeof d !== 'object') return null;
       if(!Array.isArray(d.oils) || !d.oils.length) return null;
+      /* v8: v5~v7 기록에는 연락처·주소가 없어 저장된 배송 정보에서 채워 넣는다 */
+      var s = readSaved();
+      var patched = false;
+      if(s){
+        ['branch','name','phone','address'].forEach(function(k){
+          if(!String(d[k] || '').trim() && String(s[k] || '').trim()){ d[k] = s[k]; patched = true; }
+        });
+      }
+      if(patched){ try{ localStorage.setItem(LAST_KEY, JSON.stringify(d)); }catch(e){} }
       return d;
     }catch(e){ return null; }
   }
@@ -1023,6 +1104,144 @@
     copyText(text).then(function(){
       toast('최근 주문 내역이 복사됐어요');
     });
+  });
+
+  /* ===== 3-3. ⚡ 단골 3초 바로 주문 (v8) ===== */
+  var pendingQuick = null;
+
+  function quickOrderData(){
+    if(!lastOrder) return null;
+    var oils = [], seen = {};
+    (lastOrder.oils || []).forEach(function(name){
+      if(OILS.indexOf(name) !== -1 && !seen[name] && oils.length < SET_SIZE){ seen[name] = 1; oils.push(name); }
+    });
+    return {
+      branch: String(lastOrder.branch || '').trim(),
+      name: String(lastOrder.name || '').trim(),
+      phone: String(lastOrder.phone || '').trim(),
+      address: String(lastOrder.address || '').trim(),
+      oils: oils,
+      extra: String(lastOrder.extra || '').trim()
+    };
+  }
+
+  /* 지난 주문 값을 폼에 채운다 (수정해서 주문하고 싶을 때 이어 쓸 수 있게) */
+  function fillFromLastOrder(q, keepMessages){
+    Object.keys(fields).forEach(function(k){
+      if(q[k]) fields[k].value = q[k];
+    });
+    saved = {
+      branch: fields.branch.value.trim(),
+      name: fields.name.value.trim(),
+      phone: fields.phone.value.trim(),
+      address: fields.address.value.trim()
+    };
+    persist();
+    if(!keepMessages){
+      extraFields.extra.value = '';
+      extraFields.request.value = '';
+      extraFields.card.value = '';
+    }
+    extraSets = 0;
+    extraOils = {};
+    var set = {};
+    q.oils.forEach(function(name){
+      var i = OILS.indexOf(name);
+      if(i !== -1) set[i] = true;
+    });
+    picked = set;
+    $('oilSearch').value = '';
+    activeFamily = '전체';
+    buildFamilies();
+    renderOils();
+  }
+
+  function quickMissing(q){
+    if(!q.branch) return { field:'f-branch', focus:'branch', msg:'지점명을 확인해 주세요' };
+    if(!q.name) return { field:'f-name', focus:'name', msg:'받으시는 분 성함을 확인해 주세요' };
+    if(!q.phone) return { field:'f-phone', focus:'phone', msg:'연락처를 확인해 주세요', phoneErr:'연락처를 적어 주세요.' };
+    if(!PHONE_RE.test(q.phone)) return { field:'f-phone', focus:'phone', msg:'연락처 형식을 확인해 주세요', phoneErr:'010-1234-5678 형식으로 입력해 주세요.' };
+    if(!q.address) return { field:'f-address', focus:'address', msg:'주소를 확인해 주세요' };
+    if(q.oils.length !== SET_SIZE) return { field:'sec-oils', focus:'', msg:'오일 7종을 다시 골라 주세요' };
+    return null;
+  }
+
+  function showQuickMissing(q, miss){
+    fillFromLastOrder(q, true);
+    if(miss.phoneErr) $('phoneErr').textContent = miss.phoneErr;
+    if(miss.field.indexOf('f-') === 0) setFieldError(miss.field, true);
+    var target = $(miss.field);
+    if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+    if(miss.focus){
+      try{ fields[miss.focus].focus({ preventScroll:true }); }catch(e){}
+    }
+    toast(miss.msg);
+  }
+
+  function renderQuickSheet(q){
+    var rows = [
+      ['지점명', q.branch],
+      ['받으시는 분', q.name],
+      ['연락처', q.phone],
+      ['배송 주소', q.address]
+    ];
+    $('qsSummary').innerHTML = rows.map(function(r){
+      return '<dt>' + r[0] + '</dt><dd>' + escapeHtml(r[1]) + '</dd>';
+    }).join('');
+    $('qsOils').innerHTML = q.oils.map(function(n, i){
+      return '<li><b>' + pad2(i + 1) + '</b><span>' + escapeHtml(n) + '</span></li>';
+    }).join('');
+    if(q.extra){
+      $('qsExtraWrap').hidden = false;
+      $('qsExtraText').textContent = q.extra;
+    } else {
+      $('qsExtraWrap').hidden = true;
+      $('qsExtraText').textContent = '';
+    }
+  }
+
+  function openQuickSheet(q){
+    pendingQuick = q;
+    renderQuickSheet(q);
+    var go = $('btnQuickGo');
+    go.disabled = false;
+    go.textContent = '이대로 주문 접수하기';
+    $('quickSheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ try{ go.focus({ preventScroll:true }); }catch(e){} }, 80);
+  }
+
+  function closeQuickSheet(){
+    if($('quickSheet').hidden) return;
+    $('quickSheet').hidden = true;
+    pendingQuick = null;
+    document.body.style.overflow = '';
+  }
+
+  $('btnQuickOrder').addEventListener('click', function(){
+    if(!lastOrder) return;
+    var q = quickOrderData();
+    var miss = quickMissing(q);
+    if(miss){ showQuickMissing(q, miss); return; }
+    openQuickSheet(q);
+  });
+
+  $('btnQuickCancel').addEventListener('click', closeQuickSheet);
+  $('quickSheetBack').addEventListener('click', closeQuickSheet);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !$('quickSheet').hidden) closeQuickSheet();
+  });
+
+  $('btnQuickGo').addEventListener('click', function(){
+    if(sending || !pendingQuick) return;
+    var q = pendingQuick;
+    var miss = quickMissing(q);
+    if(miss){ closeQuickSheet(); showQuickMissing(q, miss); return; }
+    fillFromLastOrder(q, false);
+    quickExtraOverride = q.extra;
+    $('btnQuickGo').disabled = true;
+    $('btnQuickGo').textContent = '접수 중...';
+    sendOrder();
   });
 
   /* ===== 4. 자동 저장 (입력할 때마다) ===== */
@@ -1718,6 +1937,7 @@
 
   /* ===== 8. 제출 ===== */
   var sending = false;
+  var quickExtraOverride = null;   // v8: 바로 주문은 지난 주문의 추가주문 텍스트를 그대로 전송
 
   function buildFormParams(){
     var params = new URLSearchParams();
@@ -1729,7 +1949,7 @@
     Object.keys(picked).map(Number).sort(function(a,b){ return a-b; }).forEach(function(i){
       params.append(ENTRY.oils, OILS[i]);
     });
-    params.append(ENTRY.extra, buildExtraText());
+    params.append(ENTRY.extra, quickExtraOverride !== null ? quickExtraOverride : buildExtraText());
     params.append(ENTRY.request, extraFields.request.value.trim());
     params.append(ENTRY.card, extraFields.card.value.trim());
     params.append('fvv', '1');
@@ -1738,25 +1958,16 @@
     return params;
   }
 
-  function submitOrder(){
+  function resetSendButtons(){
+    var btn = $('btnSubmit');
+    btn.disabled = false;
+    btn.textContent = '주문서 보내기';
+    var go = $('btnQuickGo');
+    if(go){ go.disabled = false; go.textContent = '이대로 주문 접수하기'; }
+  }
+
+  function sendOrder(){
     if(sending) return;
-    var errors = validate();
-    if(errors.length){
-      var target = $(errors[0].id);
-      if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
-      toast(errors[0].msg);
-      return;
-    }
-
-    // 배송 정보는 보내기 직전에 한 번 더 저장
-    saved = {
-      branch: fields.branch.value.trim(),
-      name: fields.name.value.trim(),
-      phone: fields.phone.value.trim(),
-      address: fields.address.value.trim()
-    };
-    persist();
-
     sending = true;
     var btn = $('btnSubmit');
     btn.disabled = true;
@@ -1767,9 +1978,15 @@
       if(done) return;
       done = true;
       sending = false;
-      btn.disabled = false;
-      btn.textContent = '주문서 보내기';
+      resetSendButtons();
+      closeQuickSheet();
       showDone();
+    }
+    function fail(){
+      if(done) return;
+      sending = false;
+      resetSendButtons();
+      toast('전송에 문제가 생겼어요. 잠시 후 다시 눌러 주세요');
     }
 
     var formUrl = $('gf').action;
@@ -1788,8 +2005,7 @@
           finish();
           return;
         }
-        sending = false; btn.disabled = false; btn.textContent = '주문서 보내기';
-        toast('전송에 문제가 생겼어요. 잠시 후 다시 눌러 주세요');
+        fail();
       });
       return;
     }
@@ -1807,11 +2023,33 @@
     try{
       form.submit();
     }catch(e){
-      sending = false; btn.disabled = false; btn.textContent = '주문서 보내기';
-      toast('전송에 문제가 생겼어요. 잠시 후 다시 눌러 주세요');
+      fail();
       return;
     }
     setTimeout(function(){ if(!done){ finish(); } }, 7000);
+  }
+
+  function submitOrder(){
+    if(sending) return;
+    quickExtraOverride = null;
+    var errors = validate();
+    if(errors.length){
+      var target = $(errors[0].id);
+      if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+      toast(errors[0].msg);
+      return;
+    }
+
+    // 배송 정보는 보내기 직전에 한 번 더 저장
+    saved = {
+      branch: fields.branch.value.trim(),
+      name: fields.name.value.trim(),
+      phone: fields.phone.value.trim(),
+      address: fields.address.value.trim()
+    };
+    persist();
+
+    sendOrder();
   }
 
   $('btnSubmit').addEventListener('click', submitOrder);
@@ -1876,7 +2114,7 @@
     var list = $('summaryList');
     var oilNames = Object.keys(picked).map(Number).sort(function(a,b){return a-b;}).map(function(i){return OILS[i];});
     var oilsText = oilNames.join(', ');
-    var extraText = buildExtraText();
+    var extraText = quickExtraOverride !== null ? quickExtraOverride : buildExtraText();
     var rows = [
       ['지점명', fields.branch.value.trim()],
       ['받으시는 분', fields.name.value.trim()],
@@ -1906,6 +2144,8 @@
       dateStr: todayString(),
       branch: rows[0][1],
       name: rows[1][1],
+      phone: rows[2][1],
+      address: rows[3][1],
       oils: oilNames.slice(),
       extra: extraText,
       request: extraFields.request.value.trim(),
@@ -1964,6 +2204,7 @@
     extraSets = 0;
     extraOils = {};
     extraShowAll = false;
+    quickExtraOverride = null;
     Object.keys(extraFields).forEach(function(k){ extraFields[k].value = ''; });
     $('extraOilSearch').value = '';
     $('consent').checked = false;

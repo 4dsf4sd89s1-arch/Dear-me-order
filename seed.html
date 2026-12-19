@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Dear me v10 preview</title>
+<style>
+  html,body{margin:0;padding:0;background:#F7F5F0}
+  iframe{width:390px;height:844px;border:0;display:block;margin:0}
+  #out{position:fixed;left:400px;top:0;font:12px monospace;white-space:pre-wrap;width:560px;margin:0;padding:6px}
+</style>
+</head>
+<body>
+<iframe id="fr" title="phone preview"></iframe>
+<pre id="out"></pre>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var stage = qs.get('s') || '1';
+  var out = document.getElementById('out');
+  function log(s){ out.textContent += s + '\n'; }
+
+  var LAST = {
+    dateStr: '2026.12.18',
+    branch: '성수점',
+    name: '단골 고객',
+    phone: '010-2222-3333',
+    address: '서울 성동구 성수이로 10 2층',
+    oils: ['라벤더','베르가못','로즈마리','시더우드','프랑킨센스','일랑일랑','제라늄'],
+    extra: '[세트 추가] 동일 7종 ×1세트\n[상품 추가] 공병 2개',
+    request: '지난번 요청사항(전송되면 안 됨)',
+    card: '지난번 손편지(전송되면 안 됨)',
+    slipText: 'seed'
+  };
+  try{
+    localStorage.removeItem('dearme_order_v1');
+    localStorage.removeItem('dearme_favorites_v1');
+    if(stage === '2'){ localStorage.setItem('dearme_last_order_v1', JSON.stringify(LAST)); }
+    else { localStorage.removeItem('dearme_last_order_v1'); }
+  }catch(e){}
+
+  var fr = document.getElementById('fr');
+  function ready(){
+    var d = fr.contentDocument;
+    return d && d.getElementById('goodsList') && d.getElementById('goodsList').children.length === 6
+      && d.getElementById('oilGrid') && d.getElementById('oilGrid').children.length === 34;
+  }
+  function clickPlus(d, key){
+    d.querySelector('#goodsList .g-row[data-key="' + key + '"] [data-act="plus"]').click();
+  }
+  function selectGoods(d){
+    clickPlus(d, 'bottle'); clickPlus(d, 'bottle');
+    clickPlus(d, 'water');
+    d.getElementById('btnCustomGoodsToggle').click();
+    d.getElementById('customGoodsName').value = '우드 트레이';
+    d.getElementById('btnAddCustomGoods').click();
+    log('goods chips=' + d.getElementById('goodsChips').textContent);
+  }
+  function fillInfo(d, w){
+    var vals = { branch:'성수점', name:'테스트 고객', phone:'010-1234-5678', address:'서울 성동구 연무장길 12 101동 1203호' };
+    Object.keys(vals).forEach(function(k){
+      var el = d.getElementById(k);
+      el.value = vals[k];
+      el.dispatchEvent(new w.Event('input', { bubbles:true }));
+    });
+    d.getElementById('extra').value = '선물 포장 부탁드려요';
+    d.getElementById('extra').dispatchEvent(new w.Event('input', { bubbles:true }));
+    d.getElementById('request').value = '내일 오전 배송 희망';
+    d.getElementById('request').dispatchEvent(new w.Event('input', { bubbles:true }));
+    d.getElementById('card').value = '고맙습니다';
+    d.getElementById('card').dispatchEvent(new w.Event('input', { bubbles:true }));
+    d.getElementById('consent').click();
+    d.querySelector('#presetList .preset').click();
+    log('picked cnt=' + d.getElementById('cntTop').textContent + ' consent=' + d.getElementById('consent').checked);
+  }
+  function installFetchHook(w, mode){
+    var cap = { calls: [], mode: mode || 'ok' };
+    w.fetch = function(url, opts){
+      var isSupa = String(url).indexOf('supabase.co') !== -1;
+      var rec = {
+        url: String(url),
+        method: (opts && opts.method) || 'GET',
+        headers: (opts && opts.headers) || {},
+        body: String((opts && opts.body) || ''),
+        keepalive: !!(opts && opts.keepalive),
+        mode: (opts && opts.mode) || ''
+      };
+      cap.calls.push(rec);
+      if(cap.mode === 'gf-fail' && !isSupa){ return Promise.reject(new Error('simulated google failure')); }
+      if(cap.mode === 'supa-fail' && isSupa){ return Promise.reject(new Error('simulated supabase failure')); }
+      if(cap.mode === 'both-fail'){ return Promise.reject(new Error('simulated failure')); }
+      return Promise.resolve({ ok:true, status: isSupa ? 201 : 200, text: function(){ return Promise.resolve(''); } });
+    };
+    return cap;
+  }
+  function dumpCapture(cap){
+    cap.calls.forEach(function(c, idx){
+      var isSupa = c.url.indexOf('supabase.co') !== -1;
+      log('CALL#' + idx + (isSupa ? ' SUPABASE' : ' GOOGLEFORM'));
+      log('  url=' + c.url);
+      log('  method=' + c.method + ' keepalive=' + c.keepalive + ' mode=' + c.mode);
+      if(isSupa){
+        log('  headers=' + JSON.stringify(c.headers));
+        log('  supabase_body_raw=' + c.body);
+        try{
+          var j = JSON.parse(c.body);
+          log('  SUPA branch=' + JSON.stringify(j.branch));
+          log('  SUPA recipient_name=' + JSON.stringify(j.recipient_name));
+          log('  SUPA phone=' + JSON.stringify(j.phone));
+          log('  SUPA address=' + JSON.stringify(j.address));
+          log('  SUPA oils=' + JSON.stringify(j.oils) + ' len=' + (j.oils || []).length);
+          log('  SUPA extra_order=' + JSON.stringify(j.extra_order));
+          log('  SUPA request_note=' + JSON.stringify(j.request_note));
+          log('  SUPA card_message=' + JSON.stringify(j.card_message));
+          log('  SUPA source=' + JSON.stringify(j.source));
+        }catch(e){ log('  JSON parse error ' + e); }
+      } else {
+        var p = new URLSearchParams(c.body);
+        var keys = {};
+        p.forEach(function(v, k){ (keys[k] = keys[k] || []).push(v); });
+        log('  GF payload=' + JSON.stringify(keys));
+      }
+    });
+  }
+  function hideSb(d){
+    if(!d.getElementById('hide-sb')){
+      var st = d.createElement('style');
+      st.id = 'hide-sb';
+      st.textContent = '::-webkit-scrollbar{display:none!important}html{scrollbar-width:none!important}';
+      d.head.appendChild(st);
+    }
+  }
+  function state(d){
+    return 'done.hidden=' + d.getElementById('done').hidden + ' main.hidden=' + d.getElementById('main').hidden + ' bar.hidden=' + d.getElementById('bar').hidden + ' toast=' + JSON.stringify(d.getElementById('toast').textContent);
+  }
+
+  function run(){
+    if(!ready()){ setTimeout(run, 150); return; }
+    var w = fr.contentWindow, d = fr.contentDocument;
+    hideSb(d);
+    w.scrollTo(0, 0);
+
+    if(stage === '1'){
+      selectGoods(d);
+      fillInfo(d, w);
+      var cap = installFetchHook(w, 'ok');
+      d.getElementById('btnSubmit').click();
+      setTimeout(function(){
+        log('=== STAGE1 normal submit (both ok) ===');
+        log('state: ' + state(d));
+        log('calls=' + cap.calls.length);
+        dumpCapture(cap);
+        log('slip=' + d.getElementById('summaryList').textContent);
+        try{
+          var lo = JSON.parse(w.localStorage.getItem('dearme_last_order_v1'));
+          log('lastOrder.extra=' + JSON.stringify(lo && lo.extra));
+          log('lastOrder.oils=' + JSON.stringify(lo && lo.oils));
+        }catch(e){ log('lastOrder read err ' + e); }
+        w.scrollTo(0, 0);
+        document.title = 'V10-STAGE1-READY';
+      }, 700);
+      return;
+    }
+
+    if(stage === '2'){
+      log('=== STAGE2 quick reorder ===');
+      log('recent.hidden=' + d.getElementById('recentCard').hidden + ' recentText=' + JSON.stringify(d.getElementById('recentCard').textContent.replace(/\s+/g,' ').trim()));
+      d.getElementById('btnQuickOrder').click();
+      setTimeout(function(){
+        log('quickSheet.hidden=' + d.getElementById('quickSheet').hidden + ' qsExtra=' + JSON.stringify(d.getElementById('qsExtraText').textContent));
+        var cap = installFetchHook(w, 'ok');
+        d.getElementById('btnQuickGo').click();
+        setTimeout(function(){
+          log('state: ' + state(d));
+          log('calls=' + cap.calls.length);
+          dumpCapture(cap);
+          log('slip=' + d.getElementById('summaryList').textContent);
+          w.scrollTo(0, 0);
+          document.title = 'V10-STAGE2-READY';
+        }, 700);
+      }, 350);
+      return;
+    }
+
+    if(stage === '3' || stage === '4' || stage === '5'){
+      var mode = stage === '3' ? 'gf-fail' : (stage === '4' ? 'supa-fail' : 'both-fail');
+      log('=== STAGE' + stage + ' resilience mode=' + mode + ' ===');
+      var beaconStubbed = false;
+      if(mode === 'gf-fail' || mode === 'both-fail'){
+        try{
+          Object.defineProperty(w.navigator, 'sendBeacon', { value: function(){ return false; }, configurable: true });
+          beaconStubbed = (w.navigator.sendBeacon.toString().indexOf('return false') !== -1);
+        }catch(e){ log('beacon override err ' + e); }
+        log('sendBeacon stubbed=' + beaconStubbed + ' fn=' + String(w.navigator.sendBeacon).slice(0, 60));
+      }
+      selectGoods(d);
+      fillInfo(d, w);
+      var capX = installFetchHook(w, mode);
+      d.getElementById('btnSubmit').click();
+      setTimeout(function(){
+        log('state: ' + state(d));
+        log('calls=' + capX.calls.length + ' urls=' + JSON.stringify(capX.calls.map(function(c){ return c.url.indexOf('supabase.co') !== -1 ? 'SUPABASE' : 'GOOGLEFORM'; })));
+        if(mode === 'gf-fail' || mode === 'supa-fail'){
+          var supaOkCall = capX.calls.filter(function(c){ return c.url.indexOf('supabase.co') !== -1; })[0];
+          if(supaOkCall){ try{ log('supa.source=' + JSON.parse(supaOkCall.body).source); }catch(e){} }
+        }
+        w.scrollTo(0, 0);
+        document.title = 'V10-STAGE' + stage + '-READY';
+      }, 900);
+      return;
+    }
+  }
+  fr.addEventListener('load', function(){ setTimeout(run, 400); });
+  fr.src = './?v=10';
+})();
+</script>
+</body>
+</html>

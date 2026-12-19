@@ -9,8 +9,9 @@
 (function(){
   var ORDERS = [{&quot;id&quot;: &quot;11111111-1111-1111-1111-111111111111&quot;, &quot;created_at&quot;: &quot;2026-12-19T06:30:00+00:00&quot;, &quot;branch&quot;: &quot;성수점&quot;, &quot;recipient_name&quot;: &quot;김일경&quot;, &quot;phone&quot;: &quot;010-7197-2799&quot;, &quot;address&quot;: &quot;서울 성동구 뚝섬로 3길 6&quot;, &quot;oils&quot;: [&quot;라벤더&quot;, &quot;카모마일저먼&quot;, &quot;샌달우드&quot;, &quot;프랑킨센스&quot;, &quot;일랑일랑&quot;, &quot;마조람&quot;, &quot;베티버&quot;], &quot;extra_order&quot;: &quot;[세트 추가] 동일 7종 ×1세트\n[상품 추가] 공병 2개, 향기별 엽서 1세트&quot;, &quot;request_note&quot;: &quot;내일 오전 배송 희망&quot;, &quot;card_message&quot;: &quot;고맙습니다&quot;, &quot;source&quot;: &quot;web&quot;, &quot;status&quot;: &quot;신규&quot;, &quot;memo&quot;: null}, {&quot;id&quot;: &quot;22222222-2222-2222-2222-222222222222&quot;, &quot;created_at&quot;: &quot;2026-12-19T03:10:00+00:00&quot;, &quot;branch&quot;: &quot;서초점&quot;, &quot;recipient_name&quot;: &quot;이세영&quot;, &quot;phone&quot;: &quot;010-2222-3333&quot;, &quot;address&quot;: &quot;서울 서초구 서초대로 1&quot;, &quot;oils&quot;: [&quot;페퍼민트&quot;, &quot;로즈마리&quot;, &quot;레몬&quot;, &quot;유칼립투스&quot;, &quot;베르가못&quot;, &quot;스피어민트&quot;, &quot;클라리세이지&quot;], &quot;extra_order&quot;: &quot;[오일 추가] 라벤더 2병\n[상품 추가] 공병 5개, 정제수 1개, 우드 트레이 1개\n[기타] 선물 포장 부탁드려요&quot;, &quot;request_note&quot;: null, &quot;card_message&quot;: null, &quot;source&quot;: &quot;quick_reorder&quot;, &quot;status&quot;: &quot;결제요청&quot;, &quot;memo&quot;: null}, {&quot;id&quot;: &quot;33333333-3333-3333-3333-333333333333&quot;, &quot;created_at&quot;: &quot;2026-12-18T09:00:00+00:00&quot;, &quot;branch&quot;: &quot;성수점&quot;, &quot;recipient_name&quot;: &quot;박하&quot;, &quot;phone&quot;: &quot;010-5555-6666&quot;, &quot;address&quot;: &quot;부산 해운대구 센텀로 1&quot;, &quot;oils&quot;: [&quot;그레이프프루트&quot;, &quot;만다린&quot;, &quot;라임&quot;, &quot;레몬그라스&quot;, &quot;제라늄&quot;, &quot;로즈마리&quot;, &quot;라벤더&quot;], &quot;extra_order&quot;: null, &quot;request_note&quot;: null, &quot;card_message&quot;: &quot;행복하세요&quot;, &quot;source&quot;: &quot;web&quot;, &quot;status&quot;: &quot;결제완료&quot;, &quot;memo&quot;: &quot;결제 링크 발송함&quot;}, {&quot;id&quot;: &quot;44444444-4444-4444-4444-444444444444&quot;, &quot;created_at&quot;: &quot;2026-12-17T11:45:00+00:00&quot;, &quot;branch&quot;: &quot;서초점&quot;, &quot;recipient_name&quot;: &quot;최유&quot;, &quot;phone&quot;: &quot;010-7777-8888&quot;, &quot;address&quot;: &quot;서울 강남구 테헤란로 1&quot;, &quot;oils&quot;: [&quot;라벤더&quot;, &quot;페퍼민트&quot;, &quot;블랙페퍼&quot;, &quot;로즈마리&quot;, &quot;로즈우드&quot;, &quot;패출리&quot;, &quot;클라리세이지&quot;], &quot;extra_order&quot;: null, &quot;request_note&quot;: &quot;문 앞에 놓아 주세요&quot;, &quot;card_message&quot;: null, &quot;source&quot;: &quot;web&quot;, &quot;status&quot;: &quot;발송완료&quot;, &quot;memo&quot;: &quot;CJ 1234-5678-9012&quot;}];
   var missing = /[?&amp;]missing=1/.test(location.search);
+  var expire = /[?&amp;]expire=1/.test(location.search);
   var log = [];
-  window.__mock = { orders: ORDERS, log: log, setMissing: function(v){ missing = !!v; }, getMissing: function(){ return missing; } };
+  window.__mock = { orders: ORDERS, log: log, setMissing: function(v){ missing = !!v; }, getMissing: function(){ return missing; }, getExpire: function(){ return expire; } };
   function json(body, status){
     return Promise.resolve(new Response(JSON.stringify(body), { status: status || 200, headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; } }));
   }
@@ -27,9 +28,13 @@
       return json({ access_token:&#x27;mock-access&#x27;, refresh_token:&#x27;mock-refresh&#x27;, token_type:&#x27;bearer&#x27;, expires_in:3600, expires_at: Math.floor(Date.now()/1000)+3600, user:{ id:&#x27;u-1&#x27;, email:b.email } });
     }
     if(url.indexOf(&#x27;/auth/v1/token?grant_type=refresh_token&#x27;) !== -1){
+      if(expire) return json({ error:&#x27;invalid_grant&#x27;, error_description:&#x27;Invalid Refresh Token&#x27; }, 400);
       return json({ access_token:&#x27;mock-access-2&#x27;, refresh_token:&#x27;mock-refresh-2&#x27;, expires_in:3600, expires_at: Math.floor(Date.now()/1000)+3600, user:{ id:&#x27;u-1&#x27;, email:&#x27;admin@test.local&#x27; } });
     }
-    if(url.indexOf(&#x27;/auth/v1/user&#x27;) !== -1){ return json({ id:&#x27;u-1&#x27;, email:&#x27;admin@test.local&#x27; }); }
+    if(url.indexOf(&#x27;/auth/v1/user&#x27;) !== -1){
+      if(expire) return json({ message:&#x27;invalid JWT: token is expired&#x27; }, 401);
+      return json({ id:&#x27;u-1&#x27;, email:&#x27;admin@test.local&#x27; });
+    }
     if(url.indexOf(&#x27;/auth/v1/logout&#x27;) !== -1){ return json({}); }
     if(url.indexOf(&#x27;/rest/v1/orders?select=status&amp;limit=0&#x27;) !== -1){
       if(missing) return json({ code:&#x27;42703&#x27;, message:&#x27;column orders.status does not exist&#x27; }, 400);
@@ -40,6 +45,7 @@
       return json([]);
     }
     if(url.indexOf(&#x27;/rest/v1/orders?select=*&#x27;) !== -1){
+      if(expire) return json({ message:&#x27;JWT expired&#x27; }, 401);
       var rows = ORDERS.map(function(o){ return Object.assign({}, o); });
       if(missing) rows.forEach(function(r){ delete r.status; delete r.memo; });
       return json(rows);

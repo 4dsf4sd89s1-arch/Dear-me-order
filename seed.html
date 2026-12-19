@@ -31,8 +31,16 @@
   var out = document.getElementById('out');
   function log(s){ out.textContent += s + '\n'; }
   if(stage === 4){ delete LAST.phone; }
+  if(stage === 6){
+    // v7 기록: 연락처·주소 없이 저장된 경우 + 저장된 배송 정보(dearme_order_v1)에서 보완되는지
+    delete LAST.phone; delete LAST.address; delete LAST.name; delete LAST.branch;
+    localStorage.setItem('dearme_order_v1', JSON.stringify({
+      branch: '서초점', name: '기존 고객', phone: '010-2222-3333', address: '서울 서초구 서초대로 1 2층'
+    }));
+  } else {
+    localStorage.removeItem('dearme_order_v1');
+  }
   localStorage.setItem('dearme_last_order_v1', JSON.stringify(LAST));
-  localStorage.removeItem('dearme_order_v1');
   localStorage.removeItem('dearme_favorites_v1');
   var fr = document.getElementById('fr');
   function ready(){
@@ -56,7 +64,7 @@
       log('recentCard top=' + Math.round(d.getElementById('recentCard').getBoundingClientRect().top) + ' bottom=' + Math.round(d.getElementById('recentCard').getBoundingClientRect().bottom));
       return;
     }
-    if(stage === 2 || stage === 3 || stage === 5){
+    if(stage === 2 || stage === 3 || stage === 5 || stage === 6){
       log('recentCard top=' + Math.round(d.getElementById('recentCard').getBoundingClientRect().top));
       d.getElementById('btnQuickOrder').click();
       setTimeout(function(){
@@ -66,6 +74,10 @@
         log('sheet oils=' + d.getElementById('qsOils').textContent);
         log('sheet extra hidden=' + d.getElementById('qsExtraWrap').hidden + ' text=' + JSON.stringify(d.getElementById('qsExtraText').textContent));
         log('consent=' + d.querySelector('.qs-consent').textContent);
+        if(stage === 6){
+          log('migrated lastOrder=' + w.localStorage.getItem('dearme_last_order_v1'));
+          log('form branch=' + JSON.stringify(d.getElementById('branch').value) + ' phone=' + JSON.stringify(d.getElementById('phone').value));
+        }
         if(stage === 3){
           var cap = { url:'', body:'' };
           window.__cap = cap;

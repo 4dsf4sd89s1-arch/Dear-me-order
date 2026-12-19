@@ -428,6 +428,37 @@
   .extra-more:active{background:var(--stone-soft)}
   .slip dd.multiline{white-space:pre-line}
 
+  /* ---------- extra goods (v9) ---------- */
+  .goods-list{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+  .goods-list + .extra-more{margin-top:10px}
+  .g-row{min-height:56px;padding:10px 10px 10px 14px}
+  .g-row .st-val{min-width:50px}
+  .g-rm{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    color:var(--bronze);font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;
+    padding:0;transition:transform .12s;
+  }
+  .g-rm:active{transform:scale(.94)}
+  .g-custom-tag{
+    display:inline-block;font-size:9px;letter-spacing:.12em;color:var(--bronze);
+    border:1px solid var(--line);border-radius:2px;padding:1px 5px;margin-left:5px;
+    vertical-align:1px;white-space:nowrap;font-family:var(--sans);
+  }
+  .goods-form{display:flex;gap:7px;margin-top:9px}
+  .goods-form input{
+    flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:2px;
+    padding:11px 12px;font-size:13.5px;outline:none;letter-spacing:0;
+  }
+  .goods-form input:focus{border-color:var(--espresso)}
+  .goods-form input::placeholder{color:#B5ADA2}
+  .goods-form button{
+    flex:0 0 auto;border:0;border-radius:2px;background:var(--espresso);color:var(--alabaster);
+    padding:0 18px;min-height:46px;font-size:12.5px;font-weight:500;letter-spacing:.08em;
+    transition:opacity .15s;
+  }
+  .goods-form button:active{opacity:.85}
+  .gchip .q{font-size:11px}
+
   /* ---------- consent ---------- */
   .consent-box{
     border:1px solid var(--line-soft);background:#FCFBF8;border-radius:2px;
@@ -727,7 +758,7 @@
       <button type="button" class="fav-save-btn" id="btnSaveFav" hidden>☆ 이 조합 즐겨찾기 저장</button>
     </div>
 
-    <p class="set-note">34가지 오일 중 <b>7가지</b>를 골라 주세요. 오일은 1병씩 담깁니다.<br>추가 세트나 오일 단품이 필요하시면 아래 <b>03번 ‘추가 주문’</b>에서 바로 담으실 수 있어요.</p>
+    <p class="set-note">34가지 오일 중 <b>7가지</b>를 골라 주세요. 오일은 1병씩 담깁니다.<br>추가 세트·오일 단품·공병 같은 오일 외 상품은 아래 <b>03번 ‘추가 주문’</b>에서 바로 담으실 수 있어요.</p>
   </section>
 
   <!-- 3. 추가 주문 · 메시지 -->
@@ -735,7 +766,7 @@
     <div class="sec-head">
       <span class="step">03</span><h2>추가 주문 · 메시지</h2>
     </div>
-    <p class="sec-desc">같은 7종 세트를 더 담거나 원하는 오일을 한 병씩 추가하실 수 있어요. 추가하지 않으셔도 괜찮아요.</p>
+    <p class="sec-desc">같은 7종 세트를 더 담거나 원하는 오일을 한 병씩, 공병·정제수 같은 오일 외 상품도 추가하실 수 있어요. 추가하지 않으셔도 괜찮아요.</p>
 
     <!-- ① 7종 세트 추가 -->
     <div class="extra-block" id="extraSetBlock">
@@ -775,10 +806,30 @@
       <button type="button" class="extra-more" id="btnExtraMore" aria-expanded="false">오일 34종 전체 보기</button>
     </div>
 
-    <!-- ③ 기타 추가 제품 메모 -->
+    <!-- ③ 오일 외 상품 추가 (v9) -->
+    <div class="extra-block" id="extraGoodsBlock">
+      <div class="block-label">오일 외 상품 추가</div>
+      <div class="picked-head extra-picked-head">
+        <span>추가한 상품</span>
+        <button type="button" id="btnClearGoods">전체 비우기</button>
+      </div>
+      <div class="chips" id="goodsChips"><span class="empty">아직 담은 상품이 없어요</span></div>
+
+      <div class="goods-list" id="goodsList"></div>
+      <div class="goods-list" id="customGoodsList" hidden></div>
+
+      <button type="button" class="extra-more" id="btnCustomGoodsToggle" aria-expanded="false">+ 직접 품목 추가</button>
+      <div class="goods-form" id="customGoodsForm" hidden>
+        <input id="customGoodsName" type="text" maxlength="20" placeholder="목록에 없는 품목 (예: 우드 트레이)" aria-label="직접 추가할 품목 이름" autocomplete="off" enterkeyhint="done">
+        <button type="button" id="btnAddCustomGoods">추가</button>
+      </div>
+      <p class="set-hint">필요한 수량만큼 − / + 로 담아 주세요. 목록에 없는 품목은 이름을 적어 직접 추가할 수 있어요.</p>
+    </div>
+
+    <!-- ④ 기타 메모 -->
     <div class="field">
-      <label for="extra">기타 추가 제품 메모</label>
-      <textarea id="extra" rows="2" placeholder="오일 외에 추가로 필요한 제품과 수량을 적어 주세요 (예: 캐리어오일 1개 · 없으면 비워 두세요)"></textarea>
+      <label for="extra">기타 메모</label>
+      <textarea id="extra" rows="2" placeholder="위 목록에 없는 추가 제품이나 요청을 자유롭게 적어 주세요 (없으면 비워 두세요)"></textarea>
     </div>
 
     <div class="field">
@@ -974,6 +1025,19 @@
   var extraShowAll = false;
   var MAX_EXTRA_SETS = 20;
   var MAX_EXTRA_QTY = 20;
+  /* v9: 오일 외 상품 (공병 · 정제수 등) + 직접 추가 품목 */
+  var GOODS = [
+    { key:'bottle',   name:'공병',          unit:'개' },
+    { key:'water',    name:'정제수',        unit:'개' },
+    { key:'postcard', name:'향기별 엽서',   unit:'세트' },
+    { key:'carrier',  name:'캐리어오일',    unit:'개' },
+    { key:'dropper',  name:'스포이드 · 캡', unit:'개' },
+    { key:'case7',    name:'7구함 케이스',  unit:'개' }
+  ];
+  var MAX_CUSTOM_GOODS = 10;
+  var goodsQty = {};         // GOODS key -> count
+  var customGoods = [];      // [{ id, name, qty }] 직접 추가 품목
+  var customGoodsSeq = 0;
   var toastTimer = null, autoTimer = null, saveTimer = null;
   var activeFamily = '전체';
 
@@ -1142,6 +1206,7 @@
     }
     extraSets = 0;
     extraOils = {};
+    resetGoods();
     var set = {};
     q.oils.forEach(function(name){
       var i = OILS.indexOf(name);
@@ -1875,6 +1940,264 @@
     renderExtras();
   });
 
+  /* ===== 5-4. 오일 외 상품 추가 (v9): 공병 · 정제수 · 엽서 · 캐리어오일 · 스포이드 · 케이스 + 직접 품목 ===== */
+  var goodsList = $('goodsList');
+  var customGoodsList = $('customGoodsList');
+
+  function goodsByKey(key){
+    for(var i = 0; i < GOODS.length; i++){ if(GOODS[i].key === key) return GOODS[i]; }
+    return null;
+  }
+  function customById(cid){
+    for(var i = 0; i < customGoods.length; i++){ if(customGoods[i].id === cid) return customGoods[i]; }
+    return null;
+  }
+
+  /* 기본 제공 품목 행 만들기 */
+  GOODS.forEach(function(g){
+    var row = document.createElement('div');
+    row.className = 'set-row g-row';
+    row.setAttribute('data-key', g.key);
+    row.innerHTML =
+      '<div class="set-info">' +
+        '<span class="set-ttl">' + g.name + '</span>' +
+        '<span class="set-sub">단위 · ' + g.unit + ' (최대 ' + MAX_EXTRA_QTY + g.unit + ')</span>' +
+      '</div>' +
+      '<div class="stepper" role="group" aria-label="' + g.name + ' 수량">' +
+        '<button type="button" class="st-btn off" data-act="minus" aria-label="' + g.name + ' 빼기">−</button>' +
+        '<span class="st-val zero" aria-live="polite">0' + g.unit + '</span>' +
+        '<button type="button" class="st-btn" data-act="plus" aria-label="' + g.name + ' 더하기">+</button>' +
+      '</div>';
+    goodsList.appendChild(row);
+  });
+
+  function changeGoods(key, delta){
+    var g = goodsByKey(key);
+    if(!g) return;
+    var cur = goodsQty[key] || 0;
+    if(delta > 0 && cur >= MAX_EXTRA_QTY){
+      toast(g.name + ' 최대 ' + MAX_EXTRA_QTY + g.unit + '까지 담을 수 있어요');
+      return;
+    }
+    var next = cur + delta;
+    if(next <= 0){ delete goodsQty[key]; } else { goodsQty[key] = next; }
+    renderGoods();
+  }
+  function changeCustomQty(cid, delta){
+    var item = customById(cid);
+    if(!item) return;
+    if(delta > 0 && item.qty >= MAX_EXTRA_QTY){
+      toast(item.name + ' 최대 ' + MAX_EXTRA_QTY + '개까지 담을 수 있어요');
+      return;
+    }
+    var next = item.qty + delta;
+    if(next < 0) next = 0;
+    item.qty = next;
+    renderGoods();
+  }
+  function removeCustomGood(cid){
+    var item = customById(cid);
+    if(!item) return;
+    customGoods = customGoods.filter(function(c){ return c.id !== cid; });
+    renderGoods();
+    toast('‘' + item.name + '’을 뺐어요');
+  }
+
+  function addCustomGood(){
+    var inp = $('customGoodsName');
+    var name = inp.value.replace(/\s+/g, ' ').trim();
+    if(!name){
+      toast('추가할 품목 이름을 적어 주세요');
+      try{ inp.focus(); }catch(e){}
+      return;
+    }
+    if(name.length > 20) name = name.slice(0, 20);
+    /* 이미 목록에 있는 품목이면 수량만 하나 더 담는다 */
+    for(var i = 0; i < GOODS.length; i++){
+      if(GOODS[i].name.replace(/\s+/g, ' ') === name){
+        inp.value = '';
+        changeGoods(GOODS[i].key, 1);
+        toast('목록에 있는 ‘' + name + '’ 수량을 하나 더 담았어요');
+        try{ inp.focus(); }catch(e){}
+        return;
+      }
+    }
+    for(var j = 0; j < customGoods.length; j++){
+      if(customGoods[j].name === name){
+        inp.value = '';
+        changeCustomQty(customGoods[j].id, 1);
+        toast('‘' + name + '’ 수량을 하나 더 담았어요');
+        try{ inp.focus(); }catch(e){}
+        return;
+      }
+    }
+    if(customGoods.length >= MAX_CUSTOM_GOODS){
+      toast('직접 추가 품목은 ' + MAX_CUSTOM_GOODS + '개까지 담을 수 있어요');
+      return;
+    }
+    customGoods.push({ id: ++customGoodsSeq, name: name, qty: 1 });
+    inp.value = '';
+    renderGoods();
+    toast('‘' + name + '’ 1개를 담았어요');
+    try{ inp.focus(); }catch(e){}
+  }
+
+  function goodsSummaryText(){
+    var parts = [];
+    GOODS.forEach(function(g){
+      var q = goodsQty[g.key] || 0;
+      if(q > 0) parts.push(g.name + ' ' + q + g.unit);
+    });
+    customGoods.forEach(function(c){
+      if(c.qty > 0) parts.push(c.name + ' ' + c.qty + '개');
+    });
+    return parts.join(', ');
+  }
+  function hasGoodsSelected(){ return goodsSummaryText() !== ''; }
+
+  function renderGoods(){
+    /* 기본 품목 행 */
+    Array.prototype.forEach.call(goodsList.children, function(row){
+      var g = goodsByKey(row.getAttribute('data-key'));
+      if(!g) return;
+      var q = goodsQty[g.key] || 0;
+      row.classList.toggle('on', q > 0);
+      row.querySelector('.st-val').textContent = q + g.unit;
+      row.querySelector('.st-val').classList.toggle('zero', q === 0);
+      var minus = row.querySelector('[data-act="minus"]');
+      var plus = row.querySelector('[data-act="plus"]');
+      minus.classList.toggle('armed', q > 0);
+      minus.classList.toggle('off', q <= 0);
+      plus.classList.toggle('armed', q < MAX_EXTRA_QTY);
+      plus.classList.toggle('off', q >= MAX_EXTRA_QTY);
+    });
+
+    /* 직접 추가 품목 행 */
+    customGoodsList.hidden = !customGoods.length;
+    customGoodsList.innerHTML = '';
+    customGoods.forEach(function(c){
+      var row = document.createElement('div');
+      row.className = 'set-row g-row' + (c.qty > 0 ? ' on' : '');
+      row.setAttribute('data-cid', c.id);
+      row.innerHTML =
+        '<div class="set-info">' +
+          '<span class="set-ttl">' + escapeHtml(c.name) + '<span class="g-custom-tag">직접 추가</span></span>' +
+          '<span class="set-sub">단위 · 개 (최대 ' + MAX_EXTRA_QTY + '개)</span>' +
+        '</div>' +
+        '<div class="stepper" role="group" aria-label="' + escapeHtml(c.name) + ' 수량">' +
+          '<button type="button" class="st-btn' + (c.qty > 0 ? ' armed' : ' off') + '" data-act="minus" aria-label="' + escapeHtml(c.name) + ' 빼기">−</button>' +
+          '<span class="st-val' + (c.qty > 0 ? '' : ' zero') + '" aria-live="polite">' + c.qty + '개</span>' +
+          '<button type="button" class="st-btn' + (c.qty < MAX_EXTRA_QTY ? ' armed' : ' off') + '" data-act="plus" aria-label="' + escapeHtml(c.name) + ' 더하기">+</button>' +
+        '</div>' +
+        '<button type="button" class="g-rm" data-act="remove" aria-label="' + escapeHtml(c.name) + ' 삭제">✕</button>';
+      customGoodsList.appendChild(row);
+    });
+
+    /* 선택한 상품 칩 */
+    var box = $('goodsChips');
+    if(!hasGoodsSelected()){
+      box.innerHTML = '<span class="empty">아직 담은 상품이 없어요</span>';
+      return;
+    }
+    box.innerHTML = '';
+    GOODS.forEach(function(g){
+      var q = goodsQty[g.key] || 0;
+      if(q <= 0) return;
+      var chip = document.createElement('span');
+      chip.className = 'echip gchip';
+      chip.setAttribute('data-key', g.key);
+      chip.innerHTML =
+        '<b>' + g.name + '</b><span class="q">×' + q + g.unit + '</span>' +
+        '<button type="button" data-act="minus" aria-label="' + g.name + ' 하나 빼기">−</button>' +
+        '<button type="button" data-act="plus" aria-label="' + g.name + ' 하나 더하기">+</button>' +
+        '<button type="button" class="rm" data-act="remove" aria-label="' + g.name + ' 빼기">✕</button>';
+      box.appendChild(chip);
+    });
+    customGoods.forEach(function(c){
+      if(c.qty <= 0) return;
+      var chip = document.createElement('span');
+      chip.className = 'echip gchip';
+      chip.setAttribute('data-cid', c.id);
+      chip.innerHTML =
+        '<b>' + escapeHtml(c.name) + '</b><span class="q">×' + c.qty + '개</span>' +
+        '<button type="button" data-act="minus" aria-label="' + escapeHtml(c.name) + ' 하나 빼기">−</button>' +
+        '<button type="button" data-act="plus" aria-label="' + escapeHtml(c.name) + ' 하나 더하기">+</button>' +
+        '<button type="button" class="rm" data-act="remove" aria-label="' + escapeHtml(c.name) + ' 삭제">✕</button>';
+      box.appendChild(chip);
+    });
+  }
+
+  function resetGoods(){
+    goodsQty = {};
+    customGoods = [];
+    $('customGoodsName').value = '';
+    $('customGoodsForm').hidden = true;
+    $('btnCustomGoodsToggle').setAttribute('aria-expanded', 'false');
+    $('btnCustomGoodsToggle').textContent = '+ 직접 품목 추가';
+    renderGoods();
+  }
+
+  goodsList.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    var row = btn ? btn.closest('.g-row') : null;
+    if(!btn || !row) return;
+    var key = row.getAttribute('data-key');
+    var act = btn.getAttribute('data-act');
+    if(act === 'minus') changeGoods(key, -1);
+    else if(act === 'plus') changeGoods(key, 1);
+  });
+
+  customGoodsList.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    var row = btn ? btn.closest('.g-row') : null;
+    if(!btn || !row) return;
+    var cid = Number(row.getAttribute('data-cid'));
+    var act = btn.getAttribute('data-act');
+    if(act === 'minus') changeCustomQty(cid, -1);
+    else if(act === 'plus') changeCustomQty(cid, 1);
+    else if(act === 'remove') removeCustomGood(cid);
+  });
+
+  $('goodsChips').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    var chip = btn ? btn.closest('.gchip') : null;
+    if(!btn || !chip) return;
+    var act = btn.getAttribute('data-act');
+    var key = chip.getAttribute('data-key');
+    var cidAttr = chip.getAttribute('data-cid');
+    if(cidAttr !== null){
+      var cid = Number(cidAttr);
+      if(act === 'minus') changeCustomQty(cid, -1);
+      else if(act === 'plus') changeCustomQty(cid, 1);
+      else if(act === 'remove') removeCustomGood(cid);
+      return;
+    }
+    if(!key) return;
+    if(act === 'minus' || act === 'remove'){
+      if(act === 'remove'){ delete goodsQty[key]; renderGoods(); }
+      else changeGoods(key, -1);
+    } else if(act === 'plus') changeGoods(key, 1);
+  });
+
+  $('btnClearGoods').addEventListener('click', function(){
+    if(!hasGoodsSelected()){ toast('비울 오일 외 상품이 없어요'); return; }
+    resetGoods();
+    toast('오일 외 상품을 비웠어요');
+  });
+
+  $('btnCustomGoodsToggle').addEventListener('click', function(){
+    var form = $('customGoodsForm');
+    form.hidden = !form.hidden;
+    $('btnCustomGoodsToggle').setAttribute('aria-expanded', form.hidden ? 'false' : 'true');
+    $('btnCustomGoodsToggle').textContent = form.hidden ? '+ 직접 품목 추가' : '− 직접 품목 추가 접기';
+    if(!form.hidden){ try{ $('customGoodsName').focus(); }catch(e){} }
+  });
+  $('btnAddCustomGoods').addEventListener('click', addCustomGood);
+  $('customGoodsName').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); addCustomGood(); }
+  });
+  renderGoods();
+
   /* 추가 주문을 구글 폼 · 주문서에 넣을 텍스트로 합친다 (없으면 빈 문자열) */
   function buildExtraText(){
     var lines = [];
@@ -1885,6 +2208,8 @@
         return OILS[i] + ' ' + extraOils[i] + '병';
       }).join(', '));
     }
+    var goods = goodsSummaryText();
+    if(goods) lines.push('[상품 추가] ' + goods);
     var memo = extraFields.extra.value.trim().replace(/\s*\n+\s*/g, ' / ');
     if(memo) lines.push('[기타] ' + memo);
     return lines.join('\n');
@@ -2203,6 +2528,7 @@
     extraOils = {};
     extraShowAll = false;
     quickExtraOverride = null;
+    resetGoods();
     Object.keys(extraFields).forEach(function(k){ extraFields[k].value = ''; });
     $('extraOilSearch').value = '';
     $('consent').checked = false;

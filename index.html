@@ -758,7 +758,7 @@
       <button type="button" class="fav-save-btn" id="btnSaveFav" hidden>☆ 이 조합 즐겨찾기 저장</button>
     </div>
 
-    <p class="set-note">34가지 오일 중 <b>7가지</b>를 골라 주세요. 오일은 1병씩 담깁니다.<br>추가 세트·오일 단품·공병 같은 오일 외 상품은 아래 <b>03번 ‘추가 주문’</b>에서 바로 담으실 수 있어요.</p>
+    <p class="set-note">34가지 오일 중 <b>7가지</b>를 골라 주세요. 오일은 1병씩 담깁니다.<br>추가 세트·오일 단품·쇼핑백 같은 오일 외 상품은 아래 <b>03번 ‘추가 주문’</b>에서 바로 담으실 수 있어요.</p>
   </section>
 
   <!-- 3. 추가 주문 · 메시지 -->
@@ -766,7 +766,7 @@
     <div class="sec-head">
       <span class="step">03</span><h2>추가 주문 · 메시지</h2>
     </div>
-    <p class="sec-desc">같은 7종 세트를 더 담거나 원하는 오일을 한 병씩, 공병·정제수 같은 오일 외 상품도 추가하실 수 있어요. 추가하지 않으셔도 괜찮아요.</p>
+    <p class="sec-desc">같은 7종 세트를 더 담거나 원하는 오일을 한 병씩, 쇼핑백·정제수 같은 오일 외 상품도 추가하실 수 있어요. 추가하지 않으셔도 괜찮아요.</p>
 
     <!-- ① 7종 세트 추가 -->
     <div class="extra-block" id="extraSetBlock">
@@ -806,7 +806,7 @@
       <button type="button" class="extra-more" id="btnExtraMore" aria-expanded="false">오일 34종 전체 보기</button>
     </div>
 
-    <!-- ③ 오일 외 상품 추가 (v9) -->
+    <!-- ③ 오일 외 상품 추가 (v11) -->
     <div class="extra-block" id="extraGoodsBlock">
       <div class="block-label">오일 외 상품 추가</div>
       <div class="picked-head extra-picked-head">
@@ -1029,14 +1029,17 @@
   var extraShowAll = false;
   var MAX_EXTRA_SETS = 20;
   var MAX_EXTRA_QTY = 20;
-  /* v9: 오일 외 상품 (공병 · 정제수 등) + 직접 추가 품목 */
+  /* v9: 오일 외 상품 + 직접 추가 품목 / v11: 9종으로 교체 */
   var GOODS = [
-    { key:'bottle',   name:'공병',          unit:'개' },
-    { key:'water',    name:'정제수',        unit:'개' },
-    { key:'postcard', name:'향기별 엽서',   unit:'세트' },
-    { key:'carrier',  name:'캐리어오일',    unit:'개' },
-    { key:'dropper',  name:'스포이드 · 캡', unit:'개' },
-    { key:'case7',    name:'7구함 케이스',  unit:'개' }
+    { key:'kit34',      name:'34종 엔라이팅 오일키트', unit:'세트' },
+    { key:'signature',  name:'엔라이팅 시그니처 오일', unit:'개' },
+    { key:'jojoba',     name:'호호바 오일',            unit:'개' },
+    { key:'diffuser',   name:'디퓨저베이스',           unit:'개' },
+    { key:'water',      name:'정제수',                 unit:'개' },
+    { key:'bag',        name:'쇼핑백',                 unit:'개' },
+    { key:'dropbottle', name:'드롭병',                 unit:'개' },
+    { key:'pouchSmall', name:'엔라이팅파우치(소)',     unit:'개' },
+    { key:'postcard',   name:'엔라이팅엽서',           unit:'개' }
   ];
   var MAX_CUSTOM_GOODS = 10;
   var goodsQty = {};         // GOODS key -> count
@@ -1944,7 +1947,7 @@
     renderExtras();
   });
 
-  /* ===== 5-4. 오일 외 상품 추가 (v9): 공병 · 정제수 · 엽서 · 캐리어오일 · 스포이드 · 케이스 + 직접 품목 ===== */
+  /* ===== 5-4. 오일 외 상품 추가 (v11): 9종 기본 품목 + 직접 품목 ===== */
   var goodsList = $('goodsList');
   var customGoodsList = $('customGoodsList');
 

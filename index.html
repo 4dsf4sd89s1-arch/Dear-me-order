@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F5F0">
 <title>Dear Me 주문서 | 디어미 연구소</title>
-<meta name="description" content="디어미 연구소 엔라이팅 7구함 오일 주문서. 한 번 작성하면 배송 정보가 이 휴대폰에 저장되고, 다음 주문 때는 지난번 오일 7종을 한 번에 담을 수 있습니다.">
+<meta name="description" content="디어미 연구소 주문서 — 엔라이팅 오일 7종 세트, LAT검사 결과 1종 오일, 판매제품·단품 오일 주문. 한 번 작성하면 배송 정보가 이 휴대폰에 저장됩니다.">
 <meta property="og:title" content="Dear Me 주문서 | 디어미 연구소">
 <meta property="og:description" content="34가지 오일 중 7가지를 골라 담는 엔라이팅 7구함 주문서. 한 번 작성하면 다음 주문 때 배송 정보가 자동으로 채워져요.">
 <meta property="og:image" content="https://4dsf4sd89s1-arch.github.io/dearme-order/icon.png">
@@ -143,6 +143,38 @@
     font-weight:400;font-size:11.5px;letter-spacing:.06em;min-height:44px;
   }
   .rc-sub-actions .rc-btn.ghost{flex:1;min-width:0;padding:11px 6px;font-size:11px;letter-spacing:.02em;min-height:42px;white-space:nowrap}
+
+  /* ---------- order type picker (v12) ---------- */
+  .type-pick{margin:20px 0 0}
+  .type-head{display:flex;align-items:baseline;gap:9px;margin:0 0 12px}
+  .type-head .eyebrow{font-family:var(--serif);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze)}
+  .type-head .kr{font-size:10.5px;letter-spacing:.04em;color:var(--bronze-soft)}
+  .type-cards{display:flex;flex-direction:column;gap:7px}
+  .type-card{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    border:1px solid var(--line-soft);background:#FCFBF8;border-radius:2px;
+    padding:11px 12px;min-height:62px;transition:border-color .18s,background .18s;
+  }
+  .type-card:active{background:var(--stone-soft)}
+  .type-card .tnum{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:11px;letter-spacing:.04em;color:var(--bronze);
+    transition:background .18s,border-color .18s,color .18s;
+  }
+  .type-card .tinfo{min-width:0;flex:1}
+  .type-card .tt{display:block;font-family:var(--serif);font-size:14.5px;line-height:1.3;color:var(--espresso);letter-spacing:.01em;word-break:keep-all}
+  .type-card .ts{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;letter-spacing:.01em;line-height:1.4}
+  .type-card .tchk{flex:0 0 auto;font-size:12px;color:var(--sage);opacity:0;transition:opacity .18s}
+  .type-card.on{border-color:var(--espresso);background:#EFEAE2}
+  .type-card.on .tnum{background:var(--espresso);border-color:var(--espresso);color:var(--alabaster)}
+  .type-card.on .ts{color:var(--bronze)}
+  .type-card.on .tchk{opacity:1}
+  .recent-meta .r-type{font-size:10.5px;letter-spacing:.04em;color:var(--bronze)}
+  .recent-goods{
+    font-size:12.5px;color:var(--espresso-soft);line-height:1.65;white-space:pre-line;
+    word-break:keep-all;margin:0 0 15px;
+  }
 
   /* ---------- sections ---------- */
   .sec{padding:38px 0 34px;border-top:1px solid var(--line-soft)}
@@ -410,6 +442,8 @@
   }
   .echip button:active{transform:scale(.92)}
   .echip .rm{border:0;background:transparent;opacity:.7;font-size:11px}
+  #extraFamChips{margin:14px -22px 12px}
+  #extraFamChips:not([hidden]) + .search-wrap{margin-top:4px}
   .e-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
   .e-oil{min-height:52px;padding:9px 8px 9px 12px}
   .e-oil .nm{font-size:12.5px}
@@ -642,6 +676,16 @@
     .oil .nm{font-size:13.5px}
     .oil-grid{gap:8px}
   }
+  @media (max-width:480px){
+    .hero{padding:34px 20px 24px}
+    .hero .eyebrow{margin-bottom:16px}
+    .hero .brand{width:176px}
+    .hero .tagline{margin-top:12px;font-size:13px}
+    .hero .rule{margin:14px auto}
+    .hero .lede{font-size:12.5px;line-height:1.75}
+    .hero .meta-line{margin-top:14px;gap:9px}
+    .hero .journal-link{margin-top:12px}
+  }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
 </style>
 </head>
@@ -658,6 +702,30 @@
 </header>
 
 <main id="main">
+  <!-- 주문 유형 선택 (v12) -->
+  <section class="type-pick" id="typePicker" aria-label="주문 유형 선택">
+    <div class="type-head">
+      <span class="eyebrow">Order Type</span><span class="kr">주문 유형을 골라 주세요</span>
+    </div>
+    <div class="type-cards" role="group" aria-label="주문 유형">
+      <button type="button" class="type-card on" data-type="7set" aria-pressed="true">
+        <span class="tnum">01</span>
+        <span class="tinfo"><span class="tt">엔라이팅 오일 7종 세트 주문</span></span>
+        <span class="tchk" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="type-card" data-type="lat1" aria-pressed="false">
+        <span class="tnum">02</span>
+        <span class="tinfo"><span class="tt">LAT검사 결과 1종 오일 주문</span></span>
+        <span class="tchk" aria-hidden="true">✓</span>
+      </button>
+      <button type="button" class="type-card" data-type="goods" aria-pressed="false">
+        <span class="tnum">03</span>
+        <span class="tinfo"><span class="tt">디어미연구소 판매제품 주문</span></span>
+        <span class="tchk" aria-hidden="true">✓</span>
+      </button>
+    </div>
+  </section>
+
   <div class="save-notice" id="saveNotice" hidden>
     <span class="txt">저장된 정보를 불러왔어요</span>
     <button type="button" id="btnResetInfo">정보 초기화</button>
@@ -671,12 +739,14 @@
       <span class="kr">최근 주문 내역</span>
     </div>
     <div class="recent-meta">
+      <span class="r-type" id="recentType"></span>
       <span class="date" id="recentDate"></span>
       <span class="dot" id="recentDot"></span>
       <span class="branch" id="recentBranch"></span>
     </div>
     <button class="rc-btn quick" type="button" id="btnQuickOrder"><span class="zap">⚡</span> <span>지난번 그대로 바로 주문</span></button>
     <ol class="recent-oils" id="recentOilList"></ol>
+    <div class="recent-goods" id="recentGoods" hidden></div>
     <div class="rc-sub-actions">
       <button class="rc-btn ghost" type="button" id="btnReorder">오일 7종만 다시 담기</button>
       <button class="rc-btn ghost" type="button" id="btnRecopy">내역 복사</button>
@@ -719,16 +789,16 @@
   <!-- 2. 오일 구성 -->
   <section class="sec" id="sec-oils">
     <div class="sec-head">
-      <span class="step">02</span><h2>오일 구성</h2>
+      <span class="step">02</span><h2 id="secOilsTitle">엔라이팅 오일 7종 선택</h2>
     </div>
     <div class="oil-top">
-      <span class="sec-desc" style="margin:0">엔라이팅 7구함 · 7병 1세트</span>
-      <span class="counter" id="counter"><span class="num" id="cntTop">0</span>/ 7</span>
+      <span class="sec-desc" id="oilTopDesc" style="margin:0">엔라이팅 7구함 · 7병 1세트</span>
+      <span class="counter" id="counter"><span class="num" id="cntTop">0</span><span id="counterDen">/ 7</span></span>
     </div>
 
     <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-    <div class="block-label">한 번에 고르기</div>
+    <div class="block-label" id="presetLabel">한 번에 고르기</div>
     <div class="presets" id="presetList"></div>
 
     <div class="myfav" id="myFavBlock" hidden>
@@ -758,15 +828,15 @@
       <button type="button" class="fav-save-btn" id="btnSaveFav" hidden>☆ 이 조합 즐겨찾기 저장</button>
     </div>
 
-    <p class="set-note">34가지 오일 중 <b>7가지</b>를 골라 주세요. 오일은 1병씩 담깁니다.<br>추가 세트·오일 단품·쇼핑백 같은 오일 외 상품은 아래 <b>03번 ‘추가 주문’</b>에서 바로 담으실 수 있어요.</p>
+    <p class="set-note" id="setNote">34가지 오일 중 <b>7가지</b>를 골라 주세요. 오일은 1병씩 담깁니다.<br>추가 세트·오일 단품·쇼핑백 같은 오일 외 상품은 아래 <b>03번 ‘추가 상품’</b>에서 바로 담으실 수 있어요.</p>
   </section>
 
-  <!-- 3. 추가 주문 · 메시지 -->
+  <!-- 3. 추가 상품 · 메시지 (goods 모드에서는 02가 됨) -->
   <section class="sec" id="sec-extra">
     <div class="sec-head">
-      <span class="step">03</span><h2>추가 주문 · 메시지</h2>
+      <span class="step" id="secExtraStep">03</span><h2 id="secExtraTitle">추가상품 9종 · 메시지</h2>
     </div>
-    <p class="sec-desc">같은 7종 세트를 더 담거나 원하는 오일을 한 병씩, 쇼핑백·정제수 같은 오일 외 상품도 추가하실 수 있어요. 추가하지 않으셔도 괜찮아요.</p>
+    <p class="sec-desc" id="secExtraDesc">같은 7종 세트를 더 담거나 원하는 오일을 한 병씩, 쇼핑백·정제수 같은 오일 외 상품도 추가하실 수 있어요. 추가하지 않으셔도 괜찮아요.</p>
 
     <!-- ① 7종 세트 추가 -->
     <div class="extra-block" id="extraSetBlock">
@@ -785,14 +855,16 @@
       <p class="set-hint">02번에서 고르신 7종과 같은 구성으로 1세트씩 추가됩니다. 다른 조합의 세트가 필요하시면 아래 요청사항에 적어 주세요.</p>
     </div>
 
-    <!-- ② 오일 단품 추가 -->
+    <!-- ② 오일 단품 추가 (goods 모드에서는 단품 오일 34종 리스트) -->
     <div class="extra-block" id="extraOilBlock">
-      <div class="block-label">오일 단품 추가</div>
+      <div class="block-label" id="extraOilBlockLabel">오일 단품 추가</div>
       <div class="picked-head extra-picked-head">
-        <span>추가한 오일</span>
+        <span id="extraPickedLabel">추가한 오일</span>
         <button type="button" id="btnClearExtraOils">전체 비우기</button>
       </div>
       <div class="chips" id="extraChips"><span class="empty">아직 추가한 오일이 없어요</span></div>
+
+      <div class="fam" id="extraFamChips" hidden></div>
 
       <div class="search-wrap no-meta extra-search" id="extraSearchWrap">
         <input id="extraOilSearch" type="search" placeholder="추가할 오일 이름 · 초성 검색 (ㄹㅂㄷ)" aria-label="추가할 오일 이름 또는 초성으로 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -804,11 +876,12 @@
       <div class="e-grid" id="extraOilGrid" hidden></div>
       <p class="oil-empty" id="extraOilEmpty" hidden>해당하는 오일이 없어요. 다른 이름이나 초성으로 찾아보세요.</p>
       <button type="button" class="extra-more" id="btnExtraMore" aria-expanded="false">오일 34종 전체 보기</button>
+      <p class="set-hint" id="extraOilHint" hidden>원하는 오일을 수량만큼 − / + 로 담아 주세요. 7개 제한 없이 여러 종류를 원하는 수량만큼 담을 수 있어요.</p>
     </div>
 
-    <!-- ③ 오일 외 상품 추가 (v11) -->
+    <!-- ③ 오일 외 상품 추가 (v11) · goods 모드에서는 판매제품 선택 -->
     <div class="extra-block" id="extraGoodsBlock">
-      <div class="block-label">오일 외 상품 추가</div>
+      <div class="block-label" id="goodsBlockLabel">오일 외 상품 추가</div>
       <div class="picked-head extra-picked-head">
         <span>추가한 상품</span>
         <button type="button" id="btnClearGoods">전체 비우기</button>
@@ -823,13 +896,14 @@
         <input id="customGoodsName" type="text" maxlength="20" placeholder="목록에 없는 품목 (예: 우드 트레이)" aria-label="직접 추가할 품목 이름" autocomplete="off" enterkeyhint="done">
         <button type="button" id="btnAddCustomGoods">추가</button>
       </div>
-      <p class="set-hint">필요한 수량만큼 − / + 로 담아 주세요. 목록에 없는 품목은 이름을 적어 직접 추가할 수 있어요.</p>
+      <p class="set-hint" id="goodsHint">필요한 수량만큼 − / + 로 담아 주세요. 목록에 없는 품목은 이름을 적어 직접 추가할 수 있어요.</p>
     </div>
 
     <!-- ④ 기타 메모 -->
-    <div class="field">
+    <div class="field" id="f-extra">
       <label for="extra">기타 메모</label>
       <textarea id="extra" rows="2" placeholder="위 목록에 없는 추가 제품이나 요청을 자유롭게 적어 주세요 (없으면 비워 두세요)"></textarea>
+      <div class="errmsg">판매제품·단품 오일을 1개 이상 선택하거나 기타 메모를 적어 주세요.</div>
     </div>
 
     <div class="field">
@@ -847,7 +921,7 @@
   <!-- 4. 동의 -->
   <section class="sec" id="sec-consent">
     <div class="sec-head">
-      <span class="step">04</span><h2>개인정보 수집·이용 동의</h2>
+      <span class="step" id="secConsentStep">04</span><h2>개인정보 수집·이용 동의</h2>
     </div>
     <p class="sec-desc">주문 확인과 배송을 위해 아래 정보를 수집합니다.</p>
     <div class="consent-box">
@@ -902,8 +976,8 @@
 <div class="bar" id="bar">
   <div class="bar-inner">
     <div class="bar-meta">
-      <div class="bar-count">오일 <span class="num" id="cntBar">0</span> / 7</div>
-      <div class="bar-msg" id="barMsg">7가지를 골라 주세요</div>
+      <div class="bar-count" id="barCount">오일 7종 중 <span class="num" id="cntBar">0</span>/7 선택</div>
+      <div class="bar-msg" id="barMsg">7개 더 고르면 완성</div>
     </div>
     <button class="go" type="button" id="btnSubmit">주문서 보내기</button>
   </div>
@@ -919,8 +993,8 @@
     <h3 id="qsTitle">⚡ 지난번 그대로 주문할까요?</h3>
     <p class="qs-sub">아래 내용 그대로 바로 접수됩니다. 수정하려면 취소를 누르고 고쳐 주세요.</p>
     <dl class="qs-summary" id="qsSummary"></dl>
-    <div class="qs-block">
-      <div class="qs-lab">오일 7종</div>
+    <div class="qs-block" id="qsOilsBlock">
+      <div class="qs-lab" id="qsOilsLab">오일 7종</div>
       <ol class="qs-oils" id="qsOils"></ol>
     </div>
     <div class="qs-block" id="qsExtraWrap" hidden>
@@ -987,6 +1061,17 @@
   var OILS = ['라벤더','페퍼민트','블랙페퍼','로즈마리','로즈우드','패출리','클라리세이지','바질','티트리','유칼립투스','그레이프프루트','베르가못','시더우드','사이프러스','레몬','카모마일저먼','만다린','스피어민트','클로브','로즈 앱솔루트','진저','마조람','주니퍼베리','레몬그라스','프랑킨센스','샌달우드','자스민','미르','메이창','베티버','일랑일랑','라임','시나몬','제라늄'];
   var SET_SIZE = 7;
 
+  /* v12: 주문 유형 3가지 (7set · lat1 · goods) */
+  var TYPE_META = {
+    '7set':  { full:'엔라이팅 오일 7종 세트 주문', short:'7종 세트', sub:'+추가상품 9종' },
+    'lat1':  { full:'LAT검사 결과 1종 오일 주문', short:'LAT 1종', sub:'+추가상품 9종' },
+    'goods': { full:'디어미연구소 판매제품 주문', short:'판매제품', sub:'상품 9종 + 오일 34종 단품' }
+  };
+  var orderType = '7set';
+  function normalizeType(t){ return (t === 'lat1' || t === 'goods' || t === '7set') ? t : '7set'; }
+  function oilLimit(){ return orderType === 'lat1' ? 1 : (orderType === 'goods' ? 0 : SET_SIZE); }
+  function typeFull(){ return (TYPE_META[orderType] || TYPE_META['7set']).full; }
+
   /* 향 계열 — 34종 전부 한 곳에 */
   var SCENT = {
     '라벤더':'플로럴','페퍼민트':'허브','블랙페퍼':'스파이시','로즈마리':'허브','로즈우드':'우디',
@@ -1027,6 +1112,7 @@
   var extraSets = 0;         // additional identical 7-oil sets
   var extraOils = {};        // oil index -> bottle count (additional single bottles)
   var extraShowAll = false;
+  var extraFamily = '전체';   // v12: goods 모드 단품 오일 향 필터
   var MAX_EXTRA_SETS = 20;
   var MAX_EXTRA_QTY = 20;
   /* v9: 오일 외 상품 + 직접 추가 품목 / v11: 9종으로 교체 */
@@ -1094,7 +1180,15 @@
       if(!raw) return null;
       var d = JSON.parse(raw);
       if(!d || typeof d !== 'object') return null;
-      if(!Array.isArray(d.oils) || !d.oils.length) return null;
+      d.orderType = normalizeType(d.orderType);
+      var lo = Array.isArray(d.oils) ? d.oils : [];
+      if(d.orderType === 'goods'){
+        if(!String(d.extra || '').trim()) return null;
+        d.oils = [];
+      } else {
+        if(!lo.length) return null;
+        d.oils = d.orderType === 'lat1' ? lo.slice(0, 1) : lo;
+      }
       /* v8: v5~v7 기록에는 연락처·주소가 없어 저장된 배송 정보에서 채워 넣는다 */
       var s = readSaved();
       var patched = false;
@@ -1113,18 +1207,33 @@
     var card = $('recentCard');
     if(!lastOrder){ card.hidden = true; return; }
 
+    var type = normalizeType(lastOrder.orderType);
+    var meta = TYPE_META[type] || TYPE_META['7set'];
     var dateStr = String(lastOrder.dateStr || '');
     var branch = String(lastOrder.branch || '');
+    $('recentType').textContent = meta.full;
+    $('recentType').hidden = false;
     $('recentDate').textContent = dateStr;
     $('recentDate').hidden = !dateStr;
     $('recentBranch').textContent = branch;
     $('recentBranch').hidden = !branch;
     $('recentDot').hidden = !(dateStr && branch);
 
-    var oils = lastOrder.oils.slice(0, SET_SIZE);
-    $('recentOilList').innerHTML = oils.map(function(n, i){
-      return '<li><b>' + pad2(i + 1) + '</b><span>' + escapeHtml(n) + '</span></li>';
-    }).join('');
+    if(type === 'goods'){
+      $('recentOilList').hidden = true;
+      $('recentOilList').innerHTML = '';
+      $('recentGoods').hidden = false;
+      $('recentGoods').textContent = displayBodyText(lastOrder.extra || '', 'goods');
+    } else {
+      $('recentGoods').hidden = true;
+      $('recentOilList').hidden = false;
+      var oils = lastOrder.oils.slice(0, type === 'lat1' ? 1 : SET_SIZE);
+      $('recentOilList').innerHTML = oils.map(function(n, i){
+        return '<li><b>' + pad2(i + 1) + '</b><span>' + escapeHtml(n) + '</span></li>';
+      }).join('');
+    }
+    $('btnReorder').textContent = type === 'lat1' ? '오일 1종만 다시 담기' : '오일 7종만 다시 담기';
+    $('btnReorder').hidden = type === 'goods';
 
     card.hidden = false;
   }
@@ -1137,18 +1246,22 @@
   /* 지난번 오일 그대로 담기 */
   $('btnReorder').addEventListener('click', function(){
     if(!lastOrder) return;
+    var t = normalizeType(lastOrder.orderType);
+    if(t === 'goods') return;
+    if(orderType !== t) applyOrderType(t, { silent:true });
+    var lim = t === 'lat1' ? 1 : SET_SIZE;
     var set = {};
     var n = 0;
-    lastOrder.oils.forEach(function(name){
+    (lastOrder.oils || []).forEach(function(name){
       var i = OILS.indexOf(name);
-      if(i !== -1 && !set[i] && n < SET_SIZE){ set[i] = true; n++; }
+      if(i !== -1 && !set[i] && n < lim){ set[i] = true; n++; }
     });
     picked = set;
     $('oilSearch').value = '';
     activeFamily = '전체';
     buildFamilies();
     renderOils();
-    toast(count() === SET_SIZE ? '지난번 고르신 7종을 담았어요' : '지난번 오일 ' + count() + '종을 담았어요');
+    toast(t === 'lat1' ? (n === 1 ? '지난번 오일 1종을 담았어요' : '지난번 오일을 담지 못했어요') : (count() === SET_SIZE ? '지난번 고르신 7종을 담았어요' : '지난번 오일 ' + count() + '종을 담았어요'));
     var target = $('sec-oils');
     if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
   });
@@ -1158,14 +1271,16 @@
     if(!lastOrder) return;
     var text = lastOrder.slipText;
     if(!text){
+      var lt = normalizeType(lastOrder.orderType);
       text = buildSlipText({
         dateStr: lastOrder.dateStr || '',
+        orderType: lt,
         branch: lastOrder.branch || '',
         name: lastOrder.name || '',
         phone: '',
         address: '',
         oils: lastOrder.oils || [],
-        extra: lastOrder.extra || '',
+        extra: displayBodyText(lastOrder.extra || '', lt),
         request: lastOrder.request || '',
         card: lastOrder.card || ''
       });
@@ -1180,11 +1295,14 @@
 
   function quickOrderData(){
     if(!lastOrder) return null;
+    var t = normalizeType(lastOrder.orderType);
+    var lim = t === 'lat1' ? 1 : (t === 'goods' ? 0 : SET_SIZE);
     var oils = [], seen = {};
     (lastOrder.oils || []).forEach(function(name){
-      if(OILS.indexOf(name) !== -1 && !seen[name] && oils.length < SET_SIZE){ seen[name] = 1; oils.push(name); }
+      if(OILS.indexOf(name) !== -1 && !seen[name] && oils.length < lim){ seen[name] = 1; oils.push(name); }
     });
     return {
+      type: t,
       branch: String(lastOrder.branch || '').trim(),
       name: String(lastOrder.name || '').trim(),
       phone: String(lastOrder.phone || '').trim(),
@@ -1196,6 +1314,8 @@
 
   /* 지난 주문 값을 폼에 채운다 (수정해서 주문하고 싶을 때 이어 쓸 수 있게) */
   function fillFromLastOrder(q, keepMessages){
+    var t = normalizeType(q.type);
+    if(orderType !== t) applyOrderType(t, { silent:true });
     Object.keys(fields).forEach(function(k){
       if(q[k]) fields[k].value = q[k];
     });
@@ -1214,10 +1334,11 @@
     extraSets = 0;
     extraOils = {};
     resetGoods();
-    var set = {};
-    q.oils.forEach(function(name){
+    var lim = t === 'lat1' ? 1 : (t === 'goods' ? 0 : SET_SIZE);
+    var set = {}, n = 0;
+    (q.oils || []).forEach(function(name){
       var i = OILS.indexOf(name);
-      if(i !== -1) set[i] = true;
+      if(i !== -1 && !set[i] && n < lim){ set[i] = true; n++; }
     });
     picked = set;
     $('oilSearch').value = '';
@@ -1232,7 +1353,13 @@
     if(!q.phone) return { field:'f-phone', focus:'phone', msg:'연락처를 확인해 주세요', phoneErr:'연락처를 적어 주세요.' };
     if(!PHONE_RE.test(q.phone)) return { field:'f-phone', focus:'phone', msg:'연락처 형식을 확인해 주세요', phoneErr:'010-1234-5678 형식으로 입력해 주세요.' };
     if(!q.address) return { field:'f-address', focus:'address', msg:'주소를 확인해 주세요' };
-    if(q.oils.length !== SET_SIZE) return { field:'sec-oils', focus:'', msg:'오일 7종을 다시 골라 주세요' };
+    if(q.type === 'lat1'){
+      if(q.oils.length !== 1) return { field:'sec-oils', focus:'', msg:'오일 1종을 다시 골라 주세요' };
+    } else if(q.type === 'goods'){
+      if(!q.extra) return { field:'sec-extra', focus:'', msg:'주문 내용을 확인해 주세요' };
+    } else {
+      if(q.oils.length !== SET_SIZE) return { field:'sec-oils', focus:'', msg:'오일 7종을 다시 골라 주세요' };
+    }
     return null;
   }
 
@@ -1249,7 +1376,9 @@
   }
 
   function renderQuickSheet(q){
+    var meta = TYPE_META[q.type] || TYPE_META['7set'];
     var rows = [
+      ['주문 유형', meta.full],
       ['지점명', q.branch],
       ['받으시는 분', q.name],
       ['연락처', q.phone],
@@ -1258,12 +1387,14 @@
     $('qsSummary').innerHTML = rows.map(function(r){
       return '<dt>' + r[0] + '</dt><dd>' + escapeHtml(r[1]) + '</dd>';
     }).join('');
-    $('qsOils').innerHTML = q.oils.map(function(n, i){
+    $('qsOilsBlock').hidden = (q.type === 'goods');
+    $('qsOilsLab').textContent = q.type === 'lat1' ? '오일 1종' : '오일 7종';
+    $('qsOils').innerHTML = q.type === 'goods' ? '' : q.oils.map(function(n, i){
       return '<li><b>' + pad2(i + 1) + '</b><span>' + escapeHtml(n) + '</span></li>';
     }).join('');
     if(q.extra){
       $('qsExtraWrap').hidden = false;
-      $('qsExtraText').textContent = q.extra;
+      $('qsExtraText').textContent = displayBodyText(q.extra, q.type);
     } else {
       $('qsExtraWrap').hidden = true;
       $('qsExtraText').textContent = '';
@@ -1328,6 +1459,13 @@
       saveTimer = setTimeout(function(){ persist(); markSaved(); }, 250);
       clearFieldError(k);
     });
+  });
+
+  extraFields.extra.addEventListener('input', function(){
+    if(orderType === 'goods'){
+      setFieldError('f-extra', false);
+      updateBar();
+    }
   });
 
   $('btnResetInfo').addEventListener('click', function(){
@@ -1406,6 +1544,7 @@
   buildPresets();
 
   $('presetList').addEventListener('click', function(e){
+    if(orderType !== '7set') return;
     var b = e.target.closest('button[data-preset]');
     if(!b) return;
     var p = PRESETS[Number(b.getAttribute('data-preset'))];
@@ -1492,34 +1631,85 @@
     }
   }
 
+  /* v12: goods 모드 단품 오일 리스트 향 칩 */
+  function buildExtraFamilies(){
+    var box = $('extraFamChips');
+    box.innerHTML = '';
+    FAMILIES.forEach(function(f){
+      var n = 0;
+      OILS.forEach(function(o){ if(f === '전체' || SCENT[o] === f) n++; });
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-efam', f);
+      if(f === extraFamily) b.className = 'on';
+      b.innerHTML = '<span>' + f + '</span><i>' + n + '</i>';
+      box.appendChild(b);
+    });
+  }
+  $('extraFamChips').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-efam]');
+    if(!b) return;
+    extraFamily = b.getAttribute('data-efam');
+    buildExtraFamilies();
+    renderExtras();
+  });
+
   function renderOils(){
+    var lim = oilLimit();
     var n = count();
-    var full = n >= SET_SIZE;
+    var full = lim > 0 && n >= lim;
     Array.prototype.forEach.call(grid.children, function(card, i){
       var on = !!picked[i];
       card.classList.toggle('sel', on);
-      card.classList.toggle('blocked', !on && full);
+      card.classList.toggle('blocked', orderType !== 'lat1' && !on && full);
     });
     Array.prototype.forEach.call($('dots').children, function(d, i){
       d.classList.toggle('on', i < n);
     });
-    $('dots').classList.toggle('complete', n === SET_SIZE);
-    $('counter').classList.toggle('full', n === SET_SIZE);
+    $('dots').classList.toggle('complete', full);
+    $('counter').classList.toggle('full', full);
     $('cntTop').textContent = n;
-    $('cntBar').textContent = n;
-
-    var msg = $('barMsg');
-    if(n === SET_SIZE){
-      msg.textContent = '한 세트 완성 ✓';
-      msg.classList.add('ok');
-    } else {
-      msg.textContent = (SET_SIZE - n) + '개 더 고르면 완성';
-      msg.classList.remove('ok');
-    }
     renderChips();
     applyVisibility();
     updateFavButtons();
     renderExtras();
+    updateBar();
+  }
+
+  /* 하단 스티키 바 · 주문 유형별 진행 안내 */
+  function goodsOnlyCount(){
+    var n = 0;
+    GOODS.forEach(function(g){ n += (goodsQty[g.key] || 0); });
+    customGoods.forEach(function(c){ n += (c.qty || 0); });
+    return n;
+  }
+  function extraOilCount(){
+    var n = 0;
+    extraOilList().forEach(function(i){ n += (extraOils[i] || 0); });
+    return n;
+  }
+  function updateBar(){
+    var bc = $('barCount');
+    var msg = $('barMsg');
+    if(orderType === 'goods'){
+      var gc = goodsOnlyCount();
+      var oc = extraOilCount();
+      bc.innerHTML = '상품 <span class="num">' + gc + '</span>개 · 오일 <span class="num">' + oc + '</span>병';
+      if(gc + oc > 0){ msg.textContent = '선택 완료 ✓'; msg.classList.add('ok'); }
+      else if(extraFields.extra.value.trim()){ msg.textContent = '메모로 접수돼요 ✓'; msg.classList.add('ok'); }
+      else { msg.textContent = '상품 또는 단품 오일을 담아 주세요'; msg.classList.remove('ok'); }
+      return;
+    }
+    var n = count();
+    if(orderType === 'lat1'){
+      bc.innerHTML = '오일 1종 중 <span class="num">' + n + '</span>/1 선택';
+      if(n === 1){ msg.textContent = '오일 선택 완료 ✓'; msg.classList.add('ok'); }
+      else { msg.textContent = '오일 1종을 골라 주세요'; msg.classList.remove('ok'); }
+      return;
+    }
+    bc.innerHTML = '오일 7종 중 <span class="num">' + n + '</span>/7 선택';
+    if(n === SET_SIZE){ msg.textContent = '한 세트 완성 ✓'; msg.classList.add('ok'); }
+    else { msg.textContent = (SET_SIZE - n) + '개 더 고르면 완성'; msg.classList.remove('ok'); }
   }
 
   function renderChips(){
@@ -1543,8 +1733,14 @@
 
   function addOil(i){
     if(picked[i]) return;
+    if(orderType === 'lat1'){
+      picked = {};
+      picked[i] = true;
+      renderOils();
+      return;
+    }
     if(count() >= SET_SIZE){
-      toast('7가지만 담을 수 있어요.\n추가 세트는 아래 03번 추가 주문에서 담아 주세요');
+      toast('7가지만 담을 수 있어요.\n추가 세트는 아래 03번에서 담아 주세요');
       return;
     }
     picked[i] = true;
@@ -1612,7 +1808,7 @@
   function renderFavorites(){
     var block = $('myFavBlock');
     var box = $('favList');
-    if(!favorites.length){
+    if(orderType !== '7set' || !favorites.length){
       block.hidden = true;
       box.innerHTML = '';
       pendingFavDelete = -1;
@@ -1651,6 +1847,7 @@
     return Array.prototype.indexOf.call($('favList').children, el);
   }
   function applyFavorite(f){
+    if(orderType !== '7set') return;
     var set = {}, n = 0;
     f.oils.forEach(function(name){
       var i = OILS.indexOf(name);
@@ -1705,7 +1902,7 @@
     return null;
   }
   function updateFavButtons(){
-    var full = count() === SET_SIZE;
+    var full = orderType === '7set' && count() === SET_SIZE;
     var match = full ? findFavoriteByOils(currentOilNames()) : null;
     var label = match
       ? ('★ 즐겨찾기 ‘' + match.name + '’ 저장됨 · 이름 바꾸기')
@@ -1715,10 +1912,12 @@
     a.classList.toggle('saved', !!match);
     a.textContent = label;
     var b = $('btnSaveFavDone');
+    b.hidden = orderType !== '7set';
     b.classList.toggle('saved', !!match);
     b.textContent = label;
   }
   function openFavModal(){
+    if(orderType !== '7set') return;
     var names = currentOilNames();
     if(names.length !== SET_SIZE){
       toast('오일 7종을 모두 고른 뒤 저장할 수 있어요');
@@ -1805,6 +2004,7 @@
       return;
     }
     extraOils[i] = cur + 1;
+    if(orderType === 'goods') setFieldError('f-extra', false);
     renderExtras();
   }
   function removeExtraOil(i){
@@ -1872,11 +2072,14 @@
     var raw = $('extraOilSearch').value;
     var q = raw.trim();
     var qNorm = normQuery(q);
-    var showList = extraShowAll || !!q;
+    var isGoodsMode = orderType === 'goods';
+    var famFilter = isGoodsMode && extraFamily !== '전체';
+    var showList = isGoodsMode || extraShowAll || !!q;
     extraGrid.hidden = !showList;
     var shown = 0;
     Array.prototype.forEach.call(extraGrid.children, function(card, i){
-      var hit = oilMatches(OILS[i], qNorm);
+      var famOK = !famFilter || SCENT[OILS[i]] === extraFamily;
+      var hit = oilMatches(OILS[i], qNorm) && famOK;
       var qty = extraOils[i] || 0;
       card.classList.toggle('hide', !hit);
       card.classList.toggle('sel', qty > 0);
@@ -1886,8 +2089,9 @@
     $('btnExtraSearchClear').hidden = !raw;
 
     var meta = $('extraSearchMeta');
-    if(q){
-      meta.textContent = '‘' + q + '’ 검색 결과 ' + shown + '종';
+    if(q || famFilter){
+      meta.textContent = (famFilter ? extraFamily + ' · ' : '') +
+        (q ? ('‘' + q + '’ 검색 결과 ' + shown + '종') : ('오일 ' + shown + '종'));
       meta.hidden = false;
     } else {
       meta.hidden = true;
@@ -1898,12 +2102,13 @@
     if(showList && shown === 0){
       $('extraOilEmpty').textContent = q
         ? ('‘' + q + '’ 검색 결과가 없어요. 다른 이름이나 초성(예: ㄹㅂㄷ)으로 찾아보세요.')
-        : '해당하는 오일이 없어요.';
+        : (famFilter ? '‘' + extraFamily + '’ 향 오일이 없어요. ‘전체’에서 다시 찾아보세요.' : '해당하는 오일이 없어요.');
     }
 
-    $('btnExtraMore').hidden = !!q;
+    $('btnExtraMore').hidden = !!q || isGoodsMode;
     $('btnExtraMore').textContent = extraShowAll ? '오일 목록 접기' : '오일 34종 전체 보기';
     $('btnExtraMore').setAttribute('aria-expanded', extraShowAll ? 'true' : 'false');
+    updateBar();
   }
 
   $('setPlus').addEventListener('click', function(){ changeExtraSets(1); });
@@ -1931,10 +2136,10 @@
   });
 
   $('btnClearExtraOils').addEventListener('click', function(){
-    if(!extraOilList().length){ toast('비울 추가 오일이 없어요'); return; }
+    if(!extraOilList().length){ toast('비울 오일이 없어요'); return; }
     extraOils = {};
     renderExtras();
-    toast('추가한 오일을 비웠어요');
+    toast('담은 오일을 비웠어요');
   });
 
   $('extraOilSearch').addEventListener('input', function(){ renderExtras(); });
@@ -1988,6 +2193,7 @@
     }
     var next = cur + delta;
     if(next <= 0){ delete goodsQty[key]; } else { goodsQty[key] = next; }
+    setFieldError('f-extra', false);
     renderGoods();
   }
   function changeCustomQty(cid, delta){
@@ -2044,6 +2250,7 @@
     }
     customGoods.push({ id: ++customGoodsSeq, name: name, qty: 1 });
     inp.value = '';
+    setFieldError('f-extra', false);
     renderGoods();
     toast('‘' + name + '’ 1개를 담았어요');
     try{ inp.focus(); }catch(e){}
@@ -2104,6 +2311,7 @@
     var box = $('goodsChips');
     if(!hasGoodsSelected()){
       box.innerHTML = '<span class="empty">아직 담은 상품이 없어요</span>';
+      updateBar();
       return;
     }
     box.innerHTML = '';
@@ -2132,6 +2340,7 @@
         '<button type="button" class="rm" data-act="remove" aria-label="' + escapeHtml(c.name) + ' 삭제">✕</button>';
       box.appendChild(chip);
     });
+    updateBar();
   }
 
   function resetGoods(){
@@ -2206,20 +2415,45 @@
   renderGoods();
 
   /* 추가 주문을 구글 폼 · 주문서에 넣을 텍스트로 합친다 (없으면 빈 문자열) */
-  function buildExtraText(){
+  function buildExtraBody(){
     var lines = [];
-    if(extraSets > 0) lines.push('[세트 추가] 동일 7종 ×' + extraSets + '세트');
     var list = extraOilList();
-    if(list.length){
-      lines.push('[오일 추가] ' + list.map(function(i){
-        return OILS[i] + ' ' + extraOils[i] + '병';
-      }).join(', '));
-    }
     var goods = goodsSummaryText();
-    if(goods) lines.push('[상품 추가] ' + goods);
+    if(orderType === 'goods'){
+      /* v12: 판매제품 주문 — 판매제품 9종 + 단품 오일 34종(수량 자유) */
+      if(goods) lines.push('[상품 추가] ' + goods);
+      if(list.length){
+        lines.push('[단품 오일] ' + list.map(function(i){
+          return OILS[i] + ' ' + extraOils[i] + '개';
+        }).join(', '));
+      }
+    } else {
+      if(orderType === '7set' && extraSets > 0) lines.push('[세트 추가] 동일 7종 ×' + extraSets + '세트');
+      if(list.length){
+        lines.push('[오일 추가] ' + list.map(function(i){
+          return OILS[i] + ' ' + extraOils[i] + '병';
+        }).join(', '));
+      }
+      if(goods) lines.push('[상품 추가] ' + goods);
+    }
     var memo = extraFields.extra.value.trim().replace(/\s*\n+\s*/g, ' / ');
     if(memo) lines.push('[기타] ' + memo);
     return lines.join('\n');
+  }
+  /* v12: extra_order · 추가주문 첫 줄에 주문 유형을 적는다 */
+  function extraWithType(body){
+    return '[주문유형] ' + typeFull() + (body ? '\n' + body : '');
+  }
+  function buildExtraText(){
+    return extraWithType(buildExtraBody());
+  }
+  /* 주문서(영수증)에 보여 줄용 추가주문 본문 — goods 모드에서는 [상품 추가] 접두어를 빠는다 */
+  function displayBodyText(body, type){
+    var s = String(body == null ? '' : body);
+    if(type !== 'goods') return s;
+    return s.split('\n').map(function(l){
+      return l.replace(/^\[상품\s*추가\]\s*/, '');
+    }).join('\n');
   }
 
   /* ===== 6. 토스트 ===== */
@@ -2256,7 +2490,16 @@
     if(!v.phone){ $('phoneErr').textContent = '연락처를 적어 주세요.'; setFieldError('f-phone', true); errors.push({ id:'sec-info', msg:'연락처를 적어 주세요' }); }
     else if(!PHONE_RE.test(v.phone)){ $('phoneErr').textContent = '010-1234-5678 형식으로 입력해 주세요.'; setFieldError('f-phone', true); errors.push({ id:'sec-info', msg:'연락처 형식을 확인해 주세요' }); }
     if(!v.address){ setFieldError('f-address', true); errors.push({ id:'sec-info', msg:'주소를 적어 주세요' }); }
-    if(count() !== SET_SIZE){ errors.push({ id:'sec-oils', msg:'오일을 7가지 골라 주세요' }); }
+    if(orderType === 'goods'){
+      if(goodsOnlyCount() + extraOilCount() === 0 && !extraFields.extra.value.trim()){
+        setFieldError('f-extra', true);
+        errors.push({ id:'sec-extra', msg:'판매제품·단품 오일을 1개 이상 선택하거나 기타 메모를 적어 주세요' });
+      }
+    } else if(orderType === 'lat1'){
+      if(count() !== 1){ errors.push({ id:'sec-oils', msg:'LAT검사 결과 오일을 1가지 골라 주세요' }); }
+    } else {
+      if(count() !== SET_SIZE){ errors.push({ id:'sec-oils', msg:'오일을 7가지 골라 주세요' }); }
+    }
     if(!$('consent').checked){ setFieldError('f-consent', true); errors.push({ id:'sec-consent', msg:'개인정보 수집·이용에 동의해 주세요' }); }
     return errors;
   }
@@ -2269,6 +2512,10 @@
   var sending = false;
   var quickExtraOverride = null;   // v8: 바로 주문은 지난 주문의 추가주문 텍스트를 그대로 전송
 
+  /* v12: 구글 폼의 ‘엔라이팅 7구함 오일 구성’ 문항은 필수 + ‘정확히 7개’ 검증이라
+     7구세트(7종) 주문만 그대로 보낼 수 있다. LAT 1종·판매제품 주문은 구글 폼에 넣지 않고 Supabase에만 저장한다. */
+  function usesGoogleForm(){ return orderType === '7set'; }
+
   function buildFormParams(){
     var params = new URLSearchParams();
     params.append(ENTRY.consent, '위 내용에 동의합니다');
@@ -2276,10 +2523,13 @@
     params.append(ENTRY.name, fields.name.value.trim());
     params.append(ENTRY.phone, fields.phone.value.trim());
     params.append(ENTRY.address, fields.address.value.trim());
-    Object.keys(picked).map(Number).sort(function(a,b){ return a-b; }).forEach(function(i){
-      params.append(ENTRY.oils, OILS[i]);
-    });
-    params.append(ENTRY.extra, quickExtraOverride !== null ? quickExtraOverride : buildExtraText());
+    if(orderType !== 'goods'){
+      Object.keys(picked).map(Number).sort(function(a,b){ return a-b; }).forEach(function(i){
+        params.append(ENTRY.oils, OILS[i]);
+      });
+    }
+    var body = quickExtraOverride !== null ? quickExtraOverride : buildExtraBody();
+    params.append(ENTRY.extra, extraWithType(body));
     params.append(ENTRY.request, extraFields.request.value.trim());
     params.append(ENTRY.card, extraFields.card.value.trim());
     params.append('fvv', '1');
@@ -2302,15 +2552,16 @@
     return s ? s : null;
   }
   function buildSupabasePayload(){
-    var oils = Object.keys(picked).map(Number).sort(function(a,b){ return a - b; }).map(function(i){ return OILS[i]; });
+    var oils = orderType === 'goods' ? [] : Object.keys(picked).map(Number).sort(function(a,b){ return a - b; }).map(function(i){ return OILS[i]; });
     var isQuick = quickExtraOverride !== null;
+    var body = isQuick ? String(quickExtraOverride || '') : buildExtraBody();
     return {
       branch: fields.branch.value.trim(),
       recipient_name: fields.name.value.trim(),
       phone: fields.phone.value.trim(),
       address: fields.address.value.trim(),
       oils: oils,
-      extra_order: optText(isQuick ? quickExtraOverride : buildExtraText()),
+      extra_order: optText(extraWithType(body)),
       request_note: optText(extraFields.request.value),
       card_message: optText(extraFields.card.value),
       source: isQuick ? 'quick_reorder' : 'web'
@@ -2371,10 +2622,12 @@
 
     var formUrl = $('gf').action;
     var params = buildFormParams();
+    var sendForm = usesGoogleForm();
 
     if(window.fetch){
       /* v10: 구글 폼과 Supabase DB에 병렬 저장 — 한쪽이라도 성공하면 완료 화면으로 */
-      var pending = 2;
+      /* v12: LAT 1종·판매제품 주문은 구글 폼(오일 7개 필수)에 넣지 않고 Supabase에만 저장 */
+      var pending = sendForm ? 2 : 1;
       var succeeded = false;
       function settle(ok){
         if(ok) succeeded = true;
@@ -2384,21 +2637,28 @@
         if(pending <= 0) fail();
       }
 
-      fetch(formUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: params.toString()
-      }).then(function(){
-        settle(true);
-      }).catch(function(err){
-        console.warn('[Dear me] 구글 폼 전송 실패, sendBeacon 시도', err);
-        var beaconOk = false;
-        try{ beaconOk = !!(navigator.sendBeacon && navigator.sendBeacon(formUrl, params)); }catch(e){}
-        settle(beaconOk);
-      });
+      if(sendForm){
+        fetch(formUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: params.toString()
+        }).then(function(){
+          settle(true);
+        }).catch(function(err){
+          console.warn('[Dear me] 구글 폼 전송 실패, sendBeacon 시도', err);
+          var beaconOk = false;
+          try{ beaconOk = !!(navigator.sendBeacon && navigator.sendBeacon(formUrl, params)); }catch(e){}
+          settle(beaconOk);
+        });
+      }
 
       sendSupabase(settle);
+      return;
+    }
+
+    if(!sendForm){
+      fail();
       return;
     }
 
@@ -2481,19 +2741,27 @@
 
   /* 카톡으로 붙여넣을 주문서 텍스트 */
   function buildSlipText(o){
+    var type = normalizeType(o.orderType || o.type || '7set');
     var oils = o.oils || [];
     var lines = [];
     lines.push('[Dear Me · 디어미 연구소] 주문 접수 완료');
     lines.push(o.dateStr || '');
     lines.push('');
+    lines.push('주문 유형 · ' + (TYPE_META[type] ? TYPE_META[type].full : TYPE_META['7set'].full));
+    lines.push('');
     lines.push('지점명 · ' + (o.branch || '-'));
     lines.push('받으시는 분 · ' + (o.name || '-'));
     lines.push('연락처 · ' + (o.phone || '-'));
     lines.push('주소 · ' + (o.address || '-'));
-    lines.push('');
-    lines.push('오일 구성 · ' + oils.length + '종');
-    oils.forEach(function(n, i){ lines.push(' ' + pad2(i + 1) + '  ' + n); });
-    [['추가주문', o.extra], ['요청사항', o.request], ['손편지', o.card]].forEach(function(p){
+    if(type !== 'goods'){
+      lines.push('');
+      lines.push('오일 구성 · ' + oils.length + '종');
+      oils.forEach(function(n, i){ lines.push(' ' + pad2(i + 1) + '  ' + n); });
+    }
+    if(o.extra){
+      lines.push('', (type === 'goods' ? '주문 상품' : '추가주문') + ' · ' + String(o.extra).replace(/\n/g, '\n  '));
+    }
+    [['요청사항', o.request], ['손편지', o.card]].forEach(function(p){
       if(p[1]) lines.push('', p[0] + ' · ' + String(p[1]).replace(/\n/g, '\n  '));
     });
     lines.push('');
@@ -2504,44 +2772,51 @@
 
   function showDone(){
     var list = $('summaryList');
-    var oilNames = Object.keys(picked).map(Number).sort(function(a,b){return a-b;}).map(function(i){return OILS[i];});
-    var oilsText = oilNames.join(', ');
-    var extraText = quickExtraOverride !== null ? quickExtraOverride : buildExtraText();
-    var rows = [
-      ['지점명', fields.branch.value.trim()],
-      ['받으시는 분', fields.name.value.trim()],
-      ['연락처', fields.phone.value.trim()],
-      ['주소', fields.address.value.trim()],
-      ['오일 구성', oilsText]
-    ];
-    if(extraText) rows.push(['추가주문', extraText]);
-    if(extraFields.request.value.trim()) rows.push(['요청사항', extraFields.request.value.trim()]);
-    if(extraFields.card.value.trim()) rows.push(['손편지', extraFields.card.value.trim()]);
+    var type = orderType;
+    var oilNames = type === 'goods' ? [] : Object.keys(picked).map(Number).sort(function(a,b){return a-b;}).map(function(i){return OILS[i];});
+    var bodyExtra = quickExtraOverride !== null ? String(quickExtraOverride || '') : buildExtraBody();
+    var extraShown = displayBodyText(bodyExtra, type);
+    var extraLabel = type === 'goods' ? '주문 상품' : '추가주문';
+    var vBranch = fields.branch.value.trim();
+    var vName = fields.name.value.trim();
+    var vPhone = fields.phone.value.trim();
+    var vAddress = fields.address.value.trim();
+    var vRequest = extraFields.request.value.trim();
+    var vCard = extraFields.card.value.trim();
+
+    var rows = [['주문 유형', typeFull()]];
+    rows.push(['지점명', vBranch], ['받으시는 분', vName], ['연락처', vPhone], ['주소', vAddress]);
+    if(type !== 'goods') rows.push(['오일 구성', oilNames.join(', ')]);
+    if(extraShown) rows.push([extraLabel, extraShown]);
+    if(vRequest) rows.push(['요청사항', vRequest]);
+    if(vCard) rows.push(['손편지', vCard]);
 
     /* 카톡으로 붙여넣을 주문서 */
     lastOrderText = buildSlipText({
       dateStr: todayString(),
-      branch: rows[0][1],
-      name: rows[1][1],
-      phone: rows[2][1],
-      address: rows[3][1],
+      orderType: type,
+      branch: vBranch,
+      name: vName,
+      phone: vPhone,
+      address: vAddress,
       oils: oilNames,
-      extra: extraText,
-      request: extraFields.request.value.trim(),
-      card: extraFields.card.value.trim()
+      extra: extraShown,
+      request: vRequest,
+      card: vCard
     });
 
     /* 다음 방문 때 원클릭 재주문할 수 있게 최근 주문 저장 */
     saveLastOrder({
+      orderType: type,
       dateStr: todayString(),
-      branch: rows[0][1],
-      name: rows[1][1],
-      phone: rows[2][1],
-      address: rows[3][1],
+      branch: vBranch,
+      name: vName,
+      phone: vPhone,
+      address: vAddress,
       oils: oilNames.slice(),
-      extra: extraText,
-      request: extraFields.request.value.trim(),
-      card: extraFields.card.value.trim(),
+      extra: bodyExtra,
+      request: vRequest,
+      card: vCard,
       slipText: lastOrderText
     });
 
@@ -2552,8 +2827,11 @@
           return '<li><b>' + pad2(i + 1) + '</b><span>' + escapeHtml(n) + '</span></li>';
         }).join('') + '</ol></dd>';
       }
-      if(r[0] === '추가주문'){
-        return '<dt>추가주문</dt><dd class="multiline">' + escapeHtml(r[1] || '-') + '</dd>';
+      if(r[0] === '주문 유형'){
+        return '<dt>주문 유형</dt><dd>' + escapeHtml(r[1] || '-') + '</dd>';
+      }
+      if(r[0] === '추가주문' || r[0] === '주문 상품'){
+        return '<dt>' + r[0] + '</dt><dd class="multiline">' + escapeHtml(r[1] || '-') + '</dd>';
       }
       return '<dt>' + r[0] + '</dt><dd>' + escapeHtml(r[1] || '-') + '</dd>';
     }).join('');
@@ -2602,7 +2880,7 @@
     $('extraOilSearch').value = '';
     $('consent').checked = false;
     setFieldError('f-consent', false);
-    renderOils();
+    setFieldError('f-extra', false);
     $('done').hidden = true;
     $('hero').hidden = false;
     $('main').hidden = false;
@@ -2611,17 +2889,120 @@
     $('oilSearch').value = '';
     activeFamily = '전체';
     buildFamilies();
+    applyOrderType('7set', { silent:true });
     Array.prototype.forEach.call(grid.children, function(c){ c.classList.remove('hide'); });
     applyVisibility();
     window.scrollTo(0, 0);
+  });
+
+  /* ===== v12. 주문 유형 전환 ===== */
+  function buildDots(n){
+    var box = $('dots');
+    box.innerHTML = '';
+    for(var i = 0; i < n; i++) box.appendChild(document.createElement('i'));
+  }
+  function syncTypeParam(){
+    try{
+      var u = new URL(window.location.href);
+      if(orderType === '7set') u.searchParams.delete('type');
+      else u.searchParams.set('type', orderType);
+      var next = u.pathname + (u.search ? u.search : '') + u.hash;
+      window.history.replaceState(null, '', next);
+    }catch(e){}
+  }
+  function applyOrderType(type, opts){
+    opts = opts || {};
+    type = normalizeType(type);
+    orderType = type;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.type-card'), function(c){
+      var on = c.getAttribute('data-type') === type;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    var isGoods = type === 'goods';
+    var isLat = type === 'lat1';
+
+    /* 02 오일 선택 섹션 */
+    $('sec-oils').hidden = isGoods;
+    if(type === '7set'){
+      $('secOilsTitle').textContent = '엔라이팅 오일 7종 선택';
+      $('oilTopDesc').textContent = '엔라이팅 7구함 · 7병 1세트';
+      $('counterDen').textContent = '/ 7';
+      $('setNote').innerHTML = '34가지 오일 중 <b>7가지</b>를 골라 주세요. 오일은 1병씩 담깁니다.<br>추가 세트·오일 단품·쇼핑백 같은 오일 외 상품은 아래 <b>03번 ‘추가 상품’</b>에서 바로 담으실 수 있어요.';
+    } else if(isLat){
+      $('secOilsTitle').textContent = 'LAT검사 결과 오일 1종 선택';
+      $('oilTopDesc').textContent = 'LAT검사 결과 · 1종 선택';
+      $('counterDen').textContent = '/ 1';
+      $('setNote').innerHTML = '34가지 오일 중 <b>1가지</b>만 골라 주세요. LAT검사 결과로 안내받은 오일을 누르면 바로 선택되고, 다른 오일을 누르면 선택이 바뀝니다.';
+    }
+    var showPresets = (type === '7set');
+    $('presetLabel').hidden = !showPresets;
+    $('presetList').hidden = !showPresets;
+
+    /* LAT 1종으로 바꾸면 7종 선택분은 1종만 남긴다 */
+    if(isLat && count() > 1){
+      var first = Object.keys(picked).map(Number).sort(function(a,b){ return a - b; })[0];
+      picked = {};
+      if(first !== undefined) picked[first] = true;
+      if(!opts.silent) toast('LAT검사 1종 주문이라 오일 1종만 남겼어요');
+    }
+
+    /* 추가 상품 · 메시지 섹션 */
+    $('secExtraStep').textContent = isGoods ? '02' : '03';
+    $('secExtraTitle').textContent = isGoods ? '디어미연구소 판매제품 선택 · 메시지' : '추가상품 9종 · 메시지';
+    $('secExtraDesc').textContent = isGoods
+      ? '판매제품 9종과 단품 오일 34종 중 필요한 수량을 담거나, 아래 기타 메모에 원하시는 내용을 적어 주세요. 목록에 없는 품목은 직접 추가할 수 있어요. (최소 1개 이상 선택 또는 메모 필수)'
+      : (isLat
+        ? '쇼핑백·정제수 같은 추가상품과 오일 단품을 더하실 수 있어요. 추가하지 않으셔도 괜찮아요.'
+        : '쇼핑백·정제수 같은 오일 외 상품과 오일 단품을 추가하실 수 있어요. 필요한 만큼만 담아 주세요.');
+    $('extraSetBlock').hidden = isGoods || isLat;
+    $('extraOilBlock').hidden = false;
+    $('extraOilBlockLabel').textContent = isGoods ? '단품 오일 34종' : '오일 단품 추가';
+    $('extraPickedLabel').textContent = isGoods ? '담은 단품 오일' : '추가한 오일';
+    $('extraOilHint').hidden = !isGoods;
+    $('extraFamChips').hidden = !isGoods;
+    $('extraOilSearch').placeholder = isGoods ? '단품 오일 이름 · 초성 검색 (ㄹㅂㄷ)' : '추가할 오일 이름 · 초성 검색 (ㄹㅂㄷ)';
+    $('goodsBlockLabel').textContent = isGoods ? '판매제품 9종' : '오일 외 상품 추가';
+    $('goodsHint').textContent = isGoods
+      ? '필요한 수량만큼 − / + 로 담아 주세요. 판매제품·단품 오일을 담지 않으실 때는 아래 기타 메모에 주문 내용을 적어 주세요. (최소 1개 이상 선택 또는 메모 필수)'
+      : '필요한 수량만큼 − / + 로 담아 주세요. 목록에 없는 품목은 이름을 적어 직접 추가할 수 있어요.';
+    $('secConsentStep').textContent = isGoods ? '03' : '04';
+    setFieldError('f-extra', false);
+
+    /* goods: 판매제품 9종을 단품 오일 34종 위에, 그 외: 오일 단품 → 오일 외 상품 순서 */
+    var blocksHost = $('extraGoodsBlock').parentNode;
+    if(isGoods) blocksHost.insertBefore($('extraGoodsBlock'), $('extraOilBlock'));
+    else blocksHost.insertBefore($('extraOilBlock'), $('extraGoodsBlock'));
+
+    if(isGoods) buildExtraFamilies();
+    else { extraFamily = '전체'; }
+
+    if(!opts.noUrl) syncTypeParam();
+
+    buildDots(isLat ? 1 : SET_SIZE);
+    renderFavorites();
+    updateFavButtons();
+    renderOils();
+  }
+
+  $('typePicker').addEventListener('click', function(e){
+    var b = e.target.closest('.type-card');
+    if(!b) return;
+    var t = b.getAttribute('data-type');
+    if(t === orderType) return;
+    applyOrderType(t);
   });
 
   /* ===== 시작 ===== */
   loadSavedIntoForm();
   renderRecent();
   favorites = readFavorites();
-  renderFavorites();
-  renderOils();
+  buildExtraFamilies();
+  var initialType = '7set';
+  try{ initialType = normalizeType(new URLSearchParams(window.location.search).get('type')); }catch(e){}
+  applyOrderType(initialType, { silent:true });
 })();
 </script>
 </body>

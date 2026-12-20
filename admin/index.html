@@ -245,6 +245,17 @@
   .or-side{grid-area:side;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
   .or-date{font-family:var(--serif);font-size:12px;letter-spacing:.04em;color:var(--bronze);white-space:nowrap}
   .or-memo{font-size:10.5px;color:var(--bronze-soft);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .trk-chip{
+    display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1px solid var(--line);border-radius:2px;
+    font-size:10.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap;line-height:1;
+    background:#FCFBF8;color:var(--bronze);max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  }
+  .trk-chip.tr-wait{background:var(--stone-soft);border-color:var(--line);color:var(--bronze)}
+  .trk-chip.tr-pick{background:var(--sage-bg);border-color:#D7DCC8;color:var(--sage)}
+  .trk-chip.tr-move{background:var(--paid-bg);border-color:var(--paid-line);color:var(--paid)}
+  .trk-chip.tr-out{background:var(--req-bg);border-color:var(--req-line);color:var(--req)}
+  .trk-chip.tr-done{background:var(--new-bg);border-color:var(--new-line);color:var(--new)}
+  .trk-chip.tr-err{background:var(--warn-bg);border-color:#E8CFC6;color:var(--warn)}
 
   /* ---------- badges ---------- */
   .badge{
@@ -362,6 +373,38 @@
   .memo-state{font-size:11px;color:var(--muted);line-height:1.5}
   .memo-state.dirty{color:var(--bronze)}
   .memo-state.ok{color:var(--sage)}
+  .trk-now{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;min-height:24px}
+  .trk-badge{
+    display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:2px;border:1px solid var(--line);
+    font-size:11.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap;
+    background:var(--stone-soft);color:var(--bronze);
+  }
+  .trk-badge.tr-wait{background:var(--stone-soft);border-color:var(--line);color:var(--bronze)}
+  .trk-badge.tr-pick{background:var(--sage-bg);border-color:#D7DCC8;color:var(--sage)}
+  .trk-badge.tr-move{background:var(--paid-bg);border-color:var(--paid-line);color:var(--paid)}
+  .trk-badge.tr-out{background:var(--req-bg);border-color:var(--req-line);color:var(--req)}
+  .trk-badge.tr-done{background:var(--new-bg);border-color:var(--new-line);color:var(--new)}
+  .trk-badge.tr-err{background:var(--warn-bg);border-color:#E8CFC6;color:var(--warn)}
+  .trk-when{font-size:11px;color:var(--muted);white-space:nowrap}
+  .trk-none{font-size:11.5px;color:var(--muted)}
+  .trk-grid{display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px}
+  .trk-field{display:block;min-width:0}
+  .trk-field span{display:block;margin:0 0 5px;font-size:10px;letter-spacing:.12em;color:var(--bronze)}
+  .trk-field select,.trk-field input{
+    width:100%;height:42px;border:1px solid var(--line);border-radius:2px;background:var(--paper);
+    padding:0 11px;font-size:16px;color:var(--espresso);outline:none;letter-spacing:inherit;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .trk-field select{
+    -webkit-appearance:none;appearance:none;padding-right:26px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A7254' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center;background-size:12px 12px;
+  }
+  .trk-field select:focus,.trk-field input:focus{border-color:var(--espresso);box-shadow:0 0 0 3px rgba(35,31,28,.06)}
+  .trk-field input::placeholder{color:var(--bronze-soft)}
+  .trk-field select:disabled,.trk-field input:disabled{background-color:var(--stone-soft);color:var(--muted)}
+  .trk-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .trk-actions .btn{flex:1 1 130px}
   .m-actions{display:flex;gap:8px;flex-wrap:wrap}
   .m-actions .btn{flex:1 1 180px}
 
@@ -417,10 +460,12 @@
     .stepper{gap:4px}
     .st-btn{height:46px;font-size:11.5px}
     .login-card{padding:36px 24px 26px}
+    .trk-field select,.trk-field input{height:44px}
   }
   @media (max-width: 380px){
     .sum-val{font-size:23px}
     .sum-lab i{display:none}
+    .trk-grid{grid-template-columns:minmax(0,1fr)}
   }
 </style>
 </head>
@@ -606,6 +651,13 @@
   var LS_KEY = 'dearme_admin_session_v1';
   var STATUSES = ['신규', '결제요청', '결제완료', '발송완료'];
   var STATUS_CLASS = { '신규':'st-new', '결제요청':'st-req', '결제완료':'st-paid', '발송완료':'st-sent' };
+  var CARRIERS = ['CJ대한통운', '한진택배', '롯데택배', '우체국택배', '로젠택배'];
+  var TRACK_RE = /\[송장:([^|\]]+)\|([^|\]]+)\|([^|\]]*)(?:\|([^\]]*))?\]/;
+  var TRACK_STATUS_CLASS = {
+    '확인대기':'tr-wait', '집화대기':'tr-wait', '집화완료':'tr-pick',
+    '이동중':'tr-move', '배달출발':'tr-out', '배송완료':'tr-done',
+    '보관중':'tr-pick', '배송예외':'tr-err'
+  };
   var OILS = ['라벤더','페퍼민트','블랙페퍼','로즈마리','로즈우드','패출리','클라리세이지','바질','티트리','유칼립투스','그레이프프루트','베르가못','시더우드','사이프러스','레몬','카모마일저먼','만다린','스피어민트','클로브','로즈 앱솔루트','진저','마조람','주니퍼베리','레몬그라스','프랑킨센스','샌달우드','자스민','미르','메이창','베티버','일랑일랑','라임','시나몬','제라늄'];
   var TZ_OFFSET_MS = 9 * 3600 * 1000;
   var WEEKDAYS = ['일','월','화','수','목','금','토'];
@@ -808,6 +860,79 @@
       status: r.status ? String(r.status) : '신규',
       memo: r.memo == null ? '' : String(r.memo)
     };
+  }
+
+  /* ===== 3-1. 송장 태그 (memo 컬럼 한 줄 형식) =====
+     [송장:택배사|송장번호|배송상태|갱신시각]  예) [송장:CJ대한통운|123456789012|확인대기|12-20 16:00]
+     실제 사람이 쓴 관리자 메모와는 한 줄 태그로 분리해 저장한다. */
+  function fmtTrackStamp(){
+    var k = kstDate(Date.now());
+    return pad2(k.getUTCMonth()+1) + '-' + pad2(k.getUTCDate()) + ' ' + pad2(k.getUTCHours()) + ':' + pad2(k.getUTCMinutes());
+  }
+  function parseTracking(memo){
+    var m = TRACK_RE.exec(str(memo));
+    if(!m) return null;
+    var carrier = (m[1] || '').trim();
+    var number = (m[2] || '').trim();
+    if(!number) return null;
+    return {
+      carrier: carrier || CARRIERS[0],
+      number: number,
+      status: (m[3] || '').trim() || '확인대기',
+      updatedAt: (m[4] || '').trim()
+    };
+  }
+  function stripTracking(memo){
+    var s = str(memo);
+    if(!s) return '';
+    s = s.replace(/[ \t]*\[송장:[^\]]*\][ \t]*/g, '');
+    s = s.replace(/\r\n/g, '\n').replace(/\n[ \t]*\n(?:[ \t]*\n)*/g, '\n\n');
+    return s.replace(/^\s+|\s+$/g, '');
+  }
+  function sanitizeTrackNo(v){
+    return str(v).replace(/[\s\-]/g, '').replace(/[|\]]/g, '');
+  }
+  function trackingTag(t){
+    if(!t) return '';
+    var number = sanitizeTrackNo(t.number);
+    if(!number) return '';
+    var carrier = str(t.carrier).trim().replace(/[|\]]/g, '') || CARRIERS[0];
+    var status = str(t.status).trim() || '확인대기';
+    var stamp = str(t.updatedAt).trim();
+    return '[송장:' + carrier + '|' + number + '|' + status + (stamp ? '|' + stamp : '') + ']';
+  }
+  function composeMemo(humanMemo, tracking){
+    var human = stripTracking(humanMemo);
+    var tag = trackingTag(tracking);
+    if(human && tag) return human + '\n' + tag;
+    return human || tag || '';
+  }
+  function trackingClass(status){
+    return TRACK_STATUS_CLASS[status] || 'tr-wait';
+  }
+  function listTrackingHtml(trk){
+    if(!trk) return '';
+    var done = trk.status === '배송완료';
+    var label = done ? '✅ 배송완료' : ('🚚 ' + trk.carrier + ' · ' + trk.status);
+    return '<span class="trk-chip ' + trackingClass(trk.status) + '" title="송장번호 ' + esc(trk.number) + '">' + esc(label) + '</span>';
+  }
+  function trackingBadgeHtml(trk){
+    if(!trk) return '<span class="trk-none">아직 등록된 송장번호가 없어요</span>';
+    var done = trk.status === '배송완료';
+    var label = (done ? '✅ ' : '🚚 ') + trk.carrier + ' · ' + trk.status;
+    return '<span class="trk-badge ' + trackingClass(trk.status) + '">' + esc(label) + '</span>' +
+      (trk.updatedAt ? '<span class="trk-when">' + esc(trk.updatedAt) + ' 기준</span>' : '');
+  }
+  function carrierOptionsHtml(selected){
+    var sel = selected || CARRIERS[0];
+    var extra = '';
+    if(CARRIERS.indexOf(sel) === -1){
+      extra = '<option value="' + esc(sel) + '" selected>' + esc(sel) + '</option>';
+      sel = CARRIERS[0];
+    }
+    return extra + CARRIERS.map(function(c){
+      return '<option value="' + esc(c) + '"' + (c === sel ? ' selected' : '') + '>' + esc(c) + '</option>';
+    }).join('');
   }
 
   function isUnshipped(o){ return o.status !== '발송완료'; }
@@ -1138,9 +1263,11 @@
     var matched = state.orders.filter(function(o){
       if(state.statusFilter !== '전체' && o.status !== state.statusFilter) return false;
       if(!q) return true;
+      var trk = parseTracking(o.memo);
       var hay = norm([
         o.branch, o.recipient_name, o.phone, o.address,
-        (o.oils || []).join(' '), o.extra_order, o.memo
+        (o.oils || []).join(' '), o.extra_order, stripTracking(o.memo),
+        trk ? trk.carrier + ' ' + trk.number + ' ' + trk.status : ''
       ].join(' '));
       return hay.indexOf(q) !== -1;
     });
@@ -1253,7 +1380,9 @@
   }
 
   function orderRowHtml(o){
-    var memoShort = o.memo ? (o.memo.length > 20 ? o.memo.slice(0, 20) + '…' : o.memo) : '';
+    var trk = parseTracking(o.memo);
+    var humanMemo = stripTracking(o.memo).replace(/\s*\n+\s*/g, ' ');
+    var memoShort = humanMemo ? (humanMemo.length > 20 ? humanMemo.slice(0, 20) + '…' : humanMemo) : '';
     var exRow = parseExtra(o.extra_order);
     var hasBody = !!(exRow.sets || exRow.oils.length || exRow.goods.length || exRow.etc.length);
     return '<button type="button" class="order-row' + (o.status === '신규' ? ' is-new' : '') + '" data-id="' + esc(o.id) + '">' +
@@ -1263,7 +1392,8 @@
           '<span class="or-name">' + esc(o.recipient_name || '') + '</span>' + typeTagHtml(o) + srcHtml(o.source) + '</span>' +
         '<span class="or-sub"><span>' + esc(o.phone || '연락처 없음') + '</span>' +
           '<span class="dot"></span><span class="or-oils">' + esc(oilsSummary(o)) + '</span>' +
-          (hasBody ? '<span class="dot"></span><span>추가주문</span>' : '') + '</span>' +
+          (hasBody ? '<span class="dot"></span><span>추가주문</span>' : '') +
+          (trk ? '<span class="dot"></span>' + listTrackingHtml(trk) : '') + '</span>' +
       '</span>' +
       '<span class="or-side"><span class="or-date">' + esc(fmtShort(o.created_at)) + '</span>' +
         (memoShort ? '<span class="or-memo">메모 · ' + esc(memoShort) + '</span>' : '') + '</span>' +
@@ -1372,6 +1502,9 @@
     var sidx = STATUSES.indexOf(status);
     var telDigits = String(o.phone || '').replace(/[^0-9+]/g, '');
     var oils = o.oils || [];
+    var trk = parseTracking(o.memo);
+    var humanMemo = stripTracking(o.memo);
+    var trackDisabled = state.colMemo ? '' : ' disabled';
     var extraHtml = o.extra_order ? '<span class="multi">' + esc(o.extra_order) + '</span>' : '<span class="none">없음</span>';
     var stepper = STATUSES.map(function(s, i){
       var cls = 'st-btn' + (s === status ? ' on' : (sidx > i ? ' passed' : ''));
@@ -1393,6 +1526,21 @@
         '<h3 class="m-sec-t">주문 상태</h3>' +
         '<div class="stepper" id="mStepper">' + stepper + '</div>' +
         '<p class="m-hint" id="mStatusHint">' + (state.colStatus ? '버튼을 누르면 바로 저장돼요.' : 'DB에 status 컬럼이 아직 없어 상태를 바꿀 수 없어요.') + '</p>' +
+      '</section>' +
+      '<section class="m-sec" id="mTrackSec">' +
+        '<h3 class="m-sec-t">🚚 택배 · 송장번호</h3>' +
+        '<div class="trk-now" id="mTrackNow">' + trackingBadgeHtml(trk) + '</div>' +
+        '<div class="trk-grid">' +
+          '<label class="trk-field"><span>택배사</span>' +
+            '<select id="mTrackCarrier"' + trackDisabled + '>' + carrierOptionsHtml(trk ? trk.carrier : '') + '</select></label>' +
+          '<label class="trk-field"><span>송장번호</span>' +
+            '<input id="mTrackNo" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="송장번호 숫자 입력" value="' + esc(trk ? trk.number : '') + '"' + trackDisabled + '></label>' +
+        '</div>' +
+        '<div class="trk-actions">' +
+          '<button type="button" class="btn primary sm" id="mTrackSave"' + trackDisabled + '>송장 저장</button>' +
+          '<button type="button" class="btn ghost sm" id="mTrackSearch">🔍 배송조회</button>' +
+        '</div>' +
+        '<p class="m-hint" id="mTrackHint">' + (state.colMemo ? (trk ? '송장번호를 바꿔 저장하면 배송상태가 확인대기로 다시 시작돼요.' : '송장번호를 저장하면 주문 목록에 배송 배지가 표시돼요.') : 'DB에 memo 컬럼이 아직 없어 송장번호를 저장할 수 없어요.') + '</p>' +
       '</section>' +
       '<section class="m-sec">' +
         '<h3 class="m-sec-t">고객 정보</h3>' +
@@ -1421,10 +1569,10 @@
         '</dl>' +
       '</section>' +
       '<section class="m-sec">' +
-        '<h3 class="m-sec-t">관리자 메모 · 송장번호</h3>' +
-        '<textarea class="m-textarea" id="mMemo" placeholder="관리자 메모, 송장번호(택배사 · 운송장 번호) 등을 적어 두세요" ' + (state.colMemo ? '' : 'disabled') + '>' + esc(o.memo || '') + '</textarea>' +
+        '<h3 class="m-sec-t">관리자 메모</h3>' +
+        '<textarea class="m-textarea" id="mMemo" placeholder="관리자 메모를 적어 두세요 (송장번호는 위 🚚 택배 · 송장번호에서 입력)" ' + (state.colMemo ? '' : 'disabled') + '>' + esc(humanMemo) + '</textarea>' +
         '<div class="memo-row">' +
-          '<span class="memo-state' + (state.colMemo ? '' : ' dirty') + '" id="mMemoState">' + (state.colMemo ? (o.memo ? '저장됨' : '아직 메모 없음') : 'DB에 memo 컬럼이 아직 없어요') + '</span>' +
+          '<span class="memo-state' + (state.colMemo ? '' : ' dirty') + '" id="mMemoState">' + (state.colMemo ? (humanMemo ? '저장됨' : '아직 메모 없음') : 'DB에 memo 컬럼이 아직 없어요') + '</span>' +
           '<button type="button" class="btn ghost sm" id="mMemoSave"' + (state.colMemo ? '' : ' disabled') + '>메모 저장</button>' +
         '</div>' +
       '</section>' +
@@ -1528,14 +1676,17 @@
     if(!o) return;
     var ta = $('mMemo');
     if(!ta) return;
-    var val = ta.value.trim();
+    var val = stripTracking(ta.value);
+    if(ta.value !== val) ta.value = val;
+    var trk = parseTracking(o.memo);
+    var composed = composeMemo(val, trk);
     var btn = $('mMemoSave');
     var st = $('mMemoState');
     if(btn) btn.disabled = true;
     if(st){ st.className = 'memo-state dirty'; st.textContent = '저장 중…'; }
     try{
-      await patchOrder(id, { memo: val ? val : null });
-      o.memo = val;
+      await patchOrder(id, { memo: composed ? composed : null });
+      o.memo = composed;
       if(st){ st.className = 'memo-state ok'; st.textContent = val ? '저장됨 ✓' : '메모를 비웠어요'; }
       renderAll();
       toast(val ? '메모를 저장했어요' : '메모를 비웠어요');
@@ -1546,6 +1697,73 @@
     }finally{
       if(btn) btn.disabled = !state.colMemo;
     }
+  }
+
+  async function saveTracking(id){
+    var o = getOrder(id);
+    if(!o) return;
+    var sel = $('mTrackCarrier');
+    var inp = $('mTrackNo');
+    var hint = $('mTrackHint');
+    if(!sel || !inp) return;
+    var carrier = sel.value || CARRIERS[0];
+    var number = sanitizeTrackNo(inp.value);
+    var prev = parseTracking(o.memo);
+    var human = stripTracking(o.memo);
+    var next = null;
+    if(number){
+      var same = !!(prev && prev.number === number && prev.carrier === carrier);
+      next = {
+        carrier: carrier,
+        number: number,
+        status: same ? (prev.status || '확인대기') : '확인대기',
+        updatedAt: same ? prev.updatedAt : fmtTrackStamp()
+      };
+    }
+    var composed = composeMemo(human, next);
+    var btn = $('mTrackSave');
+    if(btn) btn.disabled = true;
+    if(hint){ hint.className = 'm-hint'; hint.textContent = '저장 중…'; }
+    try{
+      await patchOrder(id, { memo: composed ? composed : null });
+      o.memo = composed;
+      inp.value = number;
+      var now = $('mTrackNow');
+      if(now) now.innerHTML = trackingBadgeHtml(next);
+      if(hint){
+        hint.className = 'm-hint';
+        hint.textContent = number
+          ? (prev && prev.number !== number ? '새 송장번호를 저장했어요. 배송상태는 확인대기로 시작해요.' : '송장번호를 저장했어요.')
+          : '송장번호를 지웠어요.';
+      }
+      renderAll();
+      toast(number ? '송장번호를 저장했어요' : '송장번호를 지웠어요');
+    }catch(err){
+      if(err && err.code === 'SESSION_EXPIRED'){ handleSessionExpired(); return; }
+      if(hint){ hint.className = 'm-hint err'; hint.textContent = err && err.message ? err.message : '송장번호를 저장하지 못했어요.'; }
+      toast('송장 저장 실패 — ' + (err && err.message ? err.message : '다시 시도해 주세요'));
+    }finally{
+      if(btn) btn.disabled = !state.colMemo;
+    }
+  }
+
+  function openTrackingSearch(id){
+    var o = getOrder(id);
+    var inp = $('mTrackNo');
+    var sel = $('mTrackCarrier');
+    var trk = o ? parseTracking(o.memo) : null;
+    var number = inp ? sanitizeTrackNo(inp.value) : '';
+    if(!number && trk) number = trk.number;
+    if(!number){
+      toast('먼저 송장번호를 입력해 주세요');
+      if(inp) inp.focus();
+      return;
+    }
+    var carrier = (sel && sel.value) || (trk && trk.carrier) || CARRIERS[0];
+    var url = 'https://search.naver.com/search.naver?query=' + encodeURIComponent(carrier + ' ' + number);
+    var w = window.open(url, '_blank');
+    if(w){ try{ w.opener = null; }catch(e){} }
+    else toast('새 창이 차단됐어요. 브라우저의 팝업 차단을 허용해 주세요');
   }
 
   /* ===== 9. CSV 내보내기 ===== */
@@ -1568,7 +1786,7 @@
         o.request_note,
         o.card_message,
         o.source || 'web',
-        o.memo,
+        stripTracking(o.memo),
         o.id
       ].map(cell).join(','));
     });
@@ -1693,9 +1911,29 @@
       copyToClipboard(buildPaymentSms(o3)).then(function(){ toast('결제 안내 문자를 복사했어요. 문자에 붙여넣고 결제 링크를 채워 주세요'); });
       return;
     }
+    if(t.closest('#mTrackSave')){
+      if(state.selectedId) saveTracking(state.selectedId);
+      return;
+    }
+    if(t.closest('#mTrackSearch')){
+      if(state.selectedId) openTrackingSearch(state.selectedId);
+      return;
+    }
     if(t.closest('#mMemoSave')){
       if(state.selectedId) saveMemo(state.selectedId);
       return;
+    }
+  });
+
+  $('modalPanel').addEventListener('keydown', function(e){
+    if(e.target && e.target.id === 'mTrackNo' && e.key === 'Enter'){
+      e.preventDefault();
+      if(state.selectedId) saveTracking(state.selectedId);
+      return;
+    }
+    if(e.target && e.target.id === 'mMemo' && (e.metaKey || e.ctrlKey) && e.key === 'Enter'){
+      e.preventDefault();
+      if(state.selectedId) saveMemo(state.selectedId);
     }
   });
 
@@ -1704,17 +1942,11 @@
     var o = getOrder(state.selectedId);
     if(!o) return;
     var st = $('mMemoState');
-    var dirty = e.target.value.trim() !== (o.memo || '');
+    var saved = stripTracking(o.memo);
+    var dirty = stripTracking(e.target.value) !== saved;
     if(st){
-      st.className = 'memo-state' + (dirty ? ' dirty' : (o.memo ? ' ok' : ''));
-      st.textContent = dirty ? '저장되지 않은 변경이 있어요' : (o.memo ? '저장됨' : '아직 메모 없음');
-    }
-  });
-
-  $('modalPanel').addEventListener('keydown', function(e){
-    if(e.target && e.target.id === 'mMemo' && (e.metaKey || e.ctrlKey) && e.key === 'Enter'){
-      e.preventDefault();
-      if(state.selectedId) saveMemo(state.selectedId);
+      st.className = 'memo-state' + (dirty ? ' dirty' : (saved ? ' ok' : ''));
+      st.textContent = dirty ? '저장되지 않은 변경이 있어요' : (saved ? '저장됨' : '아직 메모 없음');
     }
   });
 

@@ -1135,7 +1135,7 @@
 
   function filteredOrders(){
     var q = norm(state.query);
-    return state.orders.filter(function(o){
+    var matched = state.orders.filter(function(o){
       if(state.statusFilter !== '전체' && o.status !== state.statusFilter) return false;
       if(!q) return true;
       var hay = norm([
@@ -1144,6 +1144,12 @@
       ].join(' '));
       return hay.indexOf(q) !== -1;
     });
+    var active = [], shipped = [];
+    matched.forEach(function(o){
+      if(o.status === '발송완료') shipped.push(o);
+      else active.push(o);
+    });
+    return active.concat(shipped);
   }
 
   function shippingScopeOrders(){

@@ -149,12 +149,14 @@
   .type-head{display:flex;align-items:baseline;gap:9px;margin:0 0 12px}
   .type-head .eyebrow{font-family:var(--serif);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze)}
   .type-head .kr{font-size:10.5px;letter-spacing:.04em;color:var(--bronze-soft)}
+  .type-change-btn{margin-left:auto;background:none;border:0;padding:2px 0;font-size:11px;color:var(--bronze-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .type-cards{display:flex;flex-direction:column;gap:7px}
   .type-card{
     display:flex;align-items:center;gap:12px;width:100%;text-align:left;
     border:1px solid var(--line-soft);background:#FCFBF8;border-radius:2px;
     padding:11px 12px;min-height:62px;transition:border-color .18s,background .18s;
   }
+  .type-card[hidden]{display:none}
   .type-card:active{background:var(--stone-soft)}
   .type-card .tnum{
     flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
@@ -706,7 +708,8 @@
   <!-- 주문 유형 선택 (v12) -->
   <section class="type-pick" id="typePicker" aria-label="주문 유형 선택">
     <div class="type-head">
-      <span class="eyebrow">Order Type</span><span class="kr">주문 유형을 골라 주세요</span>
+      <span class="eyebrow">Order Type</span><span class="kr" id="typeHeadKr">주문 유형을 골라 주세요</span>
+      <button type="button" class="type-change-btn" id="btnTypeExpand" hidden>다른 유형 보기</button>
     </div>
     <div class="type-cards" role="group" aria-label="주문 유형">
       <button type="button" class="type-card on" data-type="7set" aria-pressed="true">
@@ -2911,6 +2914,15 @@
       window.history.replaceState(null, '', next);
     }catch(e){}
   }
+  var typeExpanded = true;
+  function renderTypePickerVisibility(){
+    Array.prototype.forEach.call(document.querySelectorAll('.type-card'), function(c){
+      var on = c.getAttribute('data-type') === orderType;
+      c.hidden = !typeExpanded && !on;
+    });
+    if($('btnTypeExpand')) $('btnTypeExpand').hidden = typeExpanded;
+    if($('typeHeadKr')) $('typeHeadKr').textContent = typeExpanded ? '주문 유형을 골라 주세요' : '선택된 주문서';
+  }
   function applyOrderType(type, opts){
     opts = opts || {};
     type = normalizeType(type);
@@ -2921,6 +2933,8 @@
       c.classList.toggle('on', on);
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    if(opts.collapse !== undefined) typeExpanded = !opts.collapse;
+    renderTypePickerVisibility();
 
     var isGoods = type === 'goods';
     var isLat = type === 'lat1';
@@ -2989,12 +3003,17 @@
     renderOils();
   }
 
+  if($('btnTypeExpand')){
+    $('btnTypeExpand').addEventListener('click', function(){
+      typeExpanded = true;
+      renderTypePickerVisibility();
+    });
+  }
   $('typePicker').addEventListener('click', function(e){
     var b = e.target.closest('.type-card');
     if(!b) return;
     var t = b.getAttribute('data-type');
-    if(t === orderType) return;
-    applyOrderType(t);
+    applyOrderType(t, { collapse:true, silent: t === orderType });
   });
 
   /* ===== 시작 ===== */
@@ -3003,8 +3022,15 @@
   favorites = readFavorites();
   buildExtraFamilies();
   var initialType = '7set';
-  try{ initialType = normalizeType(new URLSearchParams(window.location.search).get('type')); }catch(e){}
-  applyOrderType(initialType, { silent:true });
+  var hasTypeParam = false;
+  try{
+    var spType = new URLSearchParams(window.location.search).get('type');
+    if(spType !== null){
+      hasTypeParam = true;
+      initialType = normalizeType(spType);
+    }
+  }catch(e){}
+  applyOrderType(initialType, { silent:true, collapse: hasTypeParam });
 })();
 </script>
 </body>

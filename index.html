@@ -2931,12 +2931,13 @@
       $('secOilsTitle').textContent = '엔라이팅 오일 7종 선택';
       $('oilTopDesc').textContent = '엔라이팅 7구함 · 7병 1세트';
       $('counterDen').textContent = '/ 7';
+      $('setNote').hidden = false;
       $('setNote').innerHTML = '34가지 오일 중 <b>7가지</b>를 골라 주세요. 오일은 1병씩 담깁니다.<br>추가 세트·오일 단품·쇼핑백 같은 오일 외 상품은 아래 <b>03번 ‘추가 상품’</b>에서 바로 담으실 수 있어요.';
     } else if(isLat){
       $('secOilsTitle').textContent = 'LAT검사 결과 오일 1종 선택';
-      $('oilTopDesc').textContent = 'LAT검사 결과 · 1종 선택';
+      $('oilTopDesc').textContent = '34가지 오일 중 LAT검사 결과로 주오일 1가지만 선택해주세요. 해당 오일 엽서에 남겨주시는 메시지 함께 보내드립니다.';
       $('counterDen').textContent = '/ 1';
-      $('setNote').innerHTML = '34가지 오일 중 <b>1가지</b>만 골라 주세요. LAT검사 결과로 안내받은 오일을 누르면 바로 선택되고, 다른 오일을 누르면 선택이 바뀝니다.';
+      $('setNote').hidden = true;
     }
     var showPresets = (type === '7set');
     $('presetLabel').hidden = !showPresets;

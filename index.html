@@ -1127,10 +1127,12 @@
     { key:'diffuser',   name:'디퓨저베이스',           unit:'개' },
     { key:'water',      name:'정제수',                 unit:'개' },
     { key:'bag',        name:'쇼핑백',                 unit:'개' },
-    { key:'dropbottle', name:'드롭병',                 unit:'개' },
-    { key:'pouchSmall', name:'엔라이팅파우치(소)',     unit:'개' },
-    { key:'postcard',   name:'엔라이팅엽서',           unit:'개' }
+    { key:'dropbottle', name:'드롭병',                 unit:'개',   step:10, max:200 },
+    { key:'pouchSmall', name:'엔라이팅파우치(소)',     unit:'개',   step:10, max:200 },
+    { key:'postcard',   name:'엔라이팅엽서',           unit:'세트', step:1,  max:20 }
   ];
+  function goodsStep(g){ return (g && g.step) || 1; }
+  function goodsMax(g){ return (g && g.max) || MAX_EXTRA_QTY; }
   var MAX_CUSTOM_GOODS = 10;
   var goodsQty = {};         // GOODS key -> count
   var customGoods = [];      // [{ id, name, qty }] 직접 추가 품목
@@ -2171,13 +2173,16 @@
 
   /* 기본 제공 품목 행 만들기 */
   GOODS.forEach(function(g){
+    var st = goodsStep(g);
+    var mx = goodsMax(g);
+    var unitDesc = st > 1 ? (st + g.unit) : g.unit;
     var row = document.createElement('div');
     row.className = 'set-row g-row';
     row.setAttribute('data-key', g.key);
     row.innerHTML =
       '<div class="set-info">' +
         '<span class="set-ttl">' + g.name + '</span>' +
-        '<span class="set-sub">단위 · ' + g.unit + ' (최대 ' + MAX_EXTRA_QTY + g.unit + ')</span>' +
+        '<span class="set-sub">단위 · ' + unitDesc + ' (최대 ' + mx + g.unit + ')</span>' +
       '</div>' +
       '<div class="stepper" role="group" aria-label="' + g.name + ' 수량">' +
         '<button type="button" class="st-btn off" data-act="minus" aria-label="' + g.name + ' 빼기">−</button>' +
@@ -2190,12 +2195,15 @@
   function changeGoods(key, delta){
     var g = goodsByKey(key);
     if(!g) return;
+    var st = goodsStep(g);
+    var mx = goodsMax(g);
     var cur = goodsQty[key] || 0;
-    if(delta > 0 && cur >= MAX_EXTRA_QTY){
-      toast(g.name + ' 최대 ' + MAX_EXTRA_QTY + g.unit + '까지 담을 수 있어요');
+    if(delta > 0 && cur >= mx){
+      toast(g.name + ' 최대 ' + mx + g.unit + '까지 담을 수 있어요');
       return;
     }
-    var next = cur + delta;
+    var next = cur + (delta > 0 ? st : -st);
+    if(next > mx) next = mx;
     if(next <= 0){ delete goodsQty[key]; } else { goodsQty[key] = next; }
     setFieldError('f-extra', false);
     renderGoods();
@@ -2279,6 +2287,7 @@
       var g = goodsByKey(row.getAttribute('data-key'));
       if(!g) return;
       var q = goodsQty[g.key] || 0;
+      var mx = goodsMax(g);
       row.classList.toggle('on', q > 0);
       row.querySelector('.st-val').textContent = q + g.unit;
       row.querySelector('.st-val').classList.toggle('zero', q === 0);
@@ -2286,8 +2295,8 @@
       var plus = row.querySelector('[data-act="plus"]');
       minus.classList.toggle('armed', q > 0);
       minus.classList.toggle('off', q <= 0);
-      plus.classList.toggle('armed', q < MAX_EXTRA_QTY);
-      plus.classList.toggle('off', q >= MAX_EXTRA_QTY);
+      plus.classList.toggle('armed', q < mx);
+      plus.classList.toggle('off', q >= mx);
     });
 
     /* 직접 추가 품목 행 */
@@ -2982,7 +2991,7 @@
     $('extraOilSearch').placeholder = isGoods ? '단품 오일 이름 · 초성 검색 (ㄹㅂㄷ)' : '추가할 오일 이름 · 초성 검색 (ㄹㅂㄷ)';
     $('goodsBlockLabel').textContent = isGoods ? '판매제품 9종' : '오일 외 상품 추가';
     $('goodsHint').textContent = isGoods
-      ? '필요한 수량만큼 − / + 로 담아 주세요. 판매제품·단품 오일을 담지 않으실 때는 아래 기타 메모에 주문 내용을 적어 주세요. (최소 1개 이상 선택 또는 메모 필수)'
+      ? '필요한 수량만큼 − / + 로 담아 주세요. 최대수량 이상 필요하시거나 판매제품·단품 오일을 담지 않으실 때는 아래 기타 메모에 주문 내용을 적어 주세요.'
       : '필요한 수량만큼 − / + 로 담아 주세요. 목록에 없는 품목은 이름을 적어 직접 추가할 수 있어요.';
     $('secConsentStep').textContent = isGoods ? '03' : '04';
     setFieldError('f-extra', false);

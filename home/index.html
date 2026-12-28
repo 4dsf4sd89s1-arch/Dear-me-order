@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F0">
+<title>Dear Me Lab | 디어미 연구소 — 회사소개·상품 카탈로그</title>
+<meta name="description" content="디어미 연구소(DEAR ME LAB)는 향을 통해 나 자신을 살피고 돌보는 방법을 연구합니다. 34종 에센셜오일 아카이브와 판매제품 9종, 엔라이팅 기프트 패키지, 세 가지 주문 안내를 만나 보세요.">
+<meta property="og:title" content="Dear Me Lab | 디어미 연구소">
+<meta property="og:description" content="자연의 향으로 마음을 치유하며, 멘탈 이뮤니티를 지향합니다. 내담자에 맞춤 7가지 엔라이팅 오일을 수작업으로 하나하나 정성껏 만듭니다.">
+<meta property="og:image" content="https://4dsf4sd89s1-arch.github.io/Dear-me-order/home/img/4-box-open-a-lux.jpg">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://4dsf4sd89s1-arch.github.io/Dear-me-order/home/">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --alabaster:#F7F5F0;
+    --paper:#FFFFFF;
+    --stone:#EAE5DC;
+    --stone-soft:#F1EDE6;
+    --espresso:#231F1C;
+    --espresso-soft:#3B342D;
+    --bronze:#8A7254;
+    --bronze-soft:#A7906F;
+    --muted:#8B8278;
+    --line:#DCD5C8;
+    --line-soft:#E9E4DA;
+    --sage:#5C6B4B;
+    --sage-bg:#EFF0E7;
+    --serif:"Cormorant Garamond","Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:102px}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--alabaster);
+    color:var(--espresso);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.7;
+    letter-spacing:-.005em;
+    -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%;
+    overflow-x:hidden;
+  }
+  body.lb-open{overflow:hidden}
+  img{max-width:100%;display:block}
+  button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+  a{color:inherit}
+  ::selection{background:#E4DCCB;color:var(--espresso)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+
+  /* ---------- sticky header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:60;
+    background:rgba(247,245,240,.93);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .head-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0 18px}
+  .wordmark{display:flex;flex-direction:column;justify-content:center;text-decoration:none;height:48px;line-height:1.15;flex:0 0 auto}
+  .wordmark .wm-en{font-family:var(--serif);font-size:16px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--espresso);white-space:nowrap}
+  .wordmark .wm-kr{font-size:8.5px;letter-spacing:.32em;color:var(--bronze);margin-top:3px;white-space:nowrap}
+  .head-cta{
+    flex:0 0 auto;display:inline-block;text-decoration:none;
+    background:var(--espresso);color:var(--alabaster);
+    font-size:11px;font-weight:500;letter-spacing:.08em;line-height:1.4;
+    padding:8px 13px;border-radius:2px;
+  }
+  .head-cta:active{opacity:.86}
+  .nav{
+    order:3;flex-basis:100%;display:flex;align-items:center;gap:2px;
+    overflow-x:auto;padding:0 6px 6px;border-top:1px solid var(--line-soft);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:0 0 auto;text-decoration:none;font-size:11.5px;letter-spacing:.06em;
+    color:var(--espresso-soft);padding:7px 9px;border-radius:2px;white-space:nowrap;
+    transition:color .18s;
+  }
+  .nav a:hover{color:var(--bronze)}
+  .nav .nav-cta{display:none}
+  @media (min-width:800px){
+    html{scroll-padding-top:78px}
+    .head-in{max-width:1080px;margin:0 auto;height:66px;padding:0 28px;flex-wrap:nowrap}
+    .head-cta{display:none}
+    .wordmark .wm-en{font-size:18px}
+    .wordmark .wm-kr{font-size:9px}
+    .nav{order:0;flex-basis:auto;border-top:0;padding:0;overflow:visible;gap:6px}
+    .nav a{padding:9px 12px;letter-spacing:.08em}
+    .nav .nav-cta{
+      display:inline-block;background:var(--espresso);color:var(--alabaster);
+      font-weight:500;padding:9px 16px;margin-left:6px;
+    }
+    .nav .nav-cta:hover{color:var(--alabaster);opacity:.88}
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-block;text-align:center;text-decoration:none;border-radius:2px;
+    padding:14px 26px;font-size:12px;font-weight:500;letter-spacing:.08em;line-height:1.4;
+    border:1px solid transparent;transition:opacity .18s,background .18s,border-color .18s;
+  }
+  .btn.solid{background:var(--espresso);color:var(--alabaster);border-color:var(--espresso)}
+  .btn.ghost{background:transparent;color:var(--bronze);border-color:var(--line)}
+  .btn:hover{opacity:.88}
+  .btn:active{opacity:.8}
+  .btn.small{padding:11px 18px;font-size:11px}
+
+  /* ---------- hero ---------- */
+  .hero{border-bottom:1px solid var(--line);background:var(--alabaster)}
+  .hero-grid{display:block}
+  .hero-copy{padding:38px 22px 28px;text-align:center}
+  .eyebrow{
+    margin:0 0 20px;font-family:var(--serif);font-size:10.5px;letter-spacing:.4em;
+    text-transform:uppercase;color:var(--bronze);text-indent:.4em;
+  }
+  .hero h1{
+    margin:0;font-family:var(--serif);font-size:36px;font-weight:400;line-height:1.34;
+    letter-spacing:.03em;color:var(--espresso);word-break:keep-all;
+  }
+  .hero-sub{
+    margin:12px 0 0;font-family:var(--serif);font-size:14px;letter-spacing:.2em;
+    color:var(--bronze);text-indent:.2em;word-break:keep-all;
+  }
+  .rule{width:34px;height:1px;background:var(--line);margin:22px auto}
+  .hero-lede{
+    margin:0 auto;max-width:330px;font-size:13px;line-height:1.9;color:var(--muted);
+    letter-spacing:0;word-break:keep-all;
+  }
+  .hero-actions{display:flex;justify-content:center;gap:8px;margin-top:26px;flex-wrap:wrap}
+  .hero-meta{
+    display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;
+    margin-top:24px;font-size:9.5px;letter-spacing:.2em;color:var(--bronze-soft);text-transform:uppercase;
+  }
+  .hero-meta i{width:2px;height:2px;border-radius:50%;background:var(--bronze-soft);flex:0 0 2px}
+  .hero-figure{margin:0;background:var(--stone-soft)}
+  .hero-figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 52%}
+  .hero-figure figcaption{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:11px 18px 13px;font-family:var(--serif);font-size:9px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--bronze-soft);
+    background:var(--alabaster);border-top:1px solid var(--line-soft);
+  }
+  @media (min-width:860px){
+    .hero-grid{
+      max-width:1080px;margin:0 auto;padding:62px 28px 70px;
+      display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;
+    }
+    .hero-copy{padding:0;text-align:left}
+    .eyebrow{text-indent:0}
+    .hero h1{font-size:50px}
+    .hero-sub{font-size:16px;text-indent:0}
+    .rule{margin:24px 0}
+    .hero-lede{margin:0;max-width:390px;font-size:13.5px}
+    .hero-actions{justify-content:flex-start}
+    .hero-meta{justify-content:flex-start}
+    .hero-figure{border:1px solid var(--line);box-shadow:0 30px 70px -44px rgba(35,31,28,.42)}
+    .hero-figure figcaption{padding:11px 16px 13px}
+  }
+
+  /* ---------- sections ---------- */
+  .section{max-width:1080px;margin:0 auto;padding:52px 22px 12px}
+  .section + .section{border-top:1px solid var(--line-soft)}
+  @media (min-width:860px){
+    .section{padding:78px 28px 22px}
+  }
+  .sec-label{
+    display:flex;align-items:center;gap:12px;margin:0 0 20px;
+    font-family:var(--serif);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze);
+  }
+  .sec-label i{flex:1;height:1px;background:var(--line)}
+  .sec-label span:last-child{font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;color:var(--bronze-soft)}
+  .sec-title{
+    margin:0;font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.42;
+    letter-spacing:.01em;color:var(--espresso);word-break:keep-all;
+  }
+  .sec-sub{margin:12px 0 0;max-width:580px;font-size:13px;line-height:1.9;color:var(--muted);word-break:keep-all;letter-spacing:0}
+  @media (min-width:860px){
+    .sec-title{font-size:31px}
+  }
+  .fine-note{
+    margin:20px 0 0;font-size:11px;line-height:1.8;color:var(--bronze-soft);
+    letter-spacing:.01em;word-break:keep-all;
+  }
+  .fine-note a{color:var(--bronze);text-decoration:none;border-bottom:1px solid var(--line)}
+  .fine-note a:hover{border-bottom-color:var(--bronze)}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;gap:22px;margin-top:4px}
+  @media (min-width:860px){.about-grid{grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}}
+  .about-lead{margin:14px 0 0;font-size:13.5px;line-height:1.95;color:var(--espresso-soft);word-break:keep-all}
+  .about-quote{margin:0;border-left:1px solid var(--bronze-soft);padding:4px 0 4px 18px}
+  .about-quote p{margin:0;font-family:var(--serif);font-size:16px;line-height:1.9;color:var(--espresso);letter-spacing:.005em;word-break:keep-all}
+  .about-quote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--serif);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze)}
+  @media (min-width:860px){.about-quote p{font-size:18px}}
+  .pillars{display:grid;gap:0;margin:30px 0 0;border-top:1px solid var(--line)}
+  .pillar{padding:20px 0 18px;border-bottom:1px solid var(--line-soft)}
+  .pillar:last-child{border-bottom:0}
+  .p-top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+  .p-no{font-family:var(--serif);font-size:11px;letter-spacing:.08em;color:var(--bronze-soft)}
+  .p-k{font-family:var(--serif);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+  .pillar h3{margin:0 0 6px;font-family:var(--serif);font-size:18px;font-weight:500;letter-spacing:.01em;color:var(--espresso)}
+  .pillar p{margin:0;font-size:12.5px;line-height:1.85;color:var(--muted);word-break:keep-all}
+  @media (min-width:800px){
+    .pillars{grid-template-columns:repeat(3,1fr);gap:0 28px;margin-top:40px}
+    .pillar{border-bottom:0;padding:22px 0 6px}
+  }
+  .quote-line{
+    margin:26px 0 0;text-align:center;font-family:var(--serif);font-size:14px;line-height:1.9;
+    color:var(--bronze);letter-spacing:.01em;word-break:keep-all;
+  }
+  @media (min-width:860px){.quote-line{margin-top:40px;font-size:16px}}
+
+  /* ---------- order guide ---------- */
+  .order-grid{display:grid;gap:9px;margin-top:24px}
+  @media (min-width:860px){.order-grid{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}}
+  .order-card{
+    display:flex;flex-direction:column;text-decoration:none;
+    border:1px solid var(--line);background:var(--paper);border-radius:2px;
+    padding:21px 19px 17px;transition:border-color .2s,transform .2s,box-shadow .2s;
+  }
+  .order-card:hover{border-color:var(--bronze-soft);box-shadow:0 16px 36px -30px rgba(35,31,28,.35);transform:translateY(-2px)}
+  .order-card:active{background:#FCFBF8;transform:none}
+  .oc-top{display:flex;align-items:baseline;gap:7px;font-family:var(--serif);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze)}
+  .oc-top .dot{font-size:11px;color:var(--line)}
+  .oc-k{letter-spacing:.16em;color:var(--bronze-soft)}
+  .order-card h3{margin:14px 0 0;font-family:var(--serif);font-size:18.5px;font-weight:500;line-height:1.45;letter-spacing:.01em;color:var(--espresso);word-break:keep-all}
+  .order-card p{margin:10px 0 0;font-size:12.5px;line-height:1.8;color:var(--muted);word-break:keep-all;flex:1}
+  .oc-foot{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    margin-top:17px;padding-top:12px;border-top:1px solid var(--line-soft);
+    font-size:10.5px;color:var(--bronze-soft);letter-spacing:.04em;
+  }
+  .oc-more{font-family:var(--serif);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);white-space:nowrap;font-size:10px}
+
+  /* ---------- gift gallery ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 9px;margin-top:26px}
+  @media (min-width:900px){.gallery{grid-template-columns:repeat(4,1fr);gap:22px 16px;margin-top:34px}}
+  .g-item{display:block;width:100%;border:0;background:transparent;padding:0;text-align:left;cursor:pointer}
+  .g-item figure{margin:0}
+  .g-img-wrap{position:relative;overflow:hidden;border-radius:2px;background:var(--stone-soft);aspect-ratio:3/4}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .g-item:hover img{transform:scale(1.035)}
+  .g-zoom{
+    position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;
+    background:rgba(247,245,240,.88);color:var(--bronze);display:flex;align-items:center;justify-content:center;
+    font-size:12px;line-height:1;opacity:0;transition:opacity .2s;pointer-events:none;
+  }
+  .g-item:hover .g-zoom,.g-item:focus-visible .g-zoom{opacity:1}
+  @media (hover:none){.g-zoom{opacity:.86}}
+  .g-cap{display:block;margin-top:8px}
+  .g-cap-k{display:block;font-family:var(--serif);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze)}
+  .g-cap-t{display:block;margin-top:2px;font-size:11px;line-height:1.55;color:var(--muted);word-break:keep-all}
+  .g-tile{
+    aspect-ratio:3/4;background:var(--espresso);color:var(--alabaster);border-radius:2px;
+    padding:20px 16px;display:flex;flex-direction:column;justify-content:space-between;
+    text-decoration:none;position:relative;overflow:hidden;
+  }
+  .gt-k{font-family:var(--serif);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze-soft)}
+  .gt-q{margin:0;font-family:var(--serif);font-size:18px;line-height:1.55;letter-spacing:.02em;word-break:keep-all}
+  .gt-sub{margin:8px 0 0;font-size:11px;line-height:1.7;color:#CFC6B8;word-break:keep-all}
+  .gt-more{
+    display:inline-block;align-self:flex-start;margin-top:14px;
+    font-family:var(--serif);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--bronze-soft);border-bottom:1px solid rgba(167,144,111,.5);padding-bottom:3px;
+  }
+  .g-tile:hover .gt-more{color:var(--alabaster);border-bottom-color:var(--alabaster)}
+  @media (min-width:900px){.g-tile{padding:24px 20px}.gt-q{font-size:20px}}
+
+  /* ---------- lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;background:rgba(27,23,20,.92);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;
+    padding:56px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  .lb-fig{margin:0;max-width:520px;width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center}
+  .lb-fig img{max-height:76vh;width:auto;max-width:100%;object-fit:contain;border-radius:2px;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+  .lb-fig figcaption{margin-top:14px;text-align:center;font-size:12px;line-height:1.7;color:#E9E2D6;letter-spacing:.01em;word-break:keep-all}
+  .lb-close{
+    position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;
+    width:40px;height:40px;border-radius:50%;border:1px solid rgba(233,226,214,.35);
+    background:rgba(35,31,28,.5);color:#F7F5F0;font-size:14px;line-height:1;
+    display:flex;align-items:center;justify-content:center;padding:0;
+  }
+
+  /* ---------- catalog ---------- */
+  .catalog-head{display:flex;flex-direction:column;gap:16px}
+  .catalog-cta{align-self:flex-start}
+  @media (min-width:860px){
+    .catalog-head{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:28px}
+    .catalog-cta{align-self:auto;flex:0 0 auto}
+  }
+  .goods-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:24px}
+  @media (min-width:480px){.goods-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+  @media (min-width:480px) and (max-width:859px){.gcard:last-child{grid-column:1/-1}}
+  @media (min-width:860px){.goods-grid{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}}
+  .gcard{
+    position:relative;border:1px solid var(--line);background:var(--paper);border-radius:2px;
+    padding:19px 17px 15px;min-height:146px;display:flex;flex-direction:column;
+    transition:border-color .2s,background .2s;
+  }
+  .gcard:hover{border-color:var(--bronze-soft);background:#FDFCFA}
+  .gcard-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;font-family:var(--serif);text-transform:uppercase}
+  .gc-no{font-size:10.5px;letter-spacing:.2em;color:var(--bronze)}
+  .gc-en{font-size:8.5px;letter-spacing:.18em;color:var(--bronze-soft);text-align:right}
+  .gcard h3{margin:0;font-family:var(--serif);font-size:18px;font-weight:500;line-height:1.4;letter-spacing:.01em;color:var(--espresso);word-break:keep-all}
+  .gc-unit{
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;
+    margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line-soft);
+    font-size:10.5px;color:var(--muted);letter-spacing:.01em;line-height:1.55;
+  }
+  .gc-unit .u-k{font-family:var(--serif);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-soft)}
+
+  /* ---------- 34 oils archive ---------- */
+  .oil-tools{margin-top:26px}
+  @media (min-width:860px){.oil-tools{margin-top:32px}}
+  .famchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin:0 0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .famchips::-webkit-scrollbar{display:none}
+  .famchips button{
+    flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--bronze);
+    border-radius:999px;padding:8px 13px;font-size:11.5px;letter-spacing:.03em;white-space:nowrap;
+    transition:background .18s,color .18s,border-color .18s;display:inline-flex;align-items:center;gap:5px;
+  }
+  .famchips button i{font-style:normal;font-size:9.5px;opacity:.6;letter-spacing:0}
+  .famchips button.on{background:var(--espresso);border-color:var(--espresso);color:var(--alabaster)}
+  .famchips button.on i{opacity:.8}
+  .search-wrap{position:relative;margin-bottom:10px}
+  .search-wrap input{
+    width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;
+    border-radius:0;padding:10px 40px 12px 28px;font-size:14px;outline:none;letter-spacing:.01em;
+    -webkit-appearance:none;appearance:none;
+  }
+  .search-wrap input::-webkit-search-cancel-button,
+  .search-wrap input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .search-wrap input:focus{border-bottom-color:var(--espresso)}
+  .search-wrap input::placeholder{color:#B5ADA2}
+  .search-wrap .ico{
+    position:absolute;left:2px;top:50%;transform:translateY(-56%);
+    color:var(--bronze-soft);font-size:15px;pointer-events:none;
+  }
+  .search-clear{
+    position:absolute;right:0;top:50%;transform:translateY(-52%);
+    width:28px;height:28px;border:0;border-radius:50%;background:var(--stone-soft);
+    color:var(--bronze);font-size:11px;line-height:1;padding:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .search-clear:active{background:var(--stone)}
+  .oil-meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+  .search-meta{margin:0;font-size:10.5px;letter-spacing:.04em;color:var(--bronze-soft);line-height:1.5;word-break:keep-all}
+  .fam-desc{
+    margin:0 0 14px;padding:12px 14px;border:1px solid var(--line-soft);background:#FCFBF8;
+    border-radius:2px;font-size:12px;line-height:1.8;color:var(--espresso-soft);word-break:keep-all;
+  }
+  .fam-desc b{font-family:var(--serif);font-weight:500;color:var(--bronze);letter-spacing:.02em;margin-right:6px}
+  .oil-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  @media (min-width:860px){.oil-list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}}
+  .oil-item{display:flex;gap:11px;padding:15px 0;border-bottom:1px solid var(--line-soft)}
+  .oil-no{font-family:var(--serif);font-size:11px;color:var(--bronze-soft);min-width:19px;padding-top:3px;flex:0 0 auto}
+  .oil-main{flex:1;min-width:0}
+  .oil-head{display:flex;align-items:baseline;gap:5px 8px;flex-wrap:wrap}
+  .oil-name{font-family:var(--serif);font-size:15.5px;font-weight:500;color:var(--espresso);letter-spacing:.01em}
+  .oil-en{font-family:var(--serif);font-style:italic;font-size:11px;color:var(--bronze-soft);letter-spacing:.02em}
+  .oil-fam{
+    margin-left:auto;font-size:9px;letter-spacing:.13em;color:var(--bronze);
+    border:1px solid var(--line);padding:2px 6px;border-radius:2px;white-space:nowrap;
+  }
+  .oil-note{margin:5px 0 0;font-size:12.5px;line-height:1.75;color:var(--espresso-soft);word-break:keep-all}
+  .oil-pair{margin:5px 0 0;font-size:10.5px;color:var(--muted);letter-spacing:.01em}
+  .oil-pair span{font-family:var(--serif);font-size:9px;letter-spacing:.18em;color:var(--bronze-soft);margin-right:5px}
+  .oil-empty{font-size:12px;color:var(--bronze-soft);padding:22px 2px;letter-spacing:.02em}
+  .oil-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .oil-actions .btn{flex:1 1 auto;min-width:170px}
+
+  /* ---------- journal band ---------- */
+  .journal-band{max-width:1080px;margin:0 auto;padding:12px 22px 8px}
+  @media (min-width:860px){.journal-band{padding:24px 28px 8px}}
+  .jb-link{
+    display:flex;align-items:center;gap:16px;text-decoration:none;
+    border:1px solid var(--line);background:#FCFBF8;border-radius:2px;padding:12px;
+    transition:border-color .2s;
+  }
+  .jb-link:hover{border-color:var(--bronze-soft)}
+  .jb-link img{width:86px;height:86px;object-fit:cover;border-radius:2px;flex:0 0 86px}
+  .jb-text{display:flex;flex-direction:column;min-width:0}
+  .jb-k{font-family:var(--serif);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+  .jb-t{margin-top:5px;font-family:var(--serif);font-size:16px;line-height:1.45;color:var(--espresso);word-break:keep-all}
+  .jb-more{margin-top:7px;font-size:10.5px;letter-spacing:.06em;color:var(--bronze)}
+
+  /* ---------- footer ---------- */
+  .site-foot{border-top:1px solid var(--line);margin-top:52px;background:var(--stone-soft)}
+  .foot-in{max-width:1080px;margin:0 auto;padding:44px 22px calc(44px + env(safe-area-inset-bottom));text-align:center}
+  .foot-logo{width:150px;margin:0 auto 10px;opacity:.92}
+  .foot-tag{margin:0;font-family:var(--serif);font-size:12.5px;letter-spacing:.3em;color:var(--bronze);text-indent:.3em}
+  .foot-lede{margin:10px auto 0;max-width:330px;font-size:12px;line-height:1.85;color:var(--muted);word-break:keep-all}
+  .foot-actions{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:24px auto 0}
+  @media (min-width:600px){.foot-actions{flex-direction:row;justify-content:center;max-width:none}}
+  .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:24px auto 0;font-size:11px;letter-spacing:.04em;color:var(--bronze)}
+  .foot-nav a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .foot-nav a:hover{border-bottom-color:var(--bronze)}
+  .foot-note{margin:22px auto 0;max-width:430px;font-size:10.5px;line-height:1.8;color:var(--bronze-soft);word-break:keep-all}
+  .foot-note b{font-weight:500;color:var(--bronze)}
+  .foot-copy{margin:14px 0 0;font-family:var(--serif);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-soft)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-head" id="top">
+  <div class="head-in">
+    <a class="wordmark" href="#top" aria-label="Dear Me Lab 홈으로">
+      <span class="wm-en">Dear Me Lab</span>
+      <span class="wm-kr">디어미 연구소</span>
+    </a>
+    <a class="head-cta" href="../?v=15">주문하기</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#about">소개</a>
+      <a href="#gift">기프트</a>
+      <a href="#goods">판매제품</a>
+      <a href="#oils">34종 오일</a>
+      <a href="../journal/">매거진</a>
+      <a class="nav-cta" href="../?v=15">주문하기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-label="Dear Me Lab 소개">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Dear Me · Apothecary</p>
+        <h1>나를 위한<br>작은 연구</h1>
+        <p class="hero-sub">디어미 연구소</p>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="hero-lede">자연의 향으로 마음을 치유하며, 멘탈 이뮤니티를 지향합니다. 내담자에 맞춤 7가지 엔라이팅 오일을 수작업으로 하나하나 정성껏 만듭니다.</p>
+        <div class="hero-actions">
+          <a class="btn solid" href="#goods">상품 보기</a>
+          <a class="btn ghost" href="../?v=15">주문하기</a>
+        </div>
+        <div class="hero-meta" aria-label="디어미 연구소 주요 구성">
+          <span>엔라이팅 7구함</span><i></i><span>오일 34종</span><i></i><span>손편지 카드</span>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="img/4-box-open-a-lux.jpg"
+             srcset="img/480/4-box-open-a-lux.jpg 480w, img/4-box-open-a-lux.jpg 864w"
+             sizes="(min-width: 860px) 480px, 100vw"
+             width="864" height="1152"
+             alt="트래버틴 바닥 위에 열린 깊은 숲빛 엔라이팅 오일 박스와 7개의 앰버 오일병"
+             fetchpriority="high" decoding="async">
+        <figcaption><span>Enlighting Oil Kit</span><span>7 Oils · Hand-Blended</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="sec-label"><span>About</span><i></i><span>디어미 연구소</span></div>
+    <div class="about-grid">
+      <div>
+        <h2 class="sec-title" id="aboutTitle">향을 통해 나 자신을 살피고<br>돌보는 방법을 연구합니다</h2>
+        <p class="about-lead">디어미 연구소(DEAR ME LAB)는 향을 통해 나 자신을 살피고 돌보는 방법을 연구합니다. 당신의 하루에 작은 쉼과 다정함을 더하는 일, 디어미가 함께하겠습니다.</p>
+      </div>
+      <blockquote class="about-quote">
+        <p>“자연의 향으로 마음을 치유하며, 멘탈 이뮤니티를 지향합니다. 내담자에 맞춤 7가지 엔라이팅 오일을 수작업으로 하나하나 정성껏 만듭니다.”</p>
+        <cite>Dear Me · 디어미 연구소</cite>
+      </blockquote>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="p-top"><span class="p-no">01</span><span class="p-k">Hand-Blended</span></div>
+        <h3>내담자 맞춤 블렌딩</h3>
+        <p>내담자에 맞춤 7가지 엔라이팅 오일을 수작업으로 하나하나 정성껏 만듭니다.</p>
+      </div>
+      <div class="pillar">
+        <div class="p-top"><span class="p-no">02</span><span class="p-k">34 Oils Archive</span></div>
+        <h3>34종 에센셜오일</h3>
+        <p>플로럴 · 허브 · 시트러스 · 우디 · 스파이시 · 레진, 여섯 가지 향 계열의 34종 에센셜오일.</p>
+      </div>
+      <div class="pillar">
+        <div class="p-top"><span class="p-no">03</span><span class="p-k">Mental Immunity</span></div>
+        <h3>멘탈 이뮤니티</h3>
+        <p>자연의 향으로 마음을 치유하며, 멘탈 이뮤니티를 지향합니다.</p>
+      </div>
+    </div>
+
+    <p class="quote-line">“한 방울의 향은 기분을 바꾸는 것이 아니라,<br>하루의 리듬을 원래의 자리로 돌려놓는 일.”<br>— Dear Me · 디어미 연구소</p>
+  </section>
+
+  <!-- ================= ORDER GUIDE ================= -->
+  <section class="section" id="order" aria-labelledby="orderTitle">
+    <div class="sec-label"><span>Order</span><i></i><span>세 가지 주문 안내</span></div>
+    <h2 class="sec-title" id="orderTitle">필요에 맞는 주문서를 골라 주세요</h2>
+    <p class="sec-sub">주문서를 작성해 주시면 확인 후 결제 링크를 보내드립니다. 한 번 작성한 배송 정보는 이 휴대폰에 저장돼 다음 주문 때 자동으로 채워집니다.</p>
+
+    <div class="order-grid">
+      <a class="order-card" href="../?v=15&amp;type=7set">
+        <div class="oc-top"><span>01</span><span class="dot">·</span><span class="oc-k">7 Oils Set</span></div>
+        <h3>엔라이팅 오일 7종 세트 주문</h3>
+        <p>34가지 오일 중 7가지를 골라 담는 엔라이팅 7구함 · 7병 1세트</p>
+        <div class="oc-foot"><span>+ 추가상품 9종</span><span class="oc-more">주문서 열기 →</span></div>
+      </a>
+      <a class="order-card" href="../?v=15&amp;type=lat1">
+        <div class="oc-top"><span>02</span><span class="dot">·</span><span class="oc-k">LAT 1 Oil</span></div>
+        <h3>LAT검사 결과 1종 오일 주문</h3>
+        <p>34가지 오일 중 LAT검사 결과로 주오일 1가지만 선택해주세요. 해당 오일 엽서에 남겨주시는 메시지 함께 보내드립니다.</p>
+        <div class="oc-foot"><span>+ 추가상품 9종</span><span class="oc-more">주문서 열기 →</span></div>
+      </a>
+      <a class="order-card" href="../?v=15&amp;type=goods">
+        <div class="oc-top"><span>03</span><span class="dot">·</span><span class="oc-k">Goods &amp; Oils</span></div>
+        <h3>디어미연구소 판매제품 주문</h3>
+        <p>판매제품 9종과 단품 오일 34종 중 필요한 수량을 담는 주문</p>
+        <div class="oc-foot"><span>상품 9종 + 오일 34종 단품</span><span class="oc-more">주문서 열기 →</span></div>
+      </a>
+    </div>
+    <p class="fine-note">가격·재고·주문 가능 여부는 <a href="https://pf.kakao.com/_QcHWX" target="_blank" rel="noopener">카카오톡 채널 디어미 연구소</a>로 문의해 주세요.</p>
+  </section>
+
+  <!-- ================= GIFT & PACKAGING GALLERY ================= -->
+  <section class="section" id="gift" aria-labelledby="giftTitle">
+    <div class="sec-label"><span>Gift &amp; Packaging</span><i></i><span>엔라이팅 기프트</span></div>
+    <h2 class="sec-title" id="giftTitle">마음을 담아 건네는 패키지</h2>
+    <p class="sec-sub">허니콤 종이로 정성껏 감싼 패키지와 오일 카드 한 장에 마음을 담아 보냅니다. 소중한 사람에게, 혹은 오늘의 나에게 건네는 선물.</p>
+
+    <div class="gallery" id="gallery">
+      <button type="button" class="g-item"
+              data-full="img/1-package-lux.jpg"
+              data-alt="허니콤 종이로 감싼 패키지와 Dear Me 베르가못 오일 카드"
+              data-cap="Pattern Wrapped — 허니콤 종이로 감싼 패키지와 오일 카드">
+        <figure>
+          <span class="g-img-wrap">
+            <img src="img/480/1-package-lux.jpg"
+                 srcset="img/480/1-package-lux.jpg 480w, img/1-package-lux.jpg 864w"
+                 sizes="(min-width: 900px) 250px, 48vw"
+                 width="864" height="1152" loading="lazy" decoding="async"
+                 alt="허니콤 종이로 감싼 패키지와 Dear Me 베르가못 오일 카드">
+            <span class="g-zoom" aria-hidden="true">⌕</span>
+          </span>
+          <span class="g-cap"><span class="g-cap-k">Pattern Wrapped</span><span class="g-cap-t">허니콤 종이로 감싼 패키지와 오일 카드</span></span>
+        </figure>
+      </button>
+
+      <button type="button" class="g-item"
+              data-full="img/2-pouch-lux.jpg"
+              data-alt="엔라이팅 파우치와 Dear Me 베르가못 오일 카드"
+              data-cap="Enlighting Pouch — 엔라이팅 파우치와 오일 카드">
+        <figure>
+          <span class="g-img-wrap">
+            <img src="img/480/2-pouch-lux.jpg"
+                 srcset="img/480/2-pouch-lux.jpg 480w, img/2-pouch-lux.jpg 864w"
+                 sizes="(min-width: 900px) 250px, 48vw"
+                 width="864" height="1152" loading="lazy" decoding="async"
+                 alt="엔라이팅 파우치와 Dear Me 베르가못 오일 카드">
+            <span class="g-zoom" aria-hidden="true">⌕</span>
+          </span>
+          <span class="g-cap"><span class="g-cap-k">Enlighting Pouch</span><span class="g-cap-t">엔라이팅 파우치와 오일 카드</span></span>
+        </figure>
+      </button>
+
+      <button type="button" class="g-item"
+              data-full="img/4-box-open-a-lux.jpg"
+              data-alt="7가지 엔라이팅 오일이 담긴 오픈 박스"
+              data-cap="Open the Box — 7가지 엔라이팅 오일이 담긴 오픈 박스">
+        <figure>
+          <span class="g-img-wrap">
+            <img src="img/480/4-box-open-a-lux.jpg"
+                 srcset="img/480/4-box-open-a-lux.jpg 480w, img/4-box-open-a-lux.jpg 864w"
+                 sizes="(min-width: 900px) 250px, 48vw"
+                 width="864" height="1152" loading="lazy" decoding="async"
+                 alt="7가지 엔라이팅 오일이 담긴 오픈 박스">
+            <span class="g-zoom" aria-hidden="true">⌕</span>
+          </span>
+          <span class="g-cap"><span class="g-cap-k">Open the Box</span><span class="g-cap-t">7가지 엔라이팅 오일이 담긴 오픈 박스</span></span>
+        </figure>
+      </button>
+
+      <button type="button" class="g-item"
+              data-full="img/5-box-closed-lux.jpg"
+              data-alt="골드 리본으로 정성껏 묶은 엔라이팅 기프트 박스"
+              data-cap="Gift Box — 골드 리본으로 정성껏 묶은 엔라이팅 기프트 박스">
+        <figure>
+          <span class="g-img-wrap">
+            <img src="img/480/5-box-closed-lux.jpg"
+                 srcset="img/480/5-box-closed-lux.jpg 480w, img/5-box-closed-lux.jpg 864w"
+                 sizes="(min-width: 900px) 250px, 48vw"
+                 width="864" height="1152" loading="lazy" decoding="async"
+                 alt="골드 리본으로 정성껏 묶은 엔라이팅 기프트 박스">
+            <span class="g-zoom" aria-hidden="true">⌕</span>
+          </span>
+          <span class="g-cap"><span class="g-cap-k">Gift Box</span><span class="g-cap-t">골드 리본으로 정성껏 묶은 엔라이팅 기프트 박스</span></span>
+        </figure>
+      </button>
+
+      <button type="button" class="g-item"
+              data-full="img/6-shopping-bag-lux.jpg"
+              data-alt="깊은 숲빛의 엔라이팅 쇼핑백과 골드 리본"
+              data-cap="Shopping Bag — 깊은 숲빛의 엔라이팅 쇼핑백과 골드 리본">
+        <figure>
+          <span class="g-img-wrap">
+            <img src="img/480/6-shopping-bag-lux.jpg"
+                 srcset="img/480/6-shopping-bag-lux.jpg 480w, img/6-shopping-bag-lux.jpg 864w"
+                 sizes="(min-width: 900px) 250px, 48vw"
+                 width="864" height="1152" loading="lazy" decoding="async"
+                 alt="깊은 숲빛의 엔라이팅 쇼핑백과 골드 리본">
+            <span class="g-zoom" aria-hidden="true">⌕</span>
+          </span>
+          <span class="g-cap"><span class="g-cap-k">Shopping Bag</span><span class="g-cap-t">깊은 숲빛의 엔라이팅 쇼핑백과 골드 리본</span></span>
+        </figure>
+      </button>
+
+      <button type="button" class="g-item"
+              data-full="img/7-box-cards-flatlay-lux.jpg"
+              data-alt="기프트 박스와 만다린·제라늄 오일 카드"
+              data-cap="Oils &amp; Cards — 기프트 박스와 만다린·제라늄 오일 카드">
+        <figure>
+          <span class="g-img-wrap">
+            <img src="img/480/7-box-cards-flatlay-lux.jpg"
+                 srcset="img/480/7-box-cards-flatlay-lux.jpg 480w, img/7-box-cards-flatlay-lux.jpg 896w"
+                 sizes="(min-width: 900px) 250px, 48vw"
+                 width="896" height="1098" loading="lazy" decoding="async"
+                 alt="기프트 박스와 만다린·제라늄 오일 카드">
+            <span class="g-zoom" aria-hidden="true">⌕</span>
+          </span>
+          <span class="g-cap"><span class="g-cap-k">Oils &amp; Cards</span><span class="g-cap-t">기프트 박스와 만다린·제라늄 오일 카드</span></span>
+        </figure>
+      </button>
+
+      <button type="button" class="g-item"
+              data-full="img/8-box-open-cards-lux.jpg"
+              data-alt="7가지 오일이 담긴 오픈 박스 앞에 놓인 만다린·제라늄 카드"
+              data-cap="Seven Oils — 7가지 오일과 오늘의 카드">
+        <figure>
+          <span class="g-img-wrap">
+            <img src="img/480/8-box-open-cards-lux.jpg"
+                 srcset="img/480/8-box-open-cards-lux.jpg 480w, img/8-box-open-cards-lux.jpg 862w"
+                 sizes="(min-width: 900px) 250px, 48vw"
+                 width="862" height="1152" loading="lazy" decoding="async"
+                 alt="7가지 오일이 담긴 오픈 박스 앞에 놓인 만다린·제라늄 카드">
+            <span class="g-zoom" aria-hidden="true">⌕</span>
+          </span>
+          <span class="g-cap"><span class="g-cap-k">Seven Oils</span><span class="g-cap-t">7가지 오일과 오늘의 카드</span></span>
+        </figure>
+      </button>
+
+      <a class="g-tile" href="../?v=15&amp;type=7set">
+        <span class="gt-k">Enlighting · Dear Me</span>
+        <div>
+          <p class="gt-q">7가지 향기,<br>그리고 오늘의 카드</p>
+          <p class="gt-sub">7가지 오일과 카드가 전하는 고요한 마음 돌봄의 시간</p>
+        </div>
+        <span class="gt-more">주문서 작성하기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT CATALOG: 판매제품 9종 ================= -->
+  <section class="section" id="goods" aria-labelledby="goodsTitle">
+    <div class="sec-label"><span>Catalog</span><i></i><span>판매제품 9종</span></div>
+    <div class="catalog-head">
+      <div>
+        <h2 class="sec-title" id="goodsTitle">디어미 연구소 판매제품</h2>
+        <p class="sec-sub">판매제품 9종입니다. 아래 목록의 단위와 수량을 확인하고, 주문서에서 필요한 수량을 담아 주세요. 34종 에센셜오일은 단품으로도 주문하실 수 있습니다.</p>
+      </div>
+      <a class="btn solid small catalog-cta" href="../?v=15&amp;type=goods">판매제품 주문서 →</a>
+    </div>
+
+    <div class="goods-grid">
+      <article class="gcard">
+        <div class="gcard-top"><span class="gc-no">01</span><span class="gc-en">Enlighting Oil Kit</span></div>
+        <h3>34종 엔라이팅 오일키트</h3>
+        <p class="gc-unit"><span class="u-k">Unit</span>단위 · 세트 (최대 20세트)</p>
+      </article>
+      <article class="gcard">
+        <div class="gcard-top"><span class="gc-no">02</span><span class="gc-en">Signature Oil</span></div>
+        <h3>엔라이팅 시그니처 오일</h3>
+        <p class="gc-unit"><span class="u-k">Unit</span>단위 · 개 (최대 20개)</p>
+      </article>
+      <article class="gcard">
+        <div class="gcard-top"><span class="gc-no">03</span><span class="gc-en">Jojoba Oil</span></div>
+        <h3>호호바 오일</h3>
+        <p class="gc-unit"><span class="u-k">Unit</span>단위 · 개 (최대 20개)</p>
+      </article>
+      <article class="gcard">
+        <div class="gcard-top"><span class="gc-no">04</span><span class="gc-en">Diffuser Base</span></div>
+        <h3>디퓨저베이스</h3>
+        <p class="gc-unit"><span class="u-k">Unit</span>단위 · 개 (최대 20개)</p>
+      </article>
+      <article class="gcard">
+        <div class="gcard-top"><span class="gc-no">05</span><span class="gc-en">Purified Water</span></div>
+        <h3>정제수</h3>
+        <p class="gc-unit"><span class="u-k">Unit</span>단위 · 개 (최대 20개)</p>
+      </article>
+      <article class="gcard">
+        <div class="gcard-top"><span class="gc-no">06</span><span class="gc-en">Shopping Bag</span></div>
+        <h3>쇼핑백</h3>
+        <p class="gc-unit"><span class="u-k">Unit</span>단위 · 개 (최대 20개)</p>
+      </article>
+      <article class="gcard">
+        <div class="gcard-top"><span class="gc-no">07</span><span class="gc-en">Dropper Bottle</span></div>
+        <h3>드롭병</h3>
+        <p class="gc-unit"><span class="u-k">Unit</span>단위 · 10개 (최대 200개)</p>
+      </article>
+      <article class="gcard">
+        <div class="gcard-top"><span class="gc-no">08</span><span class="gc-en">Enlighting Pouch · S</span></div>
+        <h3>엔라이팅파우치(소)</h3>
+        <p class="gc-unit"><span class="u-k">Unit</span>단위 · 10개 (최대 200개)</p>
+      </article>
+      <article class="gcard">
+        <div class="gcard-top"><span class="gc-no">09</span><span class="gc-en">Enlighting Card</span></div>
+        <h3>엔라이팅엽서</h3>
+        <p class="gc-unit"><span class="u-k">Unit</span>단위 · 세트 (최대 20세트)</p>
+      </article>
+    </div>
+    <p class="fine-note">가격과 주문 가능 여부는 <a href="https://pf.kakao.com/_QcHWX" target="_blank" rel="noopener">카카오톡 채널 디어미 연구소</a>로 문의해 주세요. 목록에 없는 품목은 주문서의 기타 메모에 적어 주시면 됩니다.</p>
+  </section>
+
+  <!-- ================= 34 OILS ARCHIVE ================= -->
+  <section class="section" id="oils" aria-labelledby="oilsTitle">
+    <div class="sec-label"><span>Archive</span><i></i><span>34종 에센셜오일</span></div>
+    <h2 class="sec-title" id="oilsTitle">34종 에센셜오일 아카이브</h2>
+    <p class="sec-sub">여섯 가지 향 계열로 나눈 34종의 기록. 각 계열의 성격과 어울리는 케어·공간, 그리고 페어링의 방향을 정리했습니다.</p>
+
+    <div class="oil-tools">
+      <div class="famchips" id="famChips" role="group" aria-label="향 계열 필터"></div>
+      <div class="search-wrap">
+        <input id="oilSearch" type="search" placeholder="오일 이름 · 초성 검색 (ㄹㅂㄷ)" aria-label="오일 이름 또는 초성으로 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <span class="ico" aria-hidden="true">⌕</span>
+        <button type="button" class="search-clear" id="btnClear" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="oil-meta-row">
+        <p class="search-meta" id="oilMeta" aria-live="polite">전체 34종</p>
+      </div>
+      <p class="fam-desc" id="famDesc" hidden></p>
+    </div>
+
+    <div class="oil-list" id="oilList"></div>
+    <p class="oil-empty" id="oilEmpty" hidden>해당하는 오일이 없어요. 다른 이름이나 초성(예: ㄹㅂㄷ)으로 찾아보세요.</p>
+    <noscript><p class="fine-note">34종 오일 목록을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
+
+    <div class="oil-actions">
+      <a class="btn solid" href="../?v=15&amp;type=7set">7종 세트 주문서에서 골라 담기 →</a>
+      <a class="btn ghost" href="../?v=15&amp;type=goods">단품 오일 주문서 →</a>
+    </div>
+    <p class="fine-note">오일의 가격·재고·주문 가능 여부는 <a href="https://pf.kakao.com/_QcHWX" target="_blank" rel="noopener">카카오톡 채널 디어미 연구소</a>로 문의해 주세요.</p>
+  </section>
+
+  <!-- ================= JOURNAL BAND ================= -->
+  <section class="journal-band" aria-label="브랜드 매거진">
+    <a class="jb-link" href="../journal/">
+      <img src="../journal/img/hero.jpg" alt="앰버 유리 오일병과 라벤더 가지" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="jb-text">
+        <span class="jb-k">Dear Me Journal · Vol. 01 — 03</span>
+        <span class="jb-t">34종 에센셜오일 아카이브와<br>향 계열별 블렌딩 노트</span>
+        <span class="jb-more">브랜드 매거진 읽기 →</span>
+      </span>
+    </a>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER / CONNECT ================= -->
+<footer class="site-foot" id="connect">
+  <div class="foot-in">
+    <img class="foot-logo" src="../logo-wide.png" alt="Dear Me 디어미 연구소" width="600" height="219" loading="lazy">
+    <p class="foot-tag">나를 위한 작은 연구</p>
+    <p class="foot-lede">디어미 연구소(DEAR ME LAB)는 향을 통해 나 자신을 살피고 돌보는 방법을 연구합니다.</p>
+
+    <div class="foot-actions">
+      <a class="btn solid" href="https://pf.kakao.com/_QcHWX" target="_blank" rel="noopener">카카오톡 채널 디어미 연구소</a>
+      <a class="btn ghost" href="../?v=15">주문서 작성하기</a>
+    </div>
+
+    <nav class="foot-nav" aria-label="푸터 메뉴">
+      <a href="../?v=15&amp;type=7set">7종 세트 주문</a>
+      <a href="../?v=15&amp;type=lat1">LAT 1종 주문</a>
+      <a href="../?v=15&amp;type=goods">판매제품 주문</a>
+      <a href="../journal/">브랜드 매거진</a>
+    </nav>
+
+    <p class="foot-note">가격·재고·주문 가능 여부 등 모든 문의는 카카오톡 채널 <b>디어미 연구소</b>로 주세요.</p>
+    <p class="foot-copy">© Dear Me Lab · 디어미 연구소</p>
+  </div>
+</footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button type="button" class="lb-close" id="lbClose" aria-label="사진 닫기">✕</button>
+  <figure class="lb-fig">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ===== 1. 34종 에센셜오일 데이터 (주문 페이지·저널과 같은 순서·같은 향 계열) ===== */
+  var FAM_ORDER = ['플로럴','허브','시트러스','우디','스파이시','레진'];
+
+  var FAMILIES = {
+    '플로럴': {
+      en:'Floral',
+      short:'꽃잎의 부드러움과 감정의 이완',
+      desc:'꽃잎의 부드러움과 감정의 이완. 향의 중심에서 마음을 진정시키고, 블렌드에 우아한 온도를 더합니다.',
+      care:'릴랙싱 페이셜 · 바디 밤 · 저녁 홈스파',
+      space:'침실, 드레스룸, 예약 고객을 기다리는 저녁 무드의 공간',
+      pairing:'샌달우드·프랑킨센스(우디·레진)로 무게를 잡고, 베르가못으로 밝게 연결합니다.'
+    },
+    '허브': {
+      en:'Herbal',
+      short:'잎과 줄기의 청량한 생기',
+      desc:'잎과 줄기의 청량한 생기. 호흡을 트이게 하고 머리를 맑게 해, 무거운 공기와 기분을 가볍게 정리합니다.',
+      care:'클렌징 · 두피·모공 케어 · 오후 리프레시',
+      space:'트리트먼트룸 환기, 욕실, 샤워 후 리프레시',
+      pairing:'레몬·베르가못(시트러스)으로 밝게 깨우고, 시더우드로 단단하게 받칩니다.'
+    },
+    '시트러스': {
+      en:'Citrus',
+      short:'껍질을 터뜨린 듯 밝고 투명한 휘발',
+      desc:'껍질을 터뜨린 듯 밝고 투명한 휘발. 기분을 끌어올리고 블렌드의 첫인상을 산뜻하게 엽니다.',
+      care:'모닝 케어 · 각질·톤 케어 · 데일리 바디 미스트',
+      space:'샵 입구, 대기실, 오전 첫 손님을 맞이하는 공간',
+      pairing:'플로럴의 달콤함과 허브의 청량함을 이어 주는 브리지 노트입니다.'
+    },
+    '우디': {
+      en:'Woody',
+      short:'줄기·뿌리·수피의 깊고 건조한 목향',
+      desc:'줄기·뿌리·수피의 깊고 건조한 목향. 잔향을 길게 받쳐 주며 블렌드에 접지감과 지속력을 줍니다.',
+      care:'딥 티슈 · 바디 트리트먼트 · 저녁 시그니처 케어',
+      space:'시그니처 룸, 락커룸, 차분한 상담 공간',
+      pairing:'플로럴·레진의 달콤함을 감싸 안정적인 베이스로 마무리합니다.'
+    },
+    '스파이시': {
+      en:'Spicy',
+      short:'씨앗과 껍질이 가진 따뜻한 온기',
+      desc:'씨앗과 껍질이 가진 따뜻한 온기. 블렌드에 활력과 입체감을 더하되, 소량일 때 가장 정교합니다.',
+      care:'워밍 바디 케어 · 겨울철 컨디셔닝 · 림프 순환 케어',
+      space:'겨울 시즌 연출, 따뜻한 조명과 어울리는 공간',
+      pairing:'시트러스로 밝게 깨우고 우디로 깊이를 더합니다. 전체 배합의 1~2방울 비율을 권합니다.'
+    },
+    '레진': {
+      en:'Resin',
+      short:'수지가 굳어 만든 고요하고 신성한 향',
+      desc:'수지가 굳어 만들어진 고요하고 신성한 향. 호흡을 느리게 하고 명상적인 깊이를 블렌드의 바닥에 깝니다.',
+      care:'시그니처 트리트먼트 마무리 · 명상·호흡 케어',
+      space:'스파, 요가·명상 공간, 하루의 끝을 정리하는 침실',
+      pairing:'플로럴·샌달우드와 만나 가장 깊고 고요한 베이스를 완성합니다.'
+    }
+  };
+
+  var OILS = [
+    { n:'라벤더',       en:'Lavandula angustifolia',      f:'플로럴',  note:'꽃과 잎이 함께 주는 균형 잡힌 진정. 블렌드의 중심을 맡는 노트.', pair:'카모마일저먼 · 베르가못' },
+    { n:'페퍼민트',     en:'Mentha piperita',             f:'허브',    note:'차가운 바람 같은 청량함. 머리를 맑게 하고 호흡을 트이게 합니다.', pair:'레몬 · 유칼립투스' },
+    { n:'블랙페퍼',     en:'Piper nigrum',                f:'스파이시', note:'마른 후추의 알싸함. 블렌드에 선명한 온도를 부여합니다.', pair:'진저 · 베르가못' },
+    { n:'로즈마리',     en:'Rosmarinus officinalis',      f:'허브',    note:'솔잎처럼 짙은 허브. 집중과 리프레시의 중심이 되는 노트.', pair:'페퍼민트 · 레몬' },
+    { n:'로즈우드',     en:'Aniba rosaeodora',            f:'우디',    note:'장미 같은 부드러운 목향. 우디 가운데 가장 화사하고 관능적입니다.', pair:'일랑일랑 · 베르가못' },
+    { n:'패출리',       en:'Pogostemon cablin',           f:'우디',    note:'흙과 이끼를 닮은 깊은 목향. 소량으로 관능적인 무게감을 줍니다.', pair:'라벤더 · 베르가못' },
+    { n:'클라리세이지', en:'Salvia sclarea',              f:'허브',    note:'달콤한 건초와 잎의 경계. 기분을 부드럽게 이완시키는 허브.', pair:'라벤더 · 베르가못' },
+    { n:'바질',         en:'Ocimum basilicum',            f:'허브',    note:'생생한 잎의 향. 무거워진 기분을 가볍게 깨우는 노트.', pair:'로즈마리 · 베르가못' },
+    { n:'티트리',       en:'Melaleuca alternifolia',      f:'허브',    note:'강한 잎의 향과 깊은 정화감. 상쾌함이 오래 남습니다.', pair:'유칼립투스 · 레몬' },
+    { n:'유칼립투스',   en:'Eucalyptus globulus',         f:'허브',    note:'숲속의 맑은 공기. 넓은 호흡과 공간의 환기를 닮은 향.', pair:'페퍼민트 · 로즈마리' },
+    { n:'그레이프프루트', en:'Citrus paradisi',           f:'시트러스', note:'씁쓸한 껍질과 달콤한 과즙의 균형. 리프레시의 시작.', pair:'베르가못 · 로즈마리' },
+    { n:'베르가못',     en:'Citrus bergamia',             f:'시트러스', note:'얼그레이 홍차 같은 우아한 시트러스. 블렌드를 매끄럽게 잇습니다.', pair:'라벤더 · 프랑킨센스' },
+    { n:'시더우드',     en:'Cedrus atlantica',            f:'우디',    note:'마른 목재의 건조하고 깨끗한 향. 블렌드를 단단하게 잡아 줍니다.', pair:'라벤더 · 베티버' },
+    { n:'사이프러스',   en:'Cupressus sempervirens',      f:'우디',    note:'편백 숲을 닮은 맑은 목향. 공간을 정돈하고 고요하게 합니다.', pair:'레몬 · 프랑킨센스' },
+    { n:'레몬',         en:'Citrus limon',                f:'시트러스', note:'가장 직관적인 밝음. 무거운 공기를 가볍게 쓸어냅니다.', pair:'페퍼민트 · 로즈마리' },
+    { n:'카모마일저먼', en:'Matricaria chamomilla',       f:'플로럴',  note:'사과처럼 달콤한 꽃향. 예민해진 마음을 부드럽게 감싸는 노트.', pair:'라벤더 · 샌달우드' },
+    { n:'만다린',       en:'Citrus reticulata',           f:'시트러스', note:'다정한 귤의 달콤함. 긴장을 풀어 주는 포근한 시트러스.', pair:'스피어민트 · 라벤더' },
+    { n:'스피어민트',   en:'Mentha spicata',              f:'허브',    note:'페퍼민트보다 부드럽고 달콤한 민트. 한결 편안한 청량함.', pair:'만다린 · 라벤더' },
+    { n:'클로브',       en:'Eugenia caryophyllata',       f:'스파이시', note:'정향의 강한 온기. 아주 소량이면 깊이, 많으면 향을 지배합니다.', pair:'시나몬 · 만다린' },
+    { n:'로즈 앱솔루트', en:'Rosa damascena',             f:'플로럴',  note:'짙고 관능적인 장미의 정수. 소량으로 블렌드에 깊이를 더합니다.', pair:'프랑킨센스 · 샌달우드' },
+    { n:'진저',         en:'Zingiber officinale',         f:'스파이시', note:'생강의 따뜻하고 맑은 온기. 몸을 녹이는 겨울의 노트.', pair:'레몬 · 시나몬' },
+    { n:'마조람',       en:'Origanum majorana',           f:'허브',    note:'따뜻한 허브와 스파이스의 중간. 저녁의 긴장을 내려놓게 합니다.', pair:'라벤더 · 카모마일저먼' },
+    { n:'주니퍼베리',   en:'Juniperus communis',          f:'허브',    note:'열매 껍질의 톡 쏘는 청정함. 공간을 개운하게 정리하는 향.', pair:'시더우드 · 레몬' },
+    { n:'레몬그라스',   en:'Cymbopogon citratus',         f:'허브',    note:'레몬보다 풀 같은 푸름. 밝게 퍼지며 기분을 끌어올립니다.', pair:'만다린 · 라임' },
+    { n:'프랑킨센스',   en:'Boswellia carterii',          f:'레진',    note:'수지의 맑은 연기. 호흡을 고르고 명상으로 이끄는 향.', pair:'샌달우드 · 라벤더' },
+    { n:'샌달우드',     en:'Santalum album',              f:'우디',    note:'크리미한 목재의 온기. 어떤 향이든 감싸는 베이스 노트.', pair:'프랑킨센스 · 로즈 앱솔루트' },
+    { n:'자스민',       en:'Jasminum officinale',         f:'플로럴',  note:'밤에 피어나는 달콤한 열기. 감정의 온도를 올리는 플로럴.', pair:'일랑일랑 · 베르가못' },
+    { n:'미르',         en:'Commiphora myrrha',           f:'레진',    note:'짙고 쌉싸름한 수지. 블렌드의 가장 깊은 바닥을 만듭니다.', pair:'프랑킨센스 · 샌달우드' },
+    { n:'메이창',       en:'Litsea cubeba',               f:'우디',    note:'레몬그라스에 꽃과 나무를 더한 향. 밝으면서 부드러운 중간 노트.', pair:'라벤더 · 베르가못' },
+    { n:'베티버',       en:'Vetiveria zizanoides',        f:'우디',    note:'뿌리에서 올라오는 깊고 건조한 흙향. 잔향의 밑을 단단히 받칩니다.', pair:'샌달우드 · 라벤더' },
+    { n:'일랑일랑',     en:'Cananga odorata',             f:'플로럴',  note:'풍성한 꽃잎의 달콤함. 긴장을 풀고 리듬을 낮추는 저녁의 향.', pair:'라벤더 · 샌달우드' },
+    { n:'라임',         en:'Citrus aurantifolia',         f:'시트러스', note:'톡 쏘는 초록빛 산뜻함. 아침을 여는 짧고 선명한 노트.', pair:'레몬그라스 · 그레이프프루트' },
+    { n:'시나몬',       en:'Cinnamomum zeylanicum',       f:'스파이시', note:'계피 껍질의 달콤한 매운맛. 공간에 포근한 온도를 더합니다.', pair:'클로브 · 만다린' },
+    { n:'제라늄',       en:'Pelargonium graveolens',      f:'플로럴',  note:'장미에 잎의 청초함을 더한 향. 균형 잡힌 여성스러운 마무리.', pair:'라벤더 · 베르가못' }
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  /* ===== 2. 34종 오일 아카이브 (향 계열 필터 + 이름·초성 검색) ===== */
+  var CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  function chosungOf(ch){
+    var code = ch.charCodeAt(0);
+    if(code >= 0xAC00 && code <= 0xD7A3){
+      return CHOSUNG[Math.floor((code - 0xAC00) / 588)];
+    }
+    return ch;
+  }
+  function isJamo(ch){ return ch >= 'ㄱ' && ch <= 'ㅎ'; }
+  function normQuery(s){ return String(s).toLowerCase().replace(/\s+/g, ''); }
+
+  /* 검색어의 한글은 초성으로도 비교한다. 예: 'ㄹㅂㄷ' → 라벤더, 'ㅍㅍㅁㅌ' → 페퍼민트 */
+  function nameMatches(name, qNorm){
+    if(!qNorm) return true;
+    var nm = normQuery(name);
+    if(nm.indexOf(qNorm) !== -1) return true;
+    var qChars = qNorm.split('');
+    var nChars = nm.split('');
+    if(qChars.length > nChars.length) return false;
+    for(var s = 0; s <= nChars.length - qChars.length; s++){
+      var ok = true;
+      for(var j = 0; j < qChars.length; j++){
+        var qc = qChars[j], nc = nChars[s + j];
+        if(isJamo(qc)){
+          if(chosungOf(nc) !== qc){ ok = false; break; }
+        } else if(nc !== qc){ ok = false; break; }
+      }
+      if(ok) return true;
+    }
+    return false;
+  }
+  function oilMatches(o, qNorm){
+    if(!qNorm) return true;
+    if(nameMatches(o.n, qNorm)) return true;
+    var en = String(o.en).toLowerCase().replace(/\s+/g, '');
+    return en.indexOf(qNorm) !== -1;
+  }
+
+  var famCounts = {};
+  OILS.forEach(function(o){ famCounts[o.f] = (famCounts[o.f] || 0) + 1; });
+
+  var chips = $('famChips');
+  var oilList = $('oilList');
+  var oilSearch = $('oilSearch');
+  var btnClear = $('btnClear');
+  var oilMeta = $('oilMeta');
+  var oilEmpty = $('oilEmpty');
+  var famDesc = $('famDesc');
+  var activeFamily = '전체';
+
+  if(chips && oilList && oilSearch){
+    ['전체'].concat(FAM_ORDER).forEach(function(f){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-fam', f);
+      b.setAttribute('aria-pressed', f === '전체' ? 'true' : 'false');
+      if(f === '전체') b.className = 'on';
+      b.innerHTML = esc(f) + '<i>' + (f === '전체' ? OILS.length : famCounts[f]) + '</i>';
+      chips.appendChild(b);
+    });
+
+    OILS.forEach(function(o, i){
+      var item = document.createElement('article');
+      item.className = 'oil-item';
+      item.setAttribute('data-fam', o.f);
+      item.innerHTML =
+        '<span class="oil-no">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
+        '<div class="oil-main">' +
+          '<div class="oil-head">' +
+            '<span class="oil-name">' + esc(o.n) + '</span>' +
+            '<span class="oil-en">' + esc(o.en) + '</span>' +
+            '<span class="oil-fam">' + esc(o.f) + '</span>' +
+          '</div>' +
+          '<p class="oil-note">' + esc(o.note) + '</p>' +
+          '<p class="oil-pair"><span>Pair</span>' + esc(o.pair) + '</p>' +
+        '</div>';
+      oilList.appendChild(item);
+    });
+
+    function applyVisibility(){
+      var raw = oilSearch.value;
+      var q = raw.trim();
+      var qNorm = normQuery(q);
+      var shown = 0;
+      Array.prototype.forEach.call(oilList.children, function(item, i){
+        var famOK = activeFamily === '전체' || item.getAttribute('data-fam') === activeFamily;
+        var qOK = oilMatches(OILS[i], qNorm);
+        var show = famOK && qOK;
+        item.hidden = !show;
+        if(show) shown++;
+      });
+
+      btnClear.hidden = !raw;
+
+      if(q){
+        oilMeta.textContent = (activeFamily !== '전체' ? activeFamily + ' · ' : '') + '‘' + q + '’ 검색 결과 ' + shown + '종';
+      } else {
+        oilMeta.textContent = activeFamily === '전체' ? '전체 ' + shown + '종' : activeFamily + ' ' + shown + '종';
+      }
+      oilEmpty.hidden = shown !== 0;
+
+      if(activeFamily !== '전체'){
+        famDesc.hidden = false;
+        famDesc.innerHTML = '<b>' + esc(activeFamily) + ' · ' + esc(FAMILIES[activeFamily].en) + '</b>' + esc(FAMILIES[activeFamily].desc);
+      } else {
+        famDesc.hidden = true;
+      }
+    }
+
+    chips.addEventListener('click', function(e){
+      var btn = e.target.closest('button[data-fam]');
+      if(!btn) return;
+      activeFamily = btn.getAttribute('data-fam');
+      Array.prototype.forEach.call(chips.children, function(c){
+        var on = c === btn;
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      applyVisibility();
+    });
+
+    oilSearch.addEventListener('input', applyVisibility);
+    btnClear.addEventListener('click', function(){
+      oilSearch.value = '';
+      applyVisibility();
+      try{ oilSearch.focus(); }catch(e){}
+    });
+
+    applyVisibility();
+  }
+
+  /* ===== 3. 기프트 갤러리 라이트박스 ===== */
+  var gallery = $('gallery');
+  var lightbox = $('lightbox');
+  var lbImg = $('lbImg');
+  var lbCap = $('lbCap');
+  var lbClose = $('lbClose');
+  var lastFocus = null;
+
+  function openLightbox(src, alt, cap){
+    if(!lightbox || !src) return;
+    lastFocus = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lbCap.textContent = cap || '';
+    lightbox.hidden = false;
+    document.body.classList.add('lb-open');
+    try{ lbClose.focus(); }catch(e){}
+  }
+  function closeLightbox(){
+    if(!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove('lb-open');
+    lbImg.removeAttribute('src');
+    lbImg.alt = '';
+    lbCap.textContent = '';
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
+  }
+
+  if(gallery && lightbox){
+    gallery.addEventListener('click', function(e){
+      var btn = e.target.closest('.g-item');
+      if(!btn) return;
+      openLightbox(btn.getAttribute('data-full'), btn.getAttribute('data-alt'), btn.getAttribute('data-cap'));
+    });
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e){
+      if(e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function(e){
+      if((e.key === 'Escape' || e.keyCode === 27) && !lightbox.hidden) closeLightbox();
+    });
+  }
+})();
+</script>
+</body>
+</html>

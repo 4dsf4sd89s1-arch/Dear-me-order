@@ -428,7 +428,10 @@
   /* ---------- inline newsletter (#news) ---------- */
   .nl-tools{margin-top:26px}
   @media (min-width:960px){.nl-tools{margin-top:34px}}
-  .nl-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nl-tab-row{display:flex;align-items:flex-start;gap:8px}
+  .nl-tab-row + .nl-tab-row{margin-top:2px}
+  .nl-tab-k{flex:0 0 auto;padding:10px 0 0;font-family:var(--serif);font-size:9.5px;letter-spacing:.2em;color:var(--bronze-soft);line-height:1.4}
+  .nl-tabs{flex:1;min-width:0;display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .nl-tabs::-webkit-scrollbar{display:none}
   .nl-tabs button{
     flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--bronze);
@@ -454,8 +457,9 @@
   }
   .nl-card:hover{border-color:var(--bronze-soft);box-shadow:0 16px 36px -30px rgba(35,31,28,.35);transform:translateY(-2px)}
   .nl-card:active{background:#FCFBF8;transform:none}
-  .nl-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .nl-card-date{font-family:var(--serif);font-size:10.5px;letter-spacing:.2em;color:var(--bronze-soft);white-space:nowrap}
+  .nl-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .nl-card-badges{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+  .nl-card-date{font-family:var(--serif);font-size:10.5px;letter-spacing:.2em;color:var(--bronze-soft);white-space:nowrap;padding-top:3px}
   .cat-badge{
     display:inline-block;font-size:10px;letter-spacing:.12em;line-height:1.4;
     padding:3px 9px;border-radius:2px;border:1px solid var(--line);color:var(--bronze);background:#FCFBF8;
@@ -465,6 +469,17 @@
   .cat-badge.c-trend{color:var(--bronze);border-color:#D9CBB7;background:#F7F1E8}
   .cat-badge.c-guide{color:var(--espresso-soft);border-color:var(--line);background:var(--stone-soft)}
   .cat-badge.c-safety{color:var(--warn);border-color:#E0BFAF;background:#FAEFE9}
+  .region-badge{
+    display:inline-flex;align-items:center;gap:4px;font-size:9.5px;letter-spacing:.03em;line-height:1.4;
+    padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--espresso-soft);background:#FCFBF8;
+    white-space:nowrap;
+  }
+  .region-badge .flag{font-size:11px;line-height:1}
+  .region-badge em{
+    font-style:normal;font-family:var(--serif);font-size:8.5px;letter-spacing:.12em;color:var(--bronze-soft);
+    border-left:1px solid var(--line);padding-left:4px;margin-left:1px;
+  }
+  .region-badge[data-region="국내"]{color:var(--bronze);border-color:#D9CBB7;background:#F7F1E8}
   .nl-card-title{
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
     margin:12px 0 0;font-family:var(--serif);font-size:17px;font-weight:500;line-height:1.48;
@@ -515,8 +530,9 @@
   .nl-close:hover{border-color:var(--bronze);color:var(--espresso)}
   .nl-reader-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 20px 22px;background:var(--alabaster)}
   @media (min-width:960px){.nl-reader-body{padding:30px 36px 30px}}
-  .nl-r-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .nl-r-date{font-family:var(--serif);font-size:10.5px;letter-spacing:.2em;color:var(--bronze-soft)}
+  .nl-r-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 10px;flex-wrap:wrap}
+  .nl-r-badges{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .nl-r-date{font-family:var(--serif);font-size:10.5px;letter-spacing:.2em;color:var(--bronze-soft);padding-top:3px}
   .nl-r-title{margin:14px 0 0;font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.44;letter-spacing:.01em;color:var(--espresso);word-break:keep-all}
   @media (min-width:960px){.nl-r-title{font-size:28px}}
   .nl-r-source{
@@ -1473,7 +1489,14 @@
     <p class="sec-sub">국내외 공개 기사와 학술 연구를 참고용으로 정리한 소식지입니다. 기사를 누르면 이 페이지 위에서 바로 읽고, 이전 글 · 다음 글로 이어서 볼 수 있습니다.</p>
 
     <div class="nl-tools">
-      <div class="nl-tabs" id="nlTabs" role="group" aria-label="주제 필터"></div>
+      <div class="nl-tab-row">
+        <span class="nl-tab-k">지역</span>
+        <div class="nl-tabs" id="nlRegionTabs" role="group" aria-label="지역 필터"></div>
+      </div>
+      <div class="nl-tab-row">
+        <span class="nl-tab-k">주제</span>
+        <div class="nl-tabs" id="nlTabs" role="group" aria-label="주제 필터"></div>
+      </div>
       <div class="nl-meta-row">
         <p class="nl-meta" id="nlMeta" aria-live="polite">소식을 불러오는 중…</p>
         <a class="nl-all" href="../news/">전체 자료실 열기 ↗</a>
@@ -2076,6 +2099,11 @@
 
   /* ===== 4. 오일 소식지 · 자료실 (인라인 리더) ===== */
   var NL_CATS = ['전체','연구 노트','트렌드·기사','향·활용 가이드','안전·주의'];
+  var NL_REGIONS = ['전체','해외','국내'];
+  var NL_COUNTRY_FLAG = {
+    '한국':'🇰🇷','미국':'🇺🇸','영국':'🇬🇧','유럽(EU)':'🇪🇺','일본':'🇯🇵','호주':'🇦🇺','중국':'🇨🇳','국제':'🌍',
+    '캐나다':'🇨🇦','독일':'🇩🇪','프랑스':'🇫🇷','인도':'🇮🇳','뉴질랜드':'🇳🇿'
+  };
   var NL_CAT_CLASS = {
     '연구 노트':'c-research',
     '트렌드·기사':'c-trend',
@@ -2087,7 +2115,7 @@
     'lat1': { href:'../?v=15&type=lat1', label:'LAT 1종 오일 주문하기 →' },
     'goods':{ href:'../?v=15&type=goods', label:'판매제품·단품 오일 주문하기 →' }
   };
-  var nlTabs = $('nlTabs'), nlCards = $('nlCards'), nlMeta = $('nlMeta'), nlState = $('nlState');
+  var nlTabs = $('nlTabs'), nlRegionTabs = $('nlRegionTabs'), nlCards = $('nlCards'), nlMeta = $('nlMeta'), nlState = $('nlState');
   var nlModal = $('nlModal'), nlReaderBody = $('nlReaderBody'), nlClose = $('nlClose');
   var nlPrev = $('nlPrev'), nlNext = $('nlNext'), nlCount = $('nlCount');
 
@@ -2095,6 +2123,7 @@
     var nlArticles = [];
     var nlShown = [];
     var nlCat = '전체';
+    var nlRegion = '전체';
     var nlIndex = -1;
     var nlLastFocus = null;
     var nlUpdated = '';
@@ -2107,8 +2136,45 @@
       return '';
     }
     function nlBadge(cat){ return '<span class="cat-badge ' + (NL_CAT_CLASS[cat] || '') + '">' + esc(cat) + '</span>'; }
+    function nlRegionOf(a){
+      if(a && (a.region === '해외' || a.region === '국내')) return a.region;
+      return (a && a.country === '한국') ? '국내' : '해외';
+    }
+    function nlFlagOf(a){
+      var c = a && a.country ? a.country : '';
+      if(NL_COUNTRY_FLAG[c]) return NL_COUNTRY_FLAG[c];
+      return nlRegionOf(a) === '국내' ? '🇰🇷' : '🌍';
+    }
+    function nlRegionBadge(a){
+      var label = nlRegionOf(a) === '국내' ? '국내' : ((a && a.country) ? a.country : nlRegionOf(a));
+      var lang = (a && a.source_lang) ? '<em>' + esc(a.source_lang) + '</em>' : '';
+      return '<span class="region-badge" data-region="' + esc(nlRegionOf(a)) + '"><span class="flag" aria-hidden="true">' + nlFlagOf(a) + '</span>' + esc(label) + lang + '</span>';
+    }
     function nlTags(list){
       return (list || []).map(function(o){ return '<span class="nl-oil-tag">' + esc(o) + '</span>'; }).join('');
+    }
+
+    function nlBuildRegionTabs(){
+      if(!nlRegionTabs) return;
+      nlRegionTabs.innerHTML = '';
+      NL_REGIONS.forEach(function(region){
+        var count = region === '전체' ? nlArticles.length : nlArticles.filter(function(a){ return nlRegionOf(a) === region; }).length;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-region', region);
+        b.setAttribute('aria-pressed', region === nlRegion ? 'true' : 'false');
+        if(region === nlRegion) b.className = 'on';
+        b.innerHTML = (region === '해외' ? '🌍 ' : (region === '국내' ? '🇰🇷 ' : '')) + esc(region) + '<i>' + count + '</i>';
+        nlRegionTabs.appendChild(b);
+      });
+    }
+    function nlSyncRegionTabs(){
+      if(!nlRegionTabs) return;
+      Array.prototype.forEach.call(nlRegionTabs.children, function(c){
+        var on = c.getAttribute('data-region') === nlRegion;
+        c.className = on ? 'on' : '';
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     }
 
     function nlBuildTabs(){
@@ -2128,7 +2194,7 @@
     function nlCardHTML(a, i){
       return '' +
         '<button type="button" class="nl-card" data-idx="' + i + '" aria-label="' + esc(a.title) + ' 읽기">' +
-          '<span class="nl-card-top">' + nlBadge(a.category) + '<time class="nl-card-date" datetime="' + esc(a.date) + '">' + esc(nlDot(a.date)) + '</time></span>' +
+          '<span class="nl-card-top"><span class="nl-card-badges">' + nlBadge(a.category) + nlRegionBadge(a) + '</span><time class="nl-card-date" datetime="' + esc(a.date) + '">' + esc(nlDot(a.date)) + '</time></span>' +
           '<span class="nl-card-title">' + esc(a.title) + '</span>' +
           '<span class="nl-card-prev">' + esc(a.summary) + '</span>' +
           '<span class="nl-card-foot">' +
@@ -2139,17 +2205,24 @@
     }
 
     function nlApply(){
-      nlShown = nlArticles.filter(function(a){ return nlCat === '전체' || a.category === nlCat; });
+      nlShown = nlArticles.filter(function(a){
+        var catOK = nlCat === '전체' || a.category === nlCat;
+        var regionOK = nlRegion === '전체' || nlRegionOf(a) === nlRegion;
+        return catOK && regionOK;
+      });
       nlCards.innerHTML = nlShown.map(nlCardHTML).join('');
       nlCards.hidden = nlShown.length === 0;
       snapRefreshByKey('news');
       if(!nlShown.length){
         nlState.hidden = false;
-        nlState.textContent = '이 주제의 소식이 아직 없어요. 다른 주제를 골라 보세요.';
+        nlState.textContent = '이 조건의 소식이 아직 없어요. 다른 지역·주제를 골라 보세요.';
       } else {
         nlState.hidden = true;
       }
-      nlMeta.textContent = (nlCat === '전체' ? '전체' : nlCat) + ' ' + nlShown.length + '건' + (nlUpdated ? ' · Vol. ' + nlDot(nlUpdated) : '');
+      var metaParts = [];
+      if(nlRegion !== '전체') metaParts.push(nlRegion);
+      if(nlCat !== '전체') metaParts.push(nlCat);
+      nlMeta.textContent = (metaParts.length ? metaParts.join(' · ') + ' ' : '전체 ') + nlShown.length + '건' + (nlUpdated ? ' · Vol. ' + nlDot(nlUpdated) : '');
     }
 
     function nlFill(){
@@ -2158,7 +2231,7 @@
       var cta = NL_CTA[a.cta_type] || NL_CTA['7set'];
       var href = nlSafeUrl(a.source_url);
       nlReaderBody.innerHTML = '' +
-        '<div class="nl-r-head">' + nlBadge(a.category) + '<time class="nl-r-date" datetime="' + esc(a.date) + '">' + esc(nlDot(a.date)) + '</time></div>' +
+        '<div class="nl-r-head"><div class="nl-r-badges">' + nlBadge(a.category) + nlRegionBadge(a) + '</div><time class="nl-r-date" datetime="' + esc(a.date) + '">' + esc(nlDot(a.date)) + '</time></div>' +
         '<h3 class="nl-r-title" id="nlReaderTitle">' + esc(a.title) + '</h3>' +
         '<div class="nl-r-source">' +
           '<span class="nl-src-k">Source</span>' +
@@ -2216,11 +2289,13 @@
       }
       if(idx === -1) return false;
       nlCat = '전체';
+      nlRegion = '전체';
       Array.prototype.forEach.call(nlTabs.children, function(c){
         var on = c.getAttribute('data-cat') === nlCat;
         c.className = on ? 'on' : '';
         c.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+      nlSyncRegionTabs();
       nlApply();
       var shownIdx = nlShown.indexOf(nlArticles[idx]);
       if(shownIdx === -1) return false;
@@ -2239,6 +2314,16 @@
       });
       nlApply();
     });
+
+    if(nlRegionTabs){
+      nlRegionTabs.addEventListener('click', function(e){
+        var btn = e.target.closest ? e.target.closest('button[data-region]') : null;
+        if(!btn) return;
+        nlRegion = btn.getAttribute('data-region');
+        nlSyncRegionTabs();
+        nlApply();
+      });
+    }
 
     nlCards.addEventListener('click', function(e){
       var card = e.target.closest ? e.target.closest('.nl-card') : null;
@@ -2268,6 +2353,7 @@
         nlArticles = (data && Array.isArray(data.articles)) ? data.articles : [];
         nlUpdated = (data && data.updated_at) ? data.updated_at : '';
         DM_NEWS = nlArticles;
+        nlBuildRegionTabs();
         nlBuildTabs();
         nlApply();
         if(typeof refreshScentNews === 'function') refreshScentNews();

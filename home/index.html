@@ -51,7 +51,7 @@
     -webkit-text-size-adjust:100%;
     overflow-x:hidden;
   }
-  body.lb-open,body.nl-open{overflow:hidden}
+  body.lb-open,body.nl-open,body.cmp-open{overflow:hidden}
   img{max-width:100%;height:auto;display:block}
   button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
   a{color:inherit}
@@ -524,6 +524,213 @@
   .nl-nav-btn:disabled{opacity:.35;cursor:default}
   .nl-count{font-family:var(--serif);font-size:10.5px;letter-spacing:.2em;color:var(--bronze);white-space:nowrap}
 
+  /* ---------- scent test (#scent-test) ---------- */
+  .st-card{margin-top:26px;border:1px solid var(--line);background:var(--paper);border-radius:2px;padding:20px 18px 18px}
+  @media (min-width:860px){.st-card{padding:28px 30px 26px}}
+  .st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .st-step{font-family:var(--serif);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+  .st-bar{height:3px;background:var(--line-soft);border-radius:999px;overflow:hidden}
+  .st-bar span{display:block;height:100%;width:25%;background:var(--bronze);border-radius:999px;transition:width .3s ease}
+  .st-q{margin:18px 0 0;font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.5;color:var(--espresso);word-break:keep-all}
+  @media (min-width:860px){.st-q{font-size:22px}}
+  .st-hint{margin:6px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+  .st-opts{display:grid;gap:8px;margin-top:16px}
+  @media (min-width:720px){.st-opts{grid-template-columns:1fr 1fr}}
+  .st-opt{
+    display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+    border:1px solid var(--line);background:#FCFBF8;border-radius:2px;
+    padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--espresso-soft);word-break:keep-all;
+    transition:border-color .18s,background .18s,color .18s;
+  }
+  .st-opt:hover{border-color:var(--bronze-soft)}
+  .st-opt i{font-style:normal;font-family:var(--serif);font-size:10px;letter-spacing:.08em;color:var(--bronze-soft);flex:0 0 auto;padding-top:3px}
+  .st-opt b{display:block;margin-bottom:1px;font-family:var(--serif);font-size:14.5px;font-weight:500;letter-spacing:.01em;color:var(--espresso)}
+  .st-opt span{display:block;font-size:11.5px;line-height:1.65}
+  .st-opt[aria-pressed="true"]{border-color:var(--espresso);background:var(--espresso);color:#D9D1C5}
+  .st-opt[aria-pressed="true"] b{color:var(--alabaster)}
+  .st-opt[aria-pressed="true"] i{color:var(--bronze-soft)}
+  .st-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+  .st-res-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .st-res-k{font-family:var(--serif);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze)}
+  .st-res-title{margin:8px 0 0;font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.45;color:var(--espresso);word-break:keep-all}
+  @media (min-width:860px){.st-res-title{font-size:24px}}
+  .st-res-sum{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 0}
+  .st-res-sum span{font-size:10.5px;line-height:1.5;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--bronze);background:#FCFBF8;white-space:nowrap}
+  .st-res-list{display:grid;gap:9px;margin-top:16px}
+  .st-res-item{display:flex;gap:12px;border:1px solid var(--line);background:#FCFBF8;border-radius:2px;padding:15px 14px}
+  .st-rank{flex:0 0 22px;font-family:var(--serif);font-size:12px;letter-spacing:.08em;color:var(--bronze);padding-top:3px}
+  .st-oil-main{flex:1;min-width:0}
+  .st-oil-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+  .st-oil-name{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--espresso);letter-spacing:.01em}
+  .st-oil-en{font-family:var(--serif);font-style:italic;font-size:11px;color:var(--bronze-soft)}
+  .st-oil-fam{margin-left:auto;font-size:9px;letter-spacing:.13em;color:var(--bronze);border:1px solid var(--line);padding:2px 6px;border-radius:2px;white-space:nowrap;background:var(--paper)}
+  .st-oil-note{margin:6px 0 0;font-size:12.5px;line-height:1.8;color:var(--espresso-soft);word-break:keep-all}
+  .st-oil-why{margin:4px 0 0;font-size:11.5px;line-height:1.75;color:var(--bronze);word-break:keep-all}
+  .st-oil-pair{margin:5px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted)}
+  .st-oil-pair span{font-family:var(--serif);font-size:9px;letter-spacing:.18em;color:var(--bronze-soft);margin-right:5px}
+  .st-news{margin:14px 0 0;font-size:12px;line-height:1.75;color:var(--bronze-soft);word-break:keep-all}
+  .st-news a{color:var(--bronze);text-decoration:none;border-bottom:1px solid var(--line);cursor:pointer}
+  .st-news a:hover{border-bottom-color:var(--bronze)}
+  .st-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .st-actions .btn{flex:1 1 auto;min-width:150px}
+  .st-actions .btn.small{flex:0 0 auto;min-width:0}
+
+  /* ---------- blending recipes (#blending) ---------- */
+  .bl-tabs{margin-top:24px}
+  .bl-card{margin-top:14px;border:1px solid var(--line);background:var(--paper);border-radius:2px;padding:20px 18px 18px}
+  @media (min-width:860px){.bl-card{padding:26px 28px 24px}}
+  .bl-en{font-family:var(--serif);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze)}
+  .bl-title{margin:8px 0 0;font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.45;color:var(--espresso);word-break:keep-all}
+  @media (min-width:860px){.bl-title{font-size:23px}}
+  .bl-mood{margin:8px 0 0;font-size:12.5px;line-height:1.85;color:var(--muted);word-break:keep-all}
+  .bl-scale{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .bl-scale-k{font-size:11px;letter-spacing:.04em;color:var(--bronze-soft);margin-right:2px}
+  .bl-scale button{border:1px solid var(--line);background:transparent;color:var(--bronze);border-radius:999px;padding:6px 13px;font-size:11.5px;letter-spacing:.02em;white-space:nowrap}
+  .bl-scale button.on{background:var(--espresso);border-color:var(--espresso);color:var(--alabaster)}
+  .bl-scale-ratio{margin-left:auto;font-size:10.5px;letter-spacing:.04em;color:var(--bronze-soft);white-space:nowrap}
+  .bl-oils{display:grid;gap:8px;margin-top:14px}
+  @media (min-width:720px){.bl-oils{grid-template-columns:repeat(3,1fr);gap:10px}}
+  .bl-oil{border:1px solid var(--line-soft);background:#FCFBF8;border-radius:2px;padding:13px 14px}
+  .bl-oil-name{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-family:var(--serif);font-size:16px;font-weight:500;color:var(--espresso)}
+  .bl-oil-name em{font-style:normal;font-family:var(--sans);font-size:9.5px;letter-spacing:.1em;color:var(--bronze-soft);white-space:nowrap}
+  .bl-drops{display:flex;align-items:baseline;gap:6px;margin-top:7px}
+  .bl-drops b{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1;color:var(--bronze)}
+  .bl-drops span{font-size:11px;color:var(--muted)}
+  .bl-oil-note{margin:7px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+  .bl-detail{display:grid;gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft)}
+  @media (min-width:720px){.bl-detail{grid-template-columns:1fr 1fr;gap:24px}}
+  .bl-d-k{margin:0 0 6px;font-family:var(--serif);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+  .bl-why{margin:0;font-size:12.5px;line-height:1.85;color:var(--espresso-soft);word-break:keep-all}
+  .bl-d-list{margin:0;padding:0;list-style:none}
+  .bl-d-list li{position:relative;padding-left:12px;font-size:12px;line-height:1.8;color:var(--espresso-soft);word-break:keep-all}
+  .bl-d-list li + li{margin-top:4px}
+  .bl-d-list li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--bronze-soft)}
+  .bl-caution{margin:14px 0 0;padding:11px 13px;border-left:2px solid var(--bronze);background:var(--stone-soft);font-size:11.5px;line-height:1.8;color:var(--espresso-soft);border-radius:2px;word-break:keep-all}
+  .bl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .bl-actions .btn{flex:1 1 auto}
+
+  /* ---------- oil compare ---------- */
+  .oil-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-top:5px}
+  .oil-foot .oil-pair{margin:0}
+  .oil-cmp-btn{
+    flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--bronze);
+    border-radius:999px;padding:4px 10px;font-size:10.5px;letter-spacing:.02em;line-height:1.5;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .oil-cmp-btn:hover{border-color:var(--bronze-soft)}
+  .oil-cmp-btn.on{background:var(--sage);border-color:var(--sage);color:var(--alabaster)}
+  .cmp-hint{margin:0 0 10px;font-size:10.5px;line-height:1.6;color:var(--bronze-soft);letter-spacing:.01em;word-break:keep-all}
+  .cmp-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:90;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(247,245,240,.97);border-top:1px solid var(--line);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 -12px 30px -24px rgba(35,31,28,.5);
+  }
+  .cmp-bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:8px}
+  .cmp-bar-chips{flex:1;min-width:0;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+  .cmp-bar-chips::-webkit-scrollbar{display:none}
+  .cmp-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 5px 4px 10px;font-size:11px;line-height:1.5;color:var(--espresso);white-space:nowrap}
+  .cmp-chip button{border:0;background:var(--stone-soft);border-radius:50%;width:18px;height:18px;padding:0;font-size:9px;line-height:1;color:var(--bronze);display:flex;align-items:center;justify-content:center}
+  .cmp-bar-actions{flex:0 0 auto;display:flex;align-items:center;gap:4px}
+  .cmp-clear{border:0;background:transparent;color:var(--bronze-soft);font-size:11px;padding:8px 5px;white-space:nowrap}
+  .cmp-go{border:1px solid var(--espresso);background:var(--espresso);color:var(--alabaster);border-radius:2px;padding:9px 12px;font-size:11.5px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+  .cmp-go:disabled{opacity:.35;cursor:default}
+  body.cmp-on{padding-bottom:62px}
+  .cmp-modal{
+    position:fixed;inset:0;z-index:130;background:rgba(27,23,20,.74);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;
+    padding:16px 10px calc(16px + env(safe-area-inset-bottom));
+  }
+  .cmp-panel{
+    width:100%;max-width:760px;max-height:88vh;max-height:88dvh;
+    background:var(--alabaster);border:1px solid var(--line);border-radius:2px;
+    box-shadow:0 40px 90px -36px rgba(0,0,0,.7);
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .cmp-panel-top{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 14px 11px 20px;border-bottom:1px solid var(--line-soft);background:var(--alabaster);
+  }
+  .cmp-panel-k{font-family:var(--serif);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze)}
+  .cmp-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px 22px;background:var(--alabaster)}
+  @media (min-width:720px){.cmp-body{padding:24px 26px 26px}}
+  .cmp-title{margin:0 0 14px;font-family:var(--serif);font-size:18px;font-weight:500;line-height:1.45;color:var(--espresso);word-break:keep-all}
+  .cmp-desktop{display:none}
+  .cmp-mobile{display:grid;gap:12px}
+  @media (min-width:720px){.cmp-desktop{display:block}.cmp-mobile{display:none}}
+  .cmp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmp-table th,.cmp-table td{padding:11px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:left;font-size:12px;line-height:1.75;color:var(--espresso-soft);word-break:keep-all}
+  .cmp-table thead th{border-bottom:1px solid var(--line);padding-top:2px;padding-bottom:14px}
+  .cmp-table thead th:first-child{width:82px}
+  .cmp-table tbody th{padding-left:0;font-family:var(--serif);font-size:10px;letter-spacing:.1em;font-weight:400;color:var(--bronze);white-space:nowrap}
+  .cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:0}
+  .cmp-th-name{display:block;font-family:var(--serif);font-size:16px;font-weight:500;line-height:1.4;color:var(--espresso)}
+  .cmp-th-en{display:block;margin-top:3px;font-family:var(--serif);font-style:italic;font-size:10.5px;line-height:1.4;color:var(--bronze-soft);word-break:break-word}
+  .cmp-th-fam{display:inline-block;margin-top:6px;font-size:9px;letter-spacing:.12em;line-height:1.5;color:var(--bronze);border:1px solid var(--line);padding:1px 5px;border-radius:2px;background:var(--paper)}
+  .cmp-card{border:1px solid var(--line);background:var(--paper);border-radius:2px;padding:16px 15px 10px}
+  .cmp-card-head{padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .cmp-card dl{margin:0}
+  .cmp-card dl div{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+  .cmp-card dl div:last-child{border-bottom:0}
+  .cmp-card dt{font-family:var(--serif);font-size:9.5px;letter-spacing:.1em;color:var(--bronze);padding-top:2px}
+  .cmp-card dd{margin:0;font-size:12px;line-height:1.75;color:var(--espresso-soft);word-break:keep-all}
+  .cmp-note{margin:16px 0 0;font-size:11px;line-height:1.8;color:var(--bronze-soft);word-break:keep-all}
+
+  /* ---------- reviews / guestbook (#reviews) ---------- */
+  .rv-form-card{margin-top:24px;border:1px solid var(--line);background:var(--paper);border-radius:2px;padding:20px 18px 18px}
+  @media (min-width:860px){.rv-form-card{padding:26px 28px 24px}}
+  .rv-form-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .rv-form-k{font-family:var(--serif);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze)}
+  .rv-local-note{margin:8px 0 0;font-size:11.5px;line-height:1.75;color:var(--bronze-soft);word-break:keep-all}
+  .rv-form{display:grid;gap:12px;margin-top:14px}
+  @media (min-width:720px){.rv-form{grid-template-columns:1fr 1fr;gap:14px 22px}}
+  .rv-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .rv-field-wide{grid-column:1/-1}
+  .rv-lab{font-size:11px;letter-spacing:.05em;color:var(--bronze)}
+  .rv-field select,.rv-field input[type="text"],.rv-field textarea{
+    width:100%;border:1px solid var(--line);border-radius:2px;background:#FCFBF8;
+    padding:10px 11px;font-size:13px;font-family:inherit;line-height:1.6;color:var(--espresso);
+    outline:none;letter-spacing:.01em;
+  }
+  .rv-field select:focus,.rv-field input:focus,.rv-field textarea:focus{border-color:var(--espresso)}
+  .rv-field textarea{resize:vertical;min-height:64px;line-height:1.7}
+  .rv-count{align-self:flex-end;font-size:10px;color:var(--bronze-soft)}
+  .rv-moods{display:flex;flex-wrap:wrap;gap:6px}
+  .rv-mood{border:1px solid var(--line);background:transparent;color:var(--bronze);border-radius:999px;padding:6px 11px;font-size:11px;letter-spacing:.02em;line-height:1.4}
+  .rv-mood[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:var(--alabaster)}
+  .rv-stars{display:flex;gap:2px}
+  .rv-star{border:0;background:transparent;padding:1px 2px;font-size:19px;line-height:1;color:var(--line)}
+  .rv-star.on{color:var(--bronze)}
+  .rv-submit-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .rv-submit-row .btn{flex:1 1 auto}
+  .rv-msg{margin:0;min-height:1.2em;font-size:11.5px;line-height:1.6;color:var(--warn)}
+  .rv-state{margin:16px 0 0;padding:20px 0;font-size:12px;line-height:1.8;color:var(--bronze-soft);text-align:center;word-break:keep-all}
+  .rv-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
+  @media (min-width:720px){.rv-grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+  .rv-card{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--paper);border-radius:2px;padding:16px 15px 12px}
+  .rv-card.is-sample{border-style:dashed;background:#FCFBF8}
+  .rv-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .rv-badge{display:inline-block;font-size:9.5px;letter-spacing:.08em;line-height:1.4;padding:2px 7px;border-radius:2px;border:1px solid var(--line);color:var(--bronze);background:#FCFBF8;white-space:nowrap}
+  .rv-badge.sample{border-style:dashed;color:var(--bronze-soft)}
+  .rv-badge.mine{border-color:#C9D1BC;background:var(--sage-bg);color:var(--sage)}
+  .rv-date{font-family:var(--serif);font-size:10px;letter-spacing:.14em;color:var(--bronze-soft);white-space:nowrap}
+  .rv-stars-view{margin-top:10px;font-size:12px;letter-spacing:.12em;line-height:1;color:var(--bronze)}
+  .rv-card-text{margin:8px 0 0;flex:1;font-family:var(--serif);font-size:14.5px;line-height:1.75;color:var(--espresso);word-break:keep-all}
+  .rv-card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+  .rv-tag{border:1px solid var(--line-soft);border-radius:999px;padding:2px 8px;font-size:10px;line-height:1.6;color:var(--bronze);background:#FCFBF8;white-space:nowrap}
+  .rv-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:10.5px;line-height:1.6;color:var(--bronze-soft)}
+  .rv-del{border:0;background:transparent;color:var(--bronze-soft);font-size:10.5px;padding:2px 4px;text-decoration:underline;white-space:nowrap}
+
+  /* ---------- toast ---------- */
+  .dm-toast{
+    position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:140;
+    max-width:calc(100vw - 32px);background:var(--espresso);color:var(--alabaster);
+    font-size:12px;line-height:1.6;letter-spacing:.01em;padding:11px 16px;border-radius:2px;
+    box-shadow:0 18px 40px -20px rgba(0,0,0,.6);text-align:center;word-break:keep-all;
+  }
+
   /* ---------- footer ---------- */
   .site-foot{border-top:1px solid var(--line);margin-top:52px;background:var(--stone-soft)}
   .foot-in{max-width:1080px;margin:0 auto;padding:44px 22px calc(44px + env(safe-area-inset-bottom));text-align:center}
@@ -557,10 +764,12 @@
     <a class="head-cta" href="../?v=15">주문하기</a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">소개</a>
-      <a href="#gift">기프트</a>
+      <a href="#scent-test">향 테스트</a>
+      <a href="#blending">레시피</a>
+      <a href="#oils">오일</a>
       <a href="#goods">판매제품</a>
-      <a href="#oils">34종 오일</a>
       <a href="#news">소식지</a>
+      <a href="#reviews">후기</a>
       <a href="../journal/">매거진</a>
       <a class="nav-cta" href="../?v=15">주문하기</a>
     </nav>
@@ -660,6 +869,43 @@
       </a>
     </div>
     <p class="fine-note">가격·재고·주문 가능 여부는 <a href="https://pf.kakao.com/_QcHWX" target="_blank" rel="noopener">카카오톡 채널 디어미 연구소</a>로 문의해 주세요.</p>
+  </section>
+
+  <!-- ================= SCENT TEST ================= -->
+  <section class="section" id="scent-test" aria-labelledby="scentTitle">
+    <div class="sec-label"><span>Scent Test</span><i></i><span>30초 나에게 맞는 향</span></div>
+    <h2 class="sec-title" id="scentTitle">30초, 나에게 맞는 향 찾기</h2>
+    <p class="sec-sub">지금의 기분과 좋아하는 향의 결, 쓰고 싶은 시간과 공간을 네 가지만 골라 주세요. 디어미의 34종 오일 가운데 어울리는 향 3가지를 골라 드립니다.</p>
+
+    <div class="st-card">
+      <div id="stQuiz">
+        <div class="st-top">
+          <span class="st-step" id="stStep">Step 1 / 4</span>
+          <span class="st-step" id="stPct">25%</span>
+        </div>
+        <div class="st-bar" id="stBarWrap" role="progressbar" aria-label="진행률" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><span id="stBar"></span></div>
+        <h3 class="st-q" id="stQ" aria-live="polite"></h3>
+        <p class="st-hint" id="stHint"></p>
+        <div class="st-opts" id="stOpts" role="group" aria-labelledby="stQ"></div>
+        <div class="st-nav">
+          <button type="button" class="btn ghost small" id="stPrev">← 이전</button>
+          <button type="button" class="btn solid small" id="stNext" disabled>다음 →</button>
+        </div>
+      </div>
+      <div id="stResult" hidden aria-live="polite"></div>
+    </div>
+    <p class="fine-note">이 테스트는 향의 분위기와 취향을 바탕으로 한 참고용 추천이며, 질병의 진단·치료 등 의학적 효능을 안내하지 않아요. 오일 가격·주문은 주문서 또는 카카오톡 채널로 확인해 주세요.</p>
+  </section>
+
+  <!-- ================= BLENDING RECIPES ================= -->
+  <section class="section" id="blending" aria-labelledby="blendingTitle">
+    <div class="sec-label"><span>Blending Note</span><i></i><span>상황별 블렌딩 레시피</span></div>
+    <h2 class="sec-title" id="blendingTitle">그날의 상황에 맞는<br>한 방울 레시피</h2>
+    <p class="sec-sub">디어미의 34종 오일에 담긴 향의 결을 바탕으로 만든 간단한 블렌딩 제안입니다. 디퓨저·아로마 스톤·티슈에 가볍게 활용해 보세요.</p>
+
+    <div class="nl-tabs bl-tabs" id="blTabs" role="group" aria-label="상황별 블렌딩 레시피 선택"></div>
+    <div class="bl-card" id="blCard" aria-live="polite"></div>
+    <p class="fine-note">모든 에센셜오일은 피부에 직접 바르지 말고 캐리어오일(호호바 오일 등)에 희석해 사용해 주세요. 향이 진하면 방울 수를 줄이고 공간을 환기해 주세요.</p>
   </section>
 
   <!-- ================= GIFT & PACKAGING GALLERY ================= -->
@@ -876,6 +1122,7 @@
       <div class="oil-meta-row">
         <p class="search-meta" id="oilMeta" aria-live="polite">전체 34종</p>
       </div>
+      <p class="cmp-hint">‘+ 비교 담기’로 오일을 최대 3종까지 골라 나란히 비교해 보세요.</p>
       <p class="fam-desc" id="famDesc" hidden></p>
     </div>
 
@@ -926,6 +1173,55 @@
     </div>
   </section>
 
+  <!-- ================= REVIEWS / GUESTBOOK ================= -->
+  <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+    <div class="sec-label"><span>Guestbook</span><i></i><span>한 줄 후기 · 향기 방명록</span></div>
+    <h2 class="sec-title" id="reviewsTitle">한 줄 향기 노트</h2>
+    <p class="sec-sub">오늘의 향을 한 줄로 남겨 주세요. 실제 후기는 카카오톡 채널로 보내 주시면 확인 후 이곳에 등록됩니다.</p>
+
+    <div class="rv-form-card">
+      <div class="rv-form-top">
+        <span class="rv-form-k">My One-line Note</span>
+        <span class="rv-form-k">나의 한 줄 향기 노트</span>
+      </div>
+      <p class="rv-local-note">이곳에 남긴 메모는 현재 기기에만 저장돼요. 공개 후기 등록은 카톡 채널로 보내 주세요.</p>
+      <form class="rv-form" id="rvForm" novalidate>
+        <div class="rv-field">
+          <label class="rv-lab" for="rvOil">함께한 오일 (선택)</label>
+          <select id="rvOil"></select>
+        </div>
+        <div class="rv-field">
+          <span class="rv-lab" id="rvMoodsLabel">무드 태그 (선택)</span>
+          <div class="rv-moods" id="rvMoods" role="group" aria-labelledby="rvMoodsLabel"></div>
+        </div>
+        <div class="rv-field">
+          <span class="rv-lab" id="rvStarsLabel">별점</span>
+          <div class="rv-stars" id="rvStars" role="group" aria-labelledby="rvStarsLabel"></div>
+        </div>
+        <div class="rv-field">
+          <label class="rv-lab" for="rvAuthor">닉네임 (선택)</label>
+          <input id="rvAuthor" type="text" maxlength="14" placeholder="예: 향 좋아하는 사람" autocomplete="off">
+        </div>
+        <div class="rv-field rv-field-wide">
+          <label class="rv-lab" for="rvText">한 줄 노트</label>
+          <textarea id="rvText" maxlength="90" placeholder="오늘의 향은 어땠나요? 한 줄로 적어 주세요."></textarea>
+          <span class="rv-count" id="rvCount">0 / 90</span>
+        </div>
+        <div class="rv-field rv-field-wide">
+          <div class="rv-submit-row">
+            <button type="submit" class="btn solid small">이 기기에 카드 남기기</button>
+            <a class="btn ghost small" href="https://pf.kakao.com/_QcHWX" target="_blank" rel="noopener">카톡 채널로 후기 보내기 →</a>
+          </div>
+          <p class="rv-msg" id="rvMsg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+
+    <p class="rv-state" id="rvState">후기를 불러오는 중…</p>
+    <div class="rv-grid" id="rvGrid" hidden></div>
+    <p class="fine-note">점선 테두리의 ‘예시 미리보기’ 카드는 화면 구성용 예시이며 실제 고객 후기가 아니에요. 실제 후기는 <a href="https://pf.kakao.com/_QcHWX" target="_blank" rel="noopener">카카오톡 채널 디어미 연구소</a>로 보내 주시면 확인 후 등록됩니다.</p>
+  </section>
+
 </main>
 
 <!-- ================= FOOTER / CONNECT ================= -->
@@ -945,7 +1241,10 @@
       <a href="../?v=15&amp;type=lat1">LAT 1종 주문</a>
       <a href="../?v=15&amp;type=goods">판매제품 주문</a>
       <a href="../journal/">브랜드 매거진</a>
+      <a href="#scent-test">향 테스트</a>
+      <a href="#blending">블렌딩 레시피</a>
       <a href="#news">오일 소식지</a>
+      <a href="#reviews">한 줄 후기</a>
     </nav>
 
     <p class="foot-note">가격·재고·주문 가능 여부 등 모든 문의는 카카오톡 채널 <b>디어미 연구소</b>로 주세요.</p>
@@ -977,6 +1276,29 @@
     </div>
   </div>
 </div>
+
+<!-- ================= OIL COMPARE BAR & MODAL ================= -->
+<div class="cmp-bar" id="cmpBar" hidden aria-label="오일 비교 선택">
+  <div class="cmp-bar-in">
+    <div class="cmp-bar-chips" id="cmpChips"></div>
+    <div class="cmp-bar-actions">
+      <button type="button" class="cmp-clear" id="cmpClear">비우기</button>
+      <button type="button" class="cmp-go" id="cmpGo" disabled>비교하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="cmp-modal" id="cmpModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+  <div class="cmp-panel" role="document">
+    <div class="cmp-panel-top">
+      <span class="cmp-panel-k">Dear Me · Oil Compare</span>
+      <button type="button" class="nl-close" id="cmpClose" aria-label="비교 닫기">✕</button>
+    </div>
+    <div class="cmp-body" id="cmpBody"></div>
+  </div>
+</div>
+
+<div class="dm-toast" id="dmToast" role="status" aria-live="polite" hidden></div>
 
 <script>
 (function(){
@@ -1073,6 +1395,11 @@
     { n:'제라늄',       en:'Pelargonium graveolens',      f:'플로럴',  note:'장미에 잎의 청초함을 더한 향. 균형 잡힌 여성스러운 마무리.', pair:'라벤더 · 베르가못' }
   ];
 
+  var OIL_MAP = {};
+  OILS.forEach(function(o){ OIL_MAP[o.n] = o; });
+  var DM_NEWS = [];
+  var openNewsArticle = null;
+
   var $ = function(id){ return document.getElementById(id); };
   function esc(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -1155,7 +1482,10 @@
             '<span class="oil-fam">' + esc(o.f) + '</span>' +
           '</div>' +
           '<p class="oil-note">' + esc(o.note) + '</p>' +
-          '<p class="oil-pair"><span>Pair</span>' + esc(o.pair) + '</p>' +
+          '<div class="oil-foot">' +
+            '<p class="oil-pair"><span>Pair</span>' + esc(o.pair) + '</p>' +
+            '<button type="button" class="oil-cmp-btn" data-oil="' + esc(o.n) + '" aria-pressed="false">+ 비교 담기</button>' +
+          '</div>' +
         '</div>';
       oilList.appendChild(item);
     });
@@ -1388,6 +1718,26 @@
       nlReaderBody.scrollTop = 0;
     }
 
+    /* 다른 섹션(향 테스트 등)에서 소식지 글 ID로 바로 열 때 쓰는 연결고리 */
+    openNewsArticle = function(articleId){
+      var idx = -1;
+      for(var k = 0; k < nlArticles.length; k++){
+        if(nlArticles[k].id === articleId || nlArticles[k].title === articleId){ idx = k; break; }
+      }
+      if(idx === -1) return false;
+      nlCat = '전체';
+      Array.prototype.forEach.call(nlTabs.children, function(c){
+        var on = c.getAttribute('data-cat') === nlCat;
+        c.className = on ? 'on' : '';
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      nlApply();
+      var shownIdx = nlShown.indexOf(nlArticles[idx]);
+      if(shownIdx === -1) return false;
+      nlOpenReader(shownIdx);
+      return true;
+    };
+
     nlTabs.addEventListener('click', function(e){
       var btn = e.target.closest ? e.target.closest('button[data-cat]') : null;
       if(!btn) return;
@@ -1427,14 +1777,788 @@
       .then(function(data){
         nlArticles = (data && Array.isArray(data.articles)) ? data.articles : [];
         nlUpdated = (data && data.updated_at) ? data.updated_at : '';
+        DM_NEWS = nlArticles;
         nlBuildTabs();
         nlApply();
+        if(typeof refreshScentNews === 'function') refreshScentNews();
       })
       .catch(function(){
         nlState.hidden = false;
         nlState.textContent = '소식 자료를 불러오지 못했어요. 잠시 후 다시 열어 보거나 카카오톡 채널 디어미 연구소로 문의해 주세요.';
         nlMeta.textContent = '소식을 불러오지 못했어요';
       });
+  }
+
+  /* ===== 5. 공통 도우미 (토스트 · 클립보드) ===== */
+  var dmToast = $('dmToast');
+  var dmToastTimer = null;
+  function showToast(msg){
+    if(!dmToast) return;
+    dmToast.textContent = msg;
+    dmToast.hidden = false;
+    clearTimeout(dmToastTimer);
+    dmToastTimer = setTimeout(function(){ dmToast.hidden = true; }, 2800);
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function byId(list, id){
+    for(var k = 0; k < list.length; k++){ if(list[k].id === id) return list[k]; }
+    return null;
+  }
+
+  /* ===== 6. 30초 '나에게 맞는 향' 미니 테스트 ===== */
+  var SCENT_MOOD_SHORT = { calm:'하루를 내려놓는 저녁', focus:'집중이 필요한 시간', uplift:'기분을 여는 아침', ground:'나를 돌보는 조용한 시간' };
+  var SCENT_QUESTIONS = [
+    {
+      k:'mood', q:'지금 가장 필요한 순간은 어떤 쪽인가요?', hint:'지금의 마음에 가장 가까운 것 하나를 골라 주세요.',
+      opts:[
+        { v:'calm',   t:'하루를 내려놓는 저녁', d:'긴장을 내려놓고 고요해지고 싶어요' },
+        { v:'focus',  t:'집중이 필요한 순간', d:'머리를 맑게 하고 일·공부에 몰입하고 싶어요' },
+        { v:'uplift', t:'기분을 여는 아침', d:'가볍고 밝게 하루를 시작하고 싶어요' },
+        { v:'ground', t:'나를 돌보는 조용한 시간', d:'마음을 가라앉히고 내게 집중하고 싶어요' }
+      ]
+    },
+    {
+      k:'family', q:'어떤 향의 결이 가장 좋으신가요?', hint:'가장 끌리는 향의 결을 하나 골라 주세요.',
+      opts:[
+        { v:'floral', t:'꽃잎처럼 부드럽고 달콤한 향', d:'플로럴 · 꽃의 온기', fams:['플로럴'] },
+        { v:'herbal', t:'잎과 줄기처럼 맑고 청량한 향', d:'허브 · 풀의 생기', fams:['허브'] },
+        { v:'citrus', t:'껍질을 터뜨린 듯 밝고 산뜻한 향', d:'시트러스 · 과일 껍질', fams:['시트러스'] },
+        { v:'woody',  t:'나무와 흙처럼 깊고 차분한 향', d:'우디 · 목재와 뿌리', fams:['우디'] },
+        { v:'warm',   t:'수지처럼 고요하거나 향신료처럼 따뜻한 향', d:'레진 · 스파이시', fams:['레진','스파이시'] }
+      ]
+    },
+    {
+      k:'time', q:'주로 언제 쓰고 싶으세요?', hint:'하루 중 향을 곁들이고 싶은 시간대를 골라 주세요.',
+      opts:[
+        { v:'morning', t:'아침', d:'하루를 여는 시간' },
+        { v:'day',     t:'한낮', d:'일·공부에 집중하는 시간' },
+        { v:'night',   t:'저녁 · 밤', d:'하루를 마무리하는 시간' },
+        { v:'any',     t:'언제든', d:'시간에 상관없이' }
+      ]
+    },
+    {
+      k:'place', q:'어디에 주로 두고 쓰시나요?', hint:'가장 자주 쓰게 될 공간을 골라 주세요.',
+      opts:[
+        { v:'bedroom', t:'침실 · 휴식 공간', d:'디퓨저나 아로마 스톤, 베개 주변' },
+        { v:'desk',    t:'책상 · 작업 공간', d:'일하거나 공부하는 자리' },
+        { v:'living',  t:'거실 · 현관', d:'집 안 분위기를 바꾸고 싶은 곳' },
+        { v:'small',   t:'작은 공간 · 휴대', d:'티슈·차 안·작은 파우치처럼 가볍게' }
+      ]
+    }
+  ];
+  /* 각 오일의 기존 아카이브 노트를 바탕으로 한 무드 점수(0~3). 오일 이름은 OILS의 34종과 동일 */
+  var OIL_MOODS = {
+    '라벤더':       { calm:3, focus:1, uplift:1, ground:2 },
+    '페퍼민트':     { calm:1, focus:3, uplift:2, ground:0 },
+    '블랙페퍼':     { calm:1, focus:2, uplift:1, ground:2 },
+    '로즈마리':     { calm:1, focus:3, uplift:2, ground:1 },
+    '로즈우드':     { calm:2, focus:1, uplift:1, ground:2 },
+    '패출리':       { calm:2, focus:1, uplift:0, ground:3 },
+    '클라리세이지': { calm:3, focus:0, uplift:1, ground:2 },
+    '바질':         { calm:0, focus:2, uplift:3, ground:0 },
+    '티트리':       { calm:1, focus:2, uplift:2, ground:1 },
+    '유칼립투스':   { calm:1, focus:3, uplift:2, ground:1 },
+    '그레이프프루트': { calm:0, focus:2, uplift:3, ground:1 },
+    '베르가못':     { calm:2, focus:1, uplift:2, ground:1 },
+    '시더우드':     { calm:2, focus:2, uplift:0, ground:3 },
+    '사이프러스':   { calm:2, focus:2, uplift:1, ground:3 },
+    '레몬':         { calm:0, focus:2, uplift:3, ground:0 },
+    '카모마일저먼': { calm:3, focus:0, uplift:1, ground:2 },
+    '만다린':       { calm:3, focus:1, uplift:2, ground:1 },
+    '스피어민트':   { calm:1, focus:2, uplift:2, ground:1 },
+    '클로브':       { calm:2, focus:1, uplift:1, ground:2 },
+    '로즈 앱솔루트': { calm:2, focus:0, uplift:1, ground:2 },
+    '진저':         { calm:1, focus:1, uplift:2, ground:2 },
+    '마조람':       { calm:3, focus:0, uplift:1, ground:2 },
+    '주니퍼베리':   { calm:1, focus:2, uplift:2, ground:2 },
+    '레몬그라스':   { calm:0, focus:2, uplift:3, ground:0 },
+    '프랑킨센스':   { calm:3, focus:2, uplift:1, ground:3 },
+    '샌달우드':     { calm:3, focus:1, uplift:1, ground:3 },
+    '자스민':       { calm:2, focus:0, uplift:2, ground:1 },
+    '미르':         { calm:3, focus:1, uplift:0, ground:3 },
+    '메이창':       { calm:2, focus:1, uplift:2, ground:1 },
+    '베티버':       { calm:2, focus:2, uplift:0, ground:3 },
+    '일랑일랑':     { calm:3, focus:0, uplift:1, ground:2 },
+    '라임':         { calm:0, focus:2, uplift:3, ground:0 },
+    '시나몬':       { calm:2, focus:1, uplift:2, ground:2 },
+    '제라늄':       { calm:2, focus:1, uplift:2, ground:1 }
+  };
+  var FAM_NEAR = {
+    '플로럴': ['우디','레진','시트러스'],
+    '허브': ['시트러스','우디','스파이시'],
+    '시트러스': ['허브','플로럴'],
+    '우디': ['플로럴','레진','스파이시'],
+    '레진': ['우디','플로럴','스파이시'],
+    '스파이시': ['우디','시트러스','플로럴']
+  };
+
+  var stQuiz = $('stQuiz'), stResult = $('stResult');
+  var stStepEl = $('stStep'), stPctEl = $('stPct'), stBarWrap = $('stBarWrap'), stBar = $('stBar');
+  var stQ = $('stQ'), stHint = $('stHint'), stOpts = $('stOpts'), stPrev = $('stPrev'), stNext = $('stNext');
+  var stAnswers = {};
+  var stIndex = 0;
+  var stPicked = [];
+  var stDone = false;
+
+  function stOptionFams(key, val){
+    var q = SCENT_QUESTIONS[0];
+    for(var i = 0; i < SCENT_QUESTIONS.length; i++){ if(SCENT_QUESTIONS[i].k === key) q = SCENT_QUESTIONS[i]; }
+    var out = [];
+    q.opts.forEach(function(o){ if(o.v === val && o.fams) out = o.fams; });
+    return out;
+  }
+  function stOptionText(key, val){
+    for(var i = 0; i < SCENT_QUESTIONS.length; i++){
+      if(SCENT_QUESTIONS[i].k !== key) continue;
+      for(var j = 0; j < SCENT_QUESTIONS[i].opts.length; j++){
+        if(SCENT_QUESTIONS[i].opts[j].v === val) return SCENT_QUESTIONS[i].opts[j].t;
+      }
+    }
+    return '';
+  }
+  function scentScore(o, ans){
+    var m = OIL_MOODS[o.n] || { calm:0, focus:0, uplift:0, ground:0 };
+    var w = { calm:1, focus:1, uplift:1, ground:1 };
+    w[ans.mood] = (w[ans.mood] || 1) + 0.8;
+    if(ans.time === 'morning'){ w.uplift += 0.6; w.focus += 0.2; }
+    else if(ans.time === 'day'){ w.focus += 0.6; w.uplift += 0.2; }
+    else if(ans.time === 'night'){ w.calm += 0.6; w.ground += 0.5; }
+    if(ans.place === 'bedroom'){ w.calm += 0.45; }
+    else if(ans.place === 'desk'){ w.focus += 0.55; }
+    else if(ans.place === 'living'){ w.uplift += 0.45; }
+    else if(ans.place === 'small'){ w.uplift += 0.25; w.focus += 0.2; }
+    var s = m.calm * w.calm + m.focus * w.focus + m.uplift * w.uplift + m.ground * w.ground;
+    var fams = stOptionFams('family', ans.family);
+    if(fams.indexOf(o.f) !== -1){ s += 4.2; }
+    else {
+      var near = false;
+      fams.forEach(function(f){ if((FAM_NEAR[f] || []).indexOf(o.f) !== -1) near = true; });
+      if(near) s += 0.7;
+    }
+    return s;
+  }
+  function scentPick(ans){
+    var scored = OILS.map(function(o){ return { o:o, s:scentScore(o, ans) }; });
+    scored.sort(function(a, b){ return b.s - a.s; });
+    var picked = [];
+    var usedFam = {};
+    scored.forEach(function(x){
+      if(picked.length >= 3) return;
+      if(usedFam[x.o.f]) return;
+      usedFam[x.o.f] = true;
+      picked.push(x);
+    });
+    return picked;
+  }
+  function scentWhy(o, ans){
+    var fams = stOptionFams('family', ans.family);
+    var mm = OIL_MOODS[o.n] || {};
+    var why = (fams.indexOf(o.f) !== -1)
+      ? '좋아하신 향의 결과 같은 ' + o.f + ' 계열이에요.'
+      : '좋아하신 향의 결과 자연스럽게 이어지는 ' + o.f + ' 계열이에요.';
+    if((mm[ans.mood] || 0) >= 2){
+      why += ' ' + SCENT_MOOD_SHORT[ans.mood] + '에 어울리는 향으로 골랐어요.';
+    }
+    if(ans.time === 'night' && (o.f === '플로럴' || o.f === '우디' || o.f === '레진')){
+      why += ' 저녁과 밤의 분위기에 잘 어울려요.';
+    } else if((ans.time === 'morning' || ans.time === 'day') && (o.f === '시트러스' || o.f === '허브')){
+      why += ' 낮의 공기에 잘 어울리는 결이에요.';
+    }
+    return why;
+  }
+  function scentRelatedArticle(){
+    if(!DM_NEWS.length || !stPicked.length) return null;
+    var topNames = stPicked.map(function(x){ return x.o.n; });
+    for(var i = 0; i < topNames.length; i++){
+      for(var j = 0; j < DM_NEWS.length; j++){
+        var a = DM_NEWS[j];
+        if(a && Array.isArray(a.matched_oils) && a.matched_oils.indexOf(topNames[i]) !== -1) return a;
+      }
+    }
+    return null;
+  }
+  function refreshScentNews(){
+    var box = $('stNews');
+    if(!box) return;
+    var a = scentRelatedArticle();
+    if(!a){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '관련 소식지 · <a href="#news" data-news-id="' + esc(a.id) + '">' + esc(a.title) + '</a>';
+  }
+  function scentCopyText(){
+    var ans = stAnswers;
+    var lines = [];
+    lines.push('Dear me 향 테스트 결과');
+    lines.push('· 지금의 마음: ' + stOptionText('mood', ans.mood));
+    lines.push('· 좋아하는 향: ' + stOptionText('family', ans.family));
+    lines.push('· 시간대: ' + stOptionText('time', ans.time));
+    lines.push('· 사용 공간: ' + stOptionText('place', ans.place));
+    lines.push('');
+    lines.push('추천 오일');
+    stPicked.forEach(function(x, i){ lines.push((i + 1) + '. ' + x.o.n + ' (' + x.o.f + ')'); });
+    lines.push('');
+    lines.push('카톡 상담 시 이 문구를 붙여넣어 주세요.');
+    return lines.join('\n');
+  }
+  function stRenderQuestion(){
+    var q = SCENT_QUESTIONS[stIndex];
+    var total = SCENT_QUESTIONS.length;
+    var pct = Math.round(((stIndex + 1) / total) * 100);
+    stStepEl.textContent = 'Step ' + (stIndex + 1) + ' / ' + total;
+    stPctEl.textContent = pct + '%';
+    stBar.style.width = pct + '%';
+    stBarWrap.setAttribute('aria-valuenow', String(stIndex + 1));
+    stQ.textContent = q.q;
+    stHint.textContent = q.hint;
+    stOpts.innerHTML = '';
+    q.opts.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'st-opt';
+      b.setAttribute('data-val', o.v);
+      b.setAttribute('aria-pressed', stAnswers[q.k] === o.v ? 'true' : 'false');
+      b.innerHTML = '<i>' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</i><span><b>' + esc(o.t) + '</b><span>' + esc(o.d || '') + '</span></span>';
+      stOpts.appendChild(b);
+    });
+    stPrev.disabled = stIndex === 0;
+    stPrev.style.visibility = stIndex === 0 ? 'hidden' : 'visible';
+    stNext.disabled = !stAnswers[q.k];
+    stNext.textContent = stIndex === total - 1 ? '내 향 찾기' : '다음 →';
+  }
+  function stShowResult(){
+    var ans = stAnswers;
+    stPicked = scentPick(ans);
+    stDone = true;
+    stQuiz.hidden = true;
+    stResult.hidden = false;
+    var sum = [
+      stOptionText('mood', ans.mood),
+      stOptionText('family', ans.family),
+      stOptionText('time', ans.time),
+      stOptionText('place', ans.place)
+    ].map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('');
+    var list = stPicked.map(function(x, i){
+      var o = x.o;
+      return '<div class="st-res-item">' +
+        '<span class="st-rank">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
+        '<div class="st-oil-main">' +
+          '<div class="st-oil-head"><span class="st-oil-name">' + esc(o.n) + '</span><span class="st-oil-en">' + esc(o.en) + '</span><span class="st-oil-fam">' + esc(o.f) + '</span></div>' +
+          '<p class="st-oil-note">' + esc(o.note) + '</p>' +
+          '<p class="st-oil-why">' + esc(scentWhy(o, ans)) + '</p>' +
+          '<p class="st-oil-pair"><span>Pair</span>' + esc(o.pair) + '</p>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    stResult.innerHTML =
+      '<div class="st-res-head"><span class="st-res-k">Your Scent Note</span><span class="st-res-k">34종 오일 중 3가지</span></div>' +
+      '<h3 class="st-res-title">선택하신 취향에 어울리는 향이에요</h3>' +
+      '<div class="st-res-sum">' + sum + '</div>' +
+      '<div class="st-res-list">' + list + '</div>' +
+      '<p class="st-news" id="stNews" hidden></p>' +
+      '<div class="st-actions">' +
+        '<a class="btn solid" href="../?v=15&amp;type=7set">7종 세트 주문하기 →</a>' +
+        '<a class="btn ghost" href="../?v=15&amp;type=lat1">LAT 1종 주문하기 →</a>' +
+        '<button type="button" class="btn ghost small" id="stCopy">결과 문구 복사</button>' +
+        '<button type="button" class="btn ghost small" id="stReset">다시 하기</button>' +
+      '</div>';
+    refreshScentNews();
+  }
+  function stReset(){
+    stAnswers = {};
+    stIndex = 0;
+    stPicked = [];
+    stDone = false;
+    stResult.hidden = true;
+    stResult.innerHTML = '';
+    stQuiz.hidden = false;
+    stRenderQuestion();
+  }
+  if(stQuiz && stResult && stOpts){
+    stOpts.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.st-opt') : null;
+      if(!b) return;
+      var q = SCENT_QUESTIONS[stIndex];
+      stAnswers[q.k] = b.getAttribute('data-val');
+      Array.prototype.forEach.call(stOpts.children, function(c){
+        c.setAttribute('aria-pressed', c === b ? 'true' : 'false');
+      });
+      stNext.disabled = false;
+    });
+    stPrev.addEventListener('click', function(){
+      if(stIndex > 0){ stIndex--; stRenderQuestion(); }
+    });
+    stNext.addEventListener('click', function(){
+      var q = SCENT_QUESTIONS[stIndex];
+      if(!stAnswers[q.k]) return;
+      if(stIndex < SCENT_QUESTIONS.length - 1){ stIndex++; stRenderQuestion(); }
+      else { stShowResult(); }
+    });
+    stResult.addEventListener('click', function(e){
+      var copyBtn = e.target.closest ? e.target.closest('#stCopy') : null;
+      if(copyBtn){
+        copyText(scentCopyText()).then(function(ok){
+          showToast(ok ? '결과 문구를 복사했어요. 카톡 채널에 붙여넣어 보내 주세요.' : '복사에 실패했어요. 화면의 추천 오일을 직접 적어 주세요.');
+        });
+        return;
+      }
+      var resetBtn = e.target.closest ? e.target.closest('#stReset') : null;
+      if(resetBtn){ stReset(); return; }
+      var link = e.target.closest ? e.target.closest('a[data-news-id]') : null;
+      if(link){
+        e.preventDefault();
+        var id = link.getAttribute('data-news-id');
+        if(typeof openNewsArticle === 'function' && openNewsArticle(id)) return;
+        var sec = $('news');
+        if(sec && sec.scrollIntoView) sec.scrollIntoView();
+      }
+    });
+    stRenderQuestion();
+  }
+
+  /* ===== 7. 상황별 블렌딩 레시피 ===== */
+  var BL_RECIPES = [
+    {
+      id:'night', chip:'깊은 휴식 · 밤', en:'Deep Rest', title:'하루를 내려놓는 밤의 블렌드',
+      mood:'잠자리에 들기 전, 하루의 소음을 천천히 내려놓고 싶은 밤의 분위기를 위한 조합이에요.',
+      oils:[{ n:'라벤더', r:2 }, { n:'샌달우드', r:2 }, { n:'프랑킨센스', r:1 }],
+      why:'라벤더가 블렌드의 중심을 잡고, 샌달우드와 프랑킨센스가 깊고 고요한 베이스를 받쳐 줍니다.',
+      how:['디퓨저 — 디퓨저베이스에 농도를 맞춰 3~5방울','아로마 스톤 — 무향 스톤에 2~3방울','티슈 · 베개 속지 — 1~2방울을 살짝 묻혀요'],
+      caution:'향이 오래 머무는 조합이에요. 작은 공간에서는 방울 수를 줄이고, 사용 중에는 가끔 환기해 주세요. 피부에 직접 바르지 마세요.'
+    },
+    {
+      id:'focus', chip:'집중 · 몰입', en:'Focus & Flow', title:'머리를 맑게 여는 집중의 블렌드',
+      mood:'책상 앞에 앉아 일하거나 공부하기 전, 공간의 공기를 맑고 선명하게 바꿔 주고 싶은 시간을 위한 조합이에요.',
+      oils:[{ n:'로즈마리', r:2 }, { n:'페퍼민트', r:2 }, { n:'레몬', r:1 }],
+      why:'로즈마리와 페퍼민트가 맑고 선명한 중심을 만들고, 레몬이 밝음을 더해 머리를 가볍게 깨웁니다.',
+      how:['디퓨저 — 책상 옆에 두고 2~3방울','손수건 · 티슈 — 1방울을 묻혀 가까이에서','샤워 후 환기 — 욕실 창을 열고 1~2방울'],
+      caution:'민트 계열은 향이 강하니 양을 조금만 사용하고, 눈 주위나 어린아이 손이 닿지 않는 곳에 두세요.'
+    },
+    {
+      id:'morning', chip:'기분 전환 · 아침', en:'Bright Morning', title:'아침을 산뜻하게 여는 블렌드',
+      mood:'하루를 가볍고 밝게 시작하고 싶은 아침, 집 안의 첫인상을 산뜻하게 바꿔 주는 조합이에요.',
+      oils:[{ n:'그레이프프루트', r:2 }, { n:'만다린', r:2 }, { n:'제라늄', r:1 }],
+      why:'그레이프프루트와 만다린이 첫인상을 밝게 열고, 제라늄이 부드러운 꽃의 잔향으로 마무리합니다.',
+      how:['디퓨저 — 현관이나 거실에 3~4방울','아로마 스톤 — 2~3방울 올려 두기','티슈 · 방향제 — 1~2방울을 티슈에'],
+      caution:'시트러스 계열은 피부에 바른 뒤 햇빛에 노출되지 않도록 주의해 주세요. 디퓨저·공간용으로 쓰기 좋아요.'
+    },
+    {
+      id:'rain', chip:'비 오는 날 · 차분함', en:'Rainy Calm', title:'비 오는 날의 고요한 블렌드',
+      mood:'창밖에 비가 내리는 날, 습한 공기를 차분하고 깊은 숲의 분위기로 바꿔 주는 조합이에요.',
+      oils:[{ n:'사이프러스', r:2 }, { n:'패출리', r:2 }, { n:'베르가못', r:1 }],
+      why:'편백 숲을 닮은 사이프러스에 패출리의 흙·이끼 같은 목향을 더하고, 베르가못이 매끄럽게 이어 줍니다.',
+      how:['디퓨저 — 서재·거실에 3~4방울','아로마 스톤 — 2~3방울','면 티슈 — 1~2방울을 묻혀 책상에'],
+      caution:'패출리는 향의 무게감이 있어 소량부터 시작해 보세요. 비 오는 날에는 환기도 함께 잊지 마세요.'
+    },
+    {
+      id:'settle', chip:'분주한 마음 정돈', en:'Quiet Reset', title:'분주한 하루를 가라앉히는 블렌드',
+      mood:'할 일이 많아 마음이 분주한 날, 잠시 멈춰 호흡을 고르고 싶은 순간을 위한 조합이에요.',
+      oils:[{ n:'클라리세이지', r:2 }, { n:'마조람', r:2 }, { n:'베르가못', r:1 }],
+      why:'클라리세이지와 마조람이 부드럽게 긴장을 내려놓게 돕고, 베르가못이 우아하게 전체를 잇습니다.',
+      how:['디퓨저 — 거실·서재에 3~4방울','아로마 스톤 — 2~3방울','손목 대신 — 손수건에 1방울을 묻혀 향만 맡기'],
+      caution:'부드러운 향이라도 피부에 바를 때는 반드시 캐리어오일로 희석해 주세요.'
+    },
+    {
+      id:'winter', chip:'포근한 겨울 · 온기', en:'Warm Winter', title:'포근한 온기를 더하는 겨울 블렌드',
+      mood:'찬 공기가 들어오는 겨울날, 공간에 따뜻하고 포근한 온도를 더하고 싶을 때의 조합이에요.',
+      oils:[{ n:'시나몬', r:1 }, { n:'만다린', r:2 }, { n:'샌달우드', r:2 }],
+      why:'시나몬의 달콤한 온기에 만다린의 귤 향을 더하고, 샌달우드가 크리미하게 감싸 마무리합니다.',
+      how:['디퓨저 — 거실에 3방울 정도로 은은하게','아로마 스톤 — 2방울','티슈 · 방향 패드 — 1방울을 살짝'],
+      caution:'시나몬 계열은 향이 아주 강해 1방울만으로도 충분해요. 피부가 예민하면 희석하고 패치 테스트 후 사용해 주세요.'
+    }
+  ];
+  var BL_TOTALS = [3, 6, 9];
+  var blActive = 0;
+  var blTotal = 6;
+  var blTabs = $('blTabs'), blCard = $('blCard');
+  function blAlloc(ratios, total){
+    var sum = ratios.reduce(function(a, b){ return a + b; }, 0);
+    if(!sum) return ratios.map(function(){ return 0; });
+    var raw = ratios.map(function(r){ return total * r / sum; });
+    var out = raw.map(function(v){ return Math.floor(v); });
+    var used = out.reduce(function(a, b){ return a + b; }, 0);
+    var rem = total - used;
+    var order = raw.map(function(v, i){ return { i:i, frac: v - Math.floor(v) }; });
+    order.sort(function(a, b){ return b.frac - a.frac || a.i - b.i; });
+    for(var k = 0; k < rem; k++){ out[order[k % order.length].i]++; }
+    return out;
+  }
+  function blRecipeText(r, drops){
+    var parts = r.oils.map(function(x, i){ return x.n + ' ' + drops[i] + '방울'; });
+    return '[디어미 블렌딩 레시피 문의]\n' + r.chip + ' — ' + parts.join(' · ') + ' (총 ' + blTotal + '방울 기준)';
+  }
+  function blRender(){
+    var r = BL_RECIPES[blActive];
+    var ratios = r.oils.map(function(x){ return x.r; });
+    var drops = blAlloc(ratios, blTotal);
+    var ratioStr = ratios.join(' : ');
+    var scaleBtns = BL_TOTALS.map(function(t){
+      return '<button type="button" data-total="' + t + '" class="' + (t === blTotal ? 'on' : '') + '" aria-pressed="' + (t === blTotal ? 'true' : 'false') + '">' + t + '방울</button>';
+    }).join('');
+    var oilCards = r.oils.map(function(x, i){
+      var o = OIL_MAP[x.n] || { n:x.n, en:'', f:'', note:'' };
+      return '<div class="bl-oil">' +
+        '<div class="bl-oil-name"><span>' + esc(o.n) + '</span><em>' + esc(o.f) + '</em></div>' +
+        '<div class="bl-drops"><b>' + drops[i] + '</b><span>방울</span></div>' +
+        '<p class="bl-oil-note">' + esc(o.note) + '</p>' +
+      '</div>';
+    }).join('');
+    var howList = r.how.map(function(h){ return '<li>' + esc(h) + '</li>'; }).join('');
+    blCard.innerHTML =
+      '<span class="bl-en">Recipe No.0' + (blActive + 1) + ' · ' + esc(r.en) + '</span>' +
+      '<h3 class="bl-title">' + esc(r.title) + '</h3>' +
+      '<p class="bl-mood">' + esc(r.mood) + '</p>' +
+      '<div class="bl-scale">' +
+        '<span class="bl-scale-k">총 방울 수</span>' + scaleBtns +
+        '<span class="bl-scale-ratio">권장 비율 ' + esc(ratioStr) + '</span>' +
+      '</div>' +
+      '<div class="bl-oils">' + oilCards + '</div>' +
+      '<div class="bl-detail">' +
+        '<div><p class="bl-d-k">Blend Note</p><p class="bl-why">' + esc(r.why) + '</p></div>' +
+        '<div><p class="bl-d-k">How to Use</p><ul class="bl-d-list">' + howList + '</ul></div>' +
+      '</div>' +
+      '<p class="bl-caution">' + esc(r.caution) + '</p>' +
+      '<div class="bl-actions">' +
+        '<a class="btn solid" href="https://pf.kakao.com/_QcHWX" target="_blank" rel="noopener">이 조합으로 주문 문의 →</a>' +
+        '<button type="button" class="btn ghost" data-bl-copy="1">조합 문구 복사</button>' +
+      '</div>';
+    Array.prototype.forEach.call(blTabs.children, function(c, i){
+      var on = i === blActive;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  if(blTabs && blCard){
+    blTabs.innerHTML = BL_RECIPES.map(function(r, i){
+      return '<button type="button" data-recipe="' + i + '" aria-pressed="false"><i>0' + (i + 1) + '</i>' + esc(r.chip) + '</button>';
+    }).join('');
+    blTabs.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-recipe]') : null;
+      if(!b) return;
+      var idx = parseInt(b.getAttribute('data-recipe'), 10);
+      if(isNaN(idx) || idx === blActive) return;
+      blActive = idx;
+      blRender();
+    });
+    blCard.addEventListener('click', function(e){
+      var tb = e.target.closest ? e.target.closest('button[data-total]') : null;
+      if(tb){
+        var t = parseInt(tb.getAttribute('data-total'), 10);
+        if(!isNaN(t)){ blTotal = t; blRender(); }
+        return;
+      }
+      var cb = e.target.closest ? e.target.closest('[data-bl-copy]') : null;
+      if(cb){
+        var r = BL_RECIPES[blActive];
+        var drops = blAlloc(r.oils.map(function(x){ return x.r; }), blTotal);
+        copyText(blRecipeText(r, drops)).then(function(ok){
+          showToast(ok ? '조합 문구를 복사했어요. 카톡 채널에 붙여넣어 보내 주세요.' : '복사에 실패했어요. 화면의 방울 수를 직접 적어 주세요.');
+        });
+      }
+    });
+    blRender();
+  }
+
+  /* ===== 8. 오일 1:1 비교하기 ===== */
+  var FAM_CAUTION = {
+    '플로럴': '피부에 바를 때는 캐리어오일로 희석하고, 처음 쓰는 오일은 소량으로 패치 테스트해 주세요.',
+    '허브': '민트·유칼립투스처럼 청량한 허브는 소량만 사용하고, 눈 주위와 어린아이 손이 닿지 않는 곳에 두세요.',
+    '시트러스': '피부에 바른 뒤에는 햇빛에 노출되지 않도록 주의해 주세요. 디퓨저·공간용으로 쓰기 좋아요.',
+    '우디': '향이 오래 머무르므로 소량부터 시작하고, 피부 도포 시에는 반드시 희석해 주세요.',
+    '스파이시': '향이 강해 전체 배합의 1~2방울 비율을 권해요. 피부가 예민하면 희석하고 패치 테스트 후 사용해 주세요.',
+    '레진': '점도가 있어 한 방울씩 천천히 떨어뜨리고, 피부 도포 시에는 반드시 희석해 주세요.'
+  };
+  var cmpSelected = [];
+  var CMP_MAX = 3;
+  var cmpBar = $('cmpBar'), cmpChips = $('cmpChips'), cmpGo = $('cmpGo'), cmpClear = $('cmpClear');
+  var cmpModal = $('cmpModal'), cmpBody = $('cmpBody'), cmpClose = $('cmpClose');
+  var cmpLastFocus = null;
+
+  function cmpUpdate(){
+    if(oilList){
+      Array.prototype.forEach.call(oilList.querySelectorAll('.oil-cmp-btn'), function(b){
+      var on = cmpSelected.indexOf(b.getAttribute('data-oil')) !== -1;
+      b.classList.toggle('on', on);
+      b.textContent = on ? '✓ 비교 담김' : '+ 비교 담기';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    if(!cmpBar) return;
+    cmpBar.hidden = cmpSelected.length === 0;
+    document.body.classList.toggle('cmp-on', cmpSelected.length > 0);
+    cmpChips.innerHTML = cmpSelected.map(function(n){
+      return '<span class="cmp-chip">' + esc(n) + '<button type="button" data-remove="' + esc(n) + '" aria-label="' + esc(n) + ' 비교에서 빼기">✕</button></span>';
+    }).join('');
+    cmpGo.disabled = cmpSelected.length < 2;
+    cmpGo.textContent = cmpSelected.length < 2 ? '비교하기' : '비교하기 (' + cmpSelected.length + ')';
+  }
+  function cmpRender(){
+    var oils = cmpSelected.map(function(n){ return OIL_MAP[n]; }).filter(function(o){ return !!o; });
+    if(!oils.length || !cmpBody) return;
+    var rows = [
+      ['향 계열', function(o){ return o.f + ' · ' + FAMILIES[o.f].en + ' — ' + FAMILIES[o.f].short; }],
+      ['노트', function(o){ return o.note; }],
+      ['어울리는 케어', function(o){ return FAMILIES[o.f].care; }],
+      ['어울리는 공간', function(o){ return FAMILIES[o.f].space; }],
+      ['페어링', function(o){ return o.pair; }],
+      ['사용 메모', function(o){ return FAM_CAUTION[o.f] || ''; }]
+    ];
+    var thead = '<tr><th scope="col"></th>' + oils.map(function(o){
+      return '<th scope="col"><span class="cmp-th-name">' + esc(o.n) + '</span><span class="cmp-th-en">' + esc(o.en) + '</span><span class="cmp-th-fam">' + esc(o.f) + '</span></th>';
+    }).join('') + '</tr>';
+    var tbody = rows.map(function(r){
+      return '<tr><th scope="row">' + esc(r[0]) + '</th>' + oils.map(function(o){ return '<td>' + esc(r[1](o)) + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    var cards = oils.map(function(o){
+      var dl = rows.map(function(r){
+        return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1](o)) + '</dd></div>';
+      }).join('');
+      return '<article class="cmp-card"><div class="cmp-card-head"><span class="cmp-th-name">' + esc(o.n) + '</span><span class="cmp-th-en">' + esc(o.en) + '</span><span class="cmp-th-fam">' + esc(o.f) + '</span></div><dl>' + dl + '</dl></article>';
+    }).join('');
+    cmpBody.innerHTML =
+      '<h3 class="cmp-title" id="cmpTitle">선택한 오일 ' + oils.length + '종 나란히 비교</h3>' +
+      '<div class="cmp-desktop"><table class="cmp-table"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table></div>' +
+      '<div class="cmp-mobile">' + cards + '</div>' +
+      '<p class="cmp-note">향의 느낌과 활용 메모는 디어미 34종 오일 아카이브의 향 계열 정보를 바탕으로 한 안내예요. 처음 쓰는 오일은 소량으로 패치 테스트해 주세요.</p>';
+  }
+  function cmpOpenModal(){
+    if(cmpSelected.length < 2 || !cmpModal) return;
+    cmpLastFocus = document.activeElement;
+    cmpRender();
+    cmpModal.hidden = false;
+    document.body.classList.add('cmp-open');
+    try{ cmpClose.focus(); }catch(e){}
+  }
+  function cmpCloseModal(){
+    if(!cmpModal || cmpModal.hidden) return;
+    cmpModal.hidden = true;
+    document.body.classList.remove('cmp-open');
+    if(cmpLastFocus && cmpLastFocus.focus){ try{ cmpLastFocus.focus(); }catch(e){} }
+  }
+  if(oilList && cmpBar && cmpModal){
+    oilList.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.oil-cmp-btn') : null;
+      if(!b) return;
+      var name = b.getAttribute('data-oil');
+      if(!OIL_MAP[name]) return;
+      var idx = cmpSelected.indexOf(name);
+      if(idx !== -1){ cmpSelected.splice(idx, 1); }
+      else {
+        if(cmpSelected.length >= CMP_MAX){ showToast('비교는 최대 3종까지 담을 수 있어요.'); return; }
+        cmpSelected.push(name);
+      }
+      cmpUpdate();
+    });
+    cmpChips.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-remove]') : null;
+      if(!b) return;
+      var name = b.getAttribute('data-remove');
+      var idx = cmpSelected.indexOf(name);
+      if(idx !== -1){ cmpSelected.splice(idx, 1); cmpUpdate(); }
+    });
+    cmpClear.addEventListener('click', function(){ cmpSelected = []; cmpUpdate(); });
+    cmpGo.addEventListener('click', cmpOpenModal);
+    cmpClose.addEventListener('click', cmpCloseModal);
+    cmpModal.addEventListener('click', function(e){ if(e.target === cmpModal) cmpCloseModal(); });
+    document.addEventListener('keydown', function(e){
+      if((e.key === 'Escape' || e.keyCode === 27) && !cmpModal.hidden) cmpCloseModal();
+    });
+    cmpUpdate();
+  }
+
+  /* ===== 9. 한 줄 후기 · 향기 방명록 ===== */
+  var RV_KEY = 'dearme_guest_notes_v1';
+  var RV_MOODS = ['깊은 휴식', '집중', '기분 전환', '차분함', '포근함'];
+  var RV_FALLBACK = {
+    reviews: [
+      { id:'preview-1', sample:true, oil:'라벤더', mood:'깊은 휴식', rating:5, text:'잠자리에 들기 전 침실 디퓨저에 라벤더를 두 방울. 하루의 소리가 잦아드는 저녁이 됐어요.', author:'예시 미리보기', date:'2026-12-28' },
+      { id:'preview-2', sample:true, oil:'로즈마리', mood:'집중', rating:5, text:'책상 옆 아로마 스톤에 로즈마리 한 방울, 페퍼민트 한 방울. 머리가 맑아지는 기분이에요.', author:'예시 미리보기', date:'2026-12-28' },
+      { id:'preview-3', sample:true, oil:'그레이프프루트', mood:'기분 전환', rating:4, text:'현관에 그레이프프루트와 만다린을 섞어 두었더니 집에 들어서는 순간이 산뜻해졌어요.', author:'예시 미리보기', date:'2026-12-28' }
+    ]
+  };
+  var rvGrid = $('rvGrid'), rvState = $('rvState'), rvForm = $('rvForm'), rvOil = $('rvOil');
+  var rvMoods = $('rvMoods'), rvStars = $('rvStars'), rvText = $('rvText'), rvCount = $('rvCount');
+  var rvAuthor = $('rvAuthor'), rvMsg = $('rvMsg');
+  var rvRemote = [];
+  var rvLocal = [];
+  var rvMood = '';
+  var rvRating = 5;
+
+  function rvLoadLocal(){
+    try{
+      var raw = localStorage.getItem(RV_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){ return []; }
+  }
+  function rvSaveLocal(arr){
+    try{ localStorage.setItem(RV_KEY, JSON.stringify(arr)); return true; }catch(e){ return false; }
+  }
+  function rvStarStr(n){
+    n = Math.max(0, Math.min(5, parseInt(n, 10) || 0));
+    var s = '';
+    for(var i = 0; i < 5; i++){ s += i < n ? '★' : '☆'; }
+    return s;
+  }
+  function rvCardHTML(r, mine){
+    var badge = mine
+      ? '<span class="rv-badge mine">내 노트 · 이 기기</span>'
+      : (r.sample ? '<span class="rv-badge sample">예시 미리보기</span>' : '<span class="rv-badge">방문자 후기</span>');
+    var tags = '';
+    if(r.oil) tags += '<span class="rv-tag">' + esc(r.oil) + '</span>';
+    if(r.mood) tags += '<span class="rv-tag">#' + esc(r.mood) + '</span>';
+    var date = String(r.date || '').replace(/-/g, '.');
+    var footLeft;
+    if(mine){ footLeft = '<span>' + esc(r.author || '나') + '</span>'; }
+    else if(r.sample){ footLeft = '<span>화면 예시 · 실제 후기가 아니에요</span>'; }
+    else { footLeft = '<span>' + esc(r.author || '방문자') + '</span>'; }
+    return '<article class="rv-card' + (r.sample ? ' is-sample' : '') + '">' +
+      '<div class="rv-card-top">' + badge + (date ? '<span class="rv-date">' + esc(date) + '</span>' : '') + '</div>' +
+      '<div class="rv-stars-view" aria-label="별점 ' + (parseInt(r.rating, 10) || 0) + '점">' + rvStarStr(r.rating) + '</div>' +
+      '<p class="rv-card-text">' + esc(r.text || '') + '</p>' +
+      (tags ? '<div class="rv-card-tags">' + tags + '</div>' : '') +
+      '<div class="rv-card-foot">' + footLeft +
+        (mine ? '<button type="button" class="rv-del" data-rv-del="' + esc(r.id) + '">삭제</button>' : '') +
+      '</div>' +
+    '</article>';
+  }
+  function rvRenderAll(){
+    if(!rvGrid) return;
+    var remote = rvRemote.filter(function(r){ return r && r.text; });
+    var mine = rvLocal.filter(function(r){ return r && r.text; });
+    var html = mine.map(function(r){ return rvCardHTML(r, true); }).join('') + remote.map(function(r){ return rvCardHTML(r, false); }).join('');
+    rvGrid.innerHTML = html;
+    rvGrid.hidden = !html;
+    if(!html){
+      rvState.hidden = false;
+      rvState.textContent = '아직 등록된 후기가 없어요. 첫 한 줄 노트를 남겨 주세요.';
+    } else {
+      rvState.hidden = true;
+    }
+  }
+  if(rvGrid && rvForm){
+    rvLocal = rvLoadLocal();
+
+    if(rvOil){
+      rvOil.innerHTML = '<option value="">오일 선택 안 함</option>' + OILS.map(function(o){
+        return '<option value="' + esc(o.n) + '">' + esc(o.n) + ' · ' + esc(o.f) + '</option>';
+      }).join('');
+    }
+    if(rvMoods){
+      rvMoods.innerHTML = RV_MOODS.map(function(m){
+        return '<button type="button" class="rv-mood" data-mood="' + esc(m) + '" aria-pressed="false">#' + esc(m) + '</button>';
+      }).join('');
+      rvMoods.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('.rv-mood') : null;
+        if(!b) return;
+        var m = b.getAttribute('data-mood');
+        rvMood = (rvMood === m) ? '' : m;
+        Array.prototype.forEach.call(rvMoods.children, function(c){
+          c.setAttribute('aria-pressed', c.getAttribute('data-mood') === rvMood ? 'true' : 'false');
+        });
+      });
+    }
+    if(rvStars){
+      function rvPaintStars(){
+        Array.prototype.forEach.call(rvStars.children, function(c){
+          var v = parseInt(c.getAttribute('data-star'), 10);
+          c.classList.toggle('on', v <= rvRating);
+          c.setAttribute('aria-pressed', v === rvRating ? 'true' : 'false');
+        });
+      }
+      for(var si = 1; si <= 5; si++){
+        var sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'rv-star';
+        sb.setAttribute('data-star', String(si));
+        sb.setAttribute('aria-label', si + '점');
+        sb.textContent = '★';
+        rvStars.appendChild(sb);
+      }
+      rvStars.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('.rv-star') : null;
+        if(!b) return;
+        rvRating = parseInt(b.getAttribute('data-star'), 10) || 5;
+        rvPaintStars();
+      });
+      rvPaintStars();
+    }
+    if(rvText && rvCount){
+      rvText.addEventListener('input', function(){ rvCount.textContent = rvText.value.length + ' / 90'; });
+    }
+    rvForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var text = rvText ? rvText.value.trim().replace(/\s+/g, ' ') : '';
+      if(text.length < 1){
+        rvMsg.textContent = '한 줄 노트를 적어 주세요.';
+        try{ rvText.focus(); }catch(err){}
+        return;
+      }
+      var now = new Date();
+      var y = now.getFullYear(), mo = ('0' + (now.getMonth() + 1)).slice(-2), d = ('0' + now.getDate()).slice(-2);
+      var note = {
+        id: 'local-' + Date.now(),
+        oil: rvOil ? rvOil.value : '',
+        mood: rvMood,
+        rating: rvRating,
+        text: text.slice(0, 90),
+        author: (rvAuthor && rvAuthor.value.trim()) ? rvAuthor.value.trim().slice(0, 14) : '나',
+        date: y + '-' + mo + '-' + d
+      };
+      rvLocal.unshift(note);
+      if(rvLocal.length > 20) rvLocal.length = 20;
+      var saved = rvSaveLocal(rvLocal);
+      rvRenderAll();
+      rvText.value = '';
+      if(rvCount) rvCount.textContent = '0 / 90';
+      rvMsg.textContent = '';
+      showToast(saved ? '이 기기에 카드를 남겼어요. 다른 사람에게는 보이지 않아요.' : '카드를 남겼어요. 이 브라우저에는 저장되지 않았어요.');
+    });
+    rvGrid.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('button[data-rv-del]') : null;
+      if(!b) return;
+      var id = b.getAttribute('data-rv-del');
+      for(var k = 0; k < rvLocal.length; k++){
+        if(rvLocal[k].id === id){ rvLocal.splice(k, 1); break; }
+      }
+      rvSaveLocal(rvLocal);
+      rvRenderAll();
+      showToast('이 기기의 노트를 삭제했어요.');
+    });
+
+    rvRenderAll();
+    fetch('reviews.json', { cache:'no-cache' })
+      .then(function(res){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data){
+        rvRemote = (data && Array.isArray(data.reviews)) ? data.reviews : [];
+      })
+      .catch(function(){
+        rvRemote = RV_FALLBACK.reviews;
+      })
+      .then(function(){ rvRenderAll(); });
   }
 })();
 </script>

@@ -690,6 +690,7 @@
   .cmp-diffs{margin:12px 0 0;padding:11px 0 0;border-top:1px dashed var(--line);list-style:none}
   .cmp-diffs li{display:grid;grid-template-columns:46px 1fr;gap:8px;font-size:11.5px;line-height:1.7;color:var(--espresso-soft);word-break:keep-all}
   .cmp-diffs li + li{margin-top:4px}
+  .cmp-diffs-empty{margin:12px 0 0;padding:11px 0 0;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.7;color:var(--bronze-soft);word-break:keep-all}
   .cmp-diff-k{align-self:start;margin-top:2px;font-family:var(--serif);font-size:9.5px;letter-spacing:.04em;line-height:1.5;color:var(--bronze);border:1px solid var(--line);border-radius:2px;text-align:center;background:var(--paper)}
   .cmp-metrics{margin:0 0 16px;padding:14px 15px 13px;border:1px solid var(--line);border-radius:2px;background:var(--paper)}
   .cmp-mrows{display:grid;gap:12px}
@@ -2507,7 +2508,7 @@
     }).filter(function(x){ return x.range > 0; }).sort(function(a, b){ return b.range - a.range; });
     var diffHTML = diffs.length ? '<ul class="cmp-diffs">' + diffs.map(function(x){
       return '<li><span class="cmp-diff-k">' + esc(x.m.short) + '</span><span>' + esc(cmpDiffText(x.m, x.hi.n, x.lo.n)) + '</span></li>';
-    }).join('') + '</ul>' : '';
+    }).join('') + '</ul>' : '<p class="cmp-diffs-empty">' + oils.length + '종 모두 향의 무게·잔향·상쾌함의 결이 비슷해요. 위 ‘이런 분께’ 안내에서 취향 차이를 골라 보세요.</p>';
     return '<div class="cmp-summary">' +
       '<p class="cmp-sec-k">한눈에 맞비교 · 이런 분께 추천</p>' +
       '<div class="cmp-picks" style="--cols:' + oils.length + '">' + picks + '</div>' + diffHTML +

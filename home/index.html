@@ -32,6 +32,7 @@
     --line-soft:#E9E4DA;
     --sage:#5C6B4B;
     --sage-bg:#EFF0E7;
+    --warn:#9E4B32;
     --serif:"Cormorant Garamond","Noto Serif KR","AppleMyungjo","Nanum Myeongjo",Georgia,"Times New Roman",serif;
     --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   }
@@ -50,7 +51,7 @@
     -webkit-text-size-adjust:100%;
     overflow-x:hidden;
   }
-  body.lb-open{overflow:hidden}
+  body.lb-open,body.nl-open{overflow:hidden}
   img{max-width:100%;height:auto;display:block}
   button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
   a{color:inherit}
@@ -396,6 +397,133 @@
   .jb-t{margin-top:5px;font-family:var(--serif);font-size:16px;line-height:1.45;color:var(--espresso);word-break:keep-all}
   .jb-more{margin-top:7px;font-size:10.5px;letter-spacing:.06em;color:var(--bronze)}
 
+  /* ---------- inline newsletter (#news) ---------- */
+  .nl-tools{margin-top:26px}
+  @media (min-width:860px){.nl-tools{margin-top:32px}}
+  .nl-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nl-tabs::-webkit-scrollbar{display:none}
+  .nl-tabs button{
+    flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--bronze);
+    border-radius:999px;padding:8px 14px;font-size:11.5px;letter-spacing:.03em;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:5px;transition:background .18s,color .18s,border-color .18s;
+  }
+  .nl-tabs button i{font-style:normal;font-family:var(--serif);font-size:10px;opacity:.65}
+  .nl-tabs button.on{background:var(--espresso);border-color:var(--espresso);color:var(--alabaster)}
+  .nl-tabs button.on i{opacity:.8}
+  .nl-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .nl-meta{margin:0;font-size:10.5px;letter-spacing:.04em;color:var(--bronze-soft);line-height:1.5;word-break:keep-all}
+  .nl-all{flex:0 0 auto;font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--bronze);text-decoration:none;border-bottom:1px solid var(--bronze-soft);padding-bottom:2px;white-space:nowrap}
+  .nl-all:hover{color:var(--espresso);border-bottom-color:var(--espresso)}
+
+  .nl-cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
+  @media (min-width:720px){.nl-cards{grid-template-columns:1fr 1fr;gap:14px}}
+  .nl-card{
+    display:flex;flex-direction:column;align-items:stretch;width:100%;text-align:left;
+    -webkit-appearance:none;appearance:none;
+    background:var(--paper);border:1px solid var(--line);border-radius:2px;
+    padding:18px 18px 15px;transition:border-color .2s,transform .2s,box-shadow .2s;
+  }
+  .nl-card:hover{border-color:var(--bronze-soft);box-shadow:0 16px 36px -30px rgba(35,31,28,.35);transform:translateY(-2px)}
+  .nl-card:active{background:#FCFBF8;transform:none}
+  .nl-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .nl-card-date{font-family:var(--serif);font-size:10.5px;letter-spacing:.2em;color:var(--bronze-soft);white-space:nowrap}
+  .cat-badge{
+    display:inline-block;font-size:10px;letter-spacing:.12em;line-height:1.4;
+    padding:3px 9px;border-radius:2px;border:1px solid var(--line);color:var(--bronze);background:#FCFBF8;
+    white-space:nowrap;
+  }
+  .cat-badge.c-research{color:var(--sage);border-color:#C9D1BC;background:var(--sage-bg)}
+  .cat-badge.c-trend{color:var(--bronze);border-color:#D9CBB7;background:#F7F1E8}
+  .cat-badge.c-guide{color:var(--espresso-soft);border-color:var(--line);background:var(--stone-soft)}
+  .cat-badge.c-safety{color:var(--warn);border-color:#E0BFAF;background:#FAEFE9}
+  .nl-card-title{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    margin:12px 0 0;font-family:var(--serif);font-size:17px;font-weight:500;line-height:1.48;
+    letter-spacing:.01em;color:var(--espresso);word-break:keep-all;
+  }
+  .nl-card-prev{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    margin:8px 0 16px;font-size:12.5px;line-height:1.8;color:var(--muted);word-break:keep-all;letter-spacing:-.003em;
+  }
+  .nl-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line-soft)}
+  .nl-card-tags{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+  .nl-oil-tag{
+    border:1px solid #C9D1BC;background:var(--sage-bg);color:var(--sage);
+    border-radius:999px;padding:3px 9px;font-size:10.5px;letter-spacing:.02em;line-height:1.5;white-space:nowrap;
+  }
+  .nl-card-more{flex:0 0 auto;font-family:var(--serif);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);white-space:nowrap}
+  .nl-state{margin:8px 0 0;padding:26px 2px;font-size:12.5px;line-height:1.8;color:var(--bronze-soft);letter-spacing:.02em;text-align:center;word-break:keep-all}
+  .nl-notice{
+    margin:26px 0 0;border:1px solid var(--line);border-left:3px solid var(--bronze);
+    background:var(--stone-soft);border-radius:2px;padding:13px 15px 12px;
+  }
+  .nl-notice-k{margin:0 0 5px;font-family:var(--serif);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze)}
+  .nl-notice-t{margin:0;font-size:11px;line-height:1.8;color:var(--espresso-soft);word-break:keep-all}
+
+  /* ---------- inline article reader modal ---------- */
+  .nl-modal{
+    position:fixed;inset:0;z-index:120;background:rgba(27,23,20,.74);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;
+    padding:20px 12px calc(20px + env(safe-area-inset-bottom));
+  }
+  .nl-panel{
+    width:100%;max-width:680px;max-height:88vh;max-height:88dvh;
+    background:var(--alabaster);border:1px solid var(--line);border-radius:2px;
+    box-shadow:0 40px 90px -36px rgba(0,0,0,.7);
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .nl-panel-top{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 14px 11px 20px;border-bottom:1px solid var(--line-soft);background:var(--alabaster);
+  }
+  .nl-panel-k{font-family:var(--serif);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze)}
+  .nl-close{
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;
+    color:var(--bronze);font-size:12px;line-height:1;padding:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .nl-close:hover{border-color:var(--bronze);color:var(--espresso)}
+  .nl-reader-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 20px 22px;background:var(--alabaster)}
+  @media (min-width:720px){.nl-reader-body{padding:28px 32px 26px}}
+  .nl-r-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .nl-r-date{font-family:var(--serif);font-size:10.5px;letter-spacing:.2em;color:var(--bronze-soft)}
+  .nl-r-title{margin:14px 0 0;font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.44;letter-spacing:.01em;color:var(--espresso);word-break:keep-all}
+  @media (min-width:720px){.nl-r-title{font-size:26px}}
+  .nl-r-source{
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;
+    margin:16px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line-soft);
+    font-size:11px;line-height:1.6;color:var(--muted);
+  }
+  .nl-src-k{font-family:var(--serif);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-soft)}
+  .nl-src-name{flex:1 1 auto;min-width:0;word-break:break-word}
+  .nl-src-link{flex:0 0 auto;font-size:11px;font-weight:500;letter-spacing:.03em;color:var(--bronze);text-decoration:none;border-bottom:1px solid var(--bronze-soft);padding-bottom:1px;white-space:nowrap}
+  .nl-src-link:hover{color:var(--espresso);border-bottom-color:var(--espresso)}
+  .nl-r-summary{margin:16px 0 0;font-size:13.5px;line-height:1.92;color:var(--espresso-soft);word-break:keep-all}
+  .nl-r-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 0}
+  .nl-tag-k{font-family:var(--serif);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-soft);margin-right:2px}
+  .nl-compare{margin:16px 0 0;padding:14px 15px 13px;border:1px solid var(--line);border-radius:2px;background:#FCFBF8}
+  .nl-compare-k{margin:0 0 6px;font-family:var(--serif);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+  .nl-compare-t{margin:0;font-size:12.5px;line-height:1.86;color:var(--espresso-soft);word-break:keep-all}
+  .nl-r-cta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+  .nl-cta-btn{flex:1 1 auto;text-align:center;text-decoration:none;border-radius:2px;background:var(--espresso);color:var(--alabaster);border:1px solid var(--espresso);padding:13px 16px;font-size:11.5px;font-weight:500;letter-spacing:.05em;line-height:1.5}
+  .nl-cta-btn:hover{opacity:.88}
+  .nl-cta-ghost{flex:0 0 auto;text-align:center;text-decoration:none;border-radius:2px;background:transparent;color:var(--bronze);border:1px solid var(--line);padding:13px 16px;font-size:11.5px;font-weight:400;letter-spacing:.05em;line-height:1.5}
+  .nl-cta-ghost:hover{border-color:var(--bronze-soft)}
+  .nl-reader-nav{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);
+    background:var(--stone-soft);
+  }
+  .nl-nav-btn{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:2px;
+    padding:9px 14px;font-size:11.5px;letter-spacing:.03em;color:var(--espresso-soft);line-height:1.4;
+    transition:border-color .18s,color .18s,opacity .18s;
+  }
+  .nl-nav-btn:hover:not(:disabled){border-color:var(--bronze-soft);color:var(--bronze)}
+  .nl-nav-btn:disabled{opacity:.35;cursor:default}
+  .nl-count{font-family:var(--serif);font-size:10.5px;letter-spacing:.2em;color:var(--bronze);white-space:nowrap}
+
   /* ---------- footer ---------- */
   .site-foot{border-top:1px solid var(--line);margin-top:52px;background:var(--stone-soft)}
   .foot-in{max-width:1080px;margin:0 auto;padding:44px 22px calc(44px + env(safe-area-inset-bottom));text-align:center}
@@ -432,7 +560,7 @@
       <a href="#gift">기프트</a>
       <a href="#goods">판매제품</a>
       <a href="#oils">34종 오일</a>
-      <a href="../news/">소식지</a>
+      <a href="#news">소식지</a>
       <a href="../journal/">매거진</a>
       <a class="nav-cta" href="../?v=15">주문하기</a>
     </nav>
@@ -774,16 +902,28 @@
     </a>
   </section>
 
-  <!-- ================= NEWS BAND ================= -->
-  <section class="journal-band" aria-label="오일 소식지 · 자료실">
-    <a class="jb-link" href="../news/">
-      <img src="../journal/img/note.jpg" alt="아이보리 린넨 위에 놓인 앰버 드롭퍼 병과 말린 라벤더·로즈메리" width="900" height="506" loading="lazy" decoding="async">
-      <span class="jb-text">
-        <span class="jb-k">Dear Me Oil Newsletter · 자료실</span>
-        <span class="jb-t">오늘의 오일 연구와 기사,<br>34종 오일과 비교해 읽기</span>
-        <span class="jb-more">오일 소식지 · 자료실 보기 →</span>
-      </span>
-    </a>
+  <!-- ================= NEWS: 오일 소식지 · 자료실 (인라인) ================= -->
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="sec-label"><span>Newsletter</span><i></i><span>오일 소식지 · 자료실</span></div>
+    <h2 class="sec-title" id="newsTitle">오늘의 오일 소식지 · 자료실</h2>
+    <p class="sec-sub">국내외 공개 기사와 학술 연구를 참고용으로 정리한 소식지입니다. 기사를 누르면 이 페이지 위에서 바로 읽고, 이전 글 · 다음 글로 이어서 볼 수 있습니다.</p>
+
+    <div class="nl-tools">
+      <div class="nl-tabs" id="nlTabs" role="group" aria-label="주제 필터"></div>
+      <div class="nl-meta-row">
+        <p class="nl-meta" id="nlMeta" aria-live="polite">소식을 불러오는 중…</p>
+        <a class="nl-all" href="../news/">전체 자료실 열기 ↗</a>
+      </div>
+    </div>
+
+    <div class="nl-cards" id="nlCards"></div>
+    <p class="nl-state" id="nlState">소식을 불러오는 중…</p>
+    <noscript><p class="nl-state">기사 목록을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
+
+    <div class="nl-notice">
+      <p class="nl-notice-k">Information Notice</p>
+      <p class="nl-notice-t">본 자료실은 국내외 공개 기사 및 학술 연구를 참고용으로 정리한 정보이며, 질병의 진단·치료·예방 등 의학적 효능을 보증하지 않습니다. 에센셜오일은 화장품·방향용 등 용도에 맞게 희석·패치 테스트 후 사용하세요.</p>
+    </div>
   </section>
 
 </main>
@@ -805,7 +945,7 @@
       <a href="../?v=15&amp;type=lat1">LAT 1종 주문</a>
       <a href="../?v=15&amp;type=goods">판매제품 주문</a>
       <a href="../journal/">브랜드 매거진</a>
-      <a href="../news/">오일 소식지</a>
+      <a href="#news">오일 소식지</a>
     </nav>
 
     <p class="foot-note">가격·재고·주문 가능 여부 등 모든 문의는 카카오톡 채널 <b>디어미 연구소</b>로 주세요.</p>
@@ -820,6 +960,22 @@
     <img id="lbImg" alt="">
     <figcaption id="lbCap"></figcaption>
   </figure>
+</div>
+
+<!-- ================= INLINE ARTICLE READER ================= -->
+<div class="nl-modal" id="nlModal" hidden role="dialog" aria-modal="true" aria-labelledby="nlReaderTitle">
+  <div class="nl-panel" role="document">
+    <div class="nl-panel-top">
+      <span class="nl-panel-k">Dear Me · Oil Newsletter</span>
+      <button type="button" class="nl-close" id="nlClose" aria-label="글 닫기">✕</button>
+    </div>
+    <div class="nl-reader-body" id="nlReaderBody"></div>
+    <div class="nl-reader-nav">
+      <button type="button" class="nl-nav-btn" id="nlPrev" aria-label="이전 글">← 이전 글</button>
+      <span class="nl-count" id="nlCount" aria-live="polite"></span>
+      <button type="button" class="nl-nav-btn" id="nlNext" aria-label="다음 글">다음 글 →</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1097,6 +1253,188 @@
     document.addEventListener('keydown', function(e){
       if((e.key === 'Escape' || e.keyCode === 27) && !lightbox.hidden) closeLightbox();
     });
+  }
+
+  /* ===== 4. 오일 소식지 · 자료실 (인라인 리더) ===== */
+  var NL_CATS = ['전체','연구 노트','트렌드·기사','향·활용 가이드','안전·주의'];
+  var NL_CAT_CLASS = {
+    '연구 노트':'c-research',
+    '트렌드·기사':'c-trend',
+    '향·활용 가이드':'c-guide',
+    '안전·주의':'c-safety'
+  };
+  var NL_CTA = {
+    '7set': { href:'../?v=15&type=7set', label:'엔라이팅 7종 세트 주문하기 →' },
+    'lat1': { href:'../?v=15&type=lat1', label:'LAT 1종 오일 주문하기 →' },
+    'goods':{ href:'../?v=15&type=goods', label:'판매제품·단품 오일 주문하기 →' }
+  };
+  var nlTabs = $('nlTabs'), nlCards = $('nlCards'), nlMeta = $('nlMeta'), nlState = $('nlState');
+  var nlModal = $('nlModal'), nlReaderBody = $('nlReaderBody'), nlClose = $('nlClose');
+  var nlPrev = $('nlPrev'), nlNext = $('nlNext'), nlCount = $('nlCount');
+
+  if(nlTabs && nlCards && nlModal){
+    var nlArticles = [];
+    var nlShown = [];
+    var nlCat = '전체';
+    var nlIndex = -1;
+    var nlLastFocus = null;
+    var nlUpdated = '';
+
+    function nlDot(iso){ return String(iso || '').replace(/-/g, '.'); }
+    function nlSafeUrl(u){
+      u = String(u || '');
+      if(/^https?:\/\//i.test(u)) return u;
+      if(/^\.\.\//.test(u)) return u;
+      return '';
+    }
+    function nlBadge(cat){ return '<span class="cat-badge ' + (NL_CAT_CLASS[cat] || '') + '">' + esc(cat) + '</span>'; }
+    function nlTags(list){
+      return (list || []).map(function(o){ return '<span class="nl-oil-tag">' + esc(o) + '</span>'; }).join('');
+    }
+
+    function nlBuildTabs(){
+      nlTabs.innerHTML = '';
+      NL_CATS.forEach(function(cat){
+        var count = cat === '전체' ? nlArticles.length : nlArticles.filter(function(a){ return a.category === cat; }).length;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-cat', cat);
+        b.setAttribute('aria-pressed', cat === nlCat ? 'true' : 'false');
+        if(cat === nlCat) b.className = 'on';
+        b.innerHTML = esc(cat) + '<i>' + count + '</i>';
+        nlTabs.appendChild(b);
+      });
+    }
+
+    function nlCardHTML(a, i){
+      return '' +
+        '<button type="button" class="nl-card" data-idx="' + i + '" aria-label="' + esc(a.title) + ' 읽기">' +
+          '<span class="nl-card-top">' + nlBadge(a.category) + '<time class="nl-card-date" datetime="' + esc(a.date) + '">' + esc(nlDot(a.date)) + '</time></span>' +
+          '<span class="nl-card-title">' + esc(a.title) + '</span>' +
+          '<span class="nl-card-prev">' + esc(a.summary) + '</span>' +
+          '<span class="nl-card-foot">' +
+            '<span class="nl-card-tags">' + nlTags(a.matched_oils) + '</span>' +
+            '<span class="nl-card-more">읽기 →</span>' +
+          '</span>' +
+        '</button>';
+    }
+
+    function nlApply(){
+      nlShown = nlArticles.filter(function(a){ return nlCat === '전체' || a.category === nlCat; });
+      nlCards.innerHTML = nlShown.map(nlCardHTML).join('');
+      nlCards.hidden = nlShown.length === 0;
+      if(!nlShown.length){
+        nlState.hidden = false;
+        nlState.textContent = '이 주제의 소식이 아직 없어요. 다른 주제를 골라 보세요.';
+      } else {
+        nlState.hidden = true;
+      }
+      nlMeta.textContent = (nlCat === '전체' ? '전체' : nlCat) + ' ' + nlShown.length + '건' + (nlUpdated ? ' · Vol. ' + nlDot(nlUpdated) : '');
+    }
+
+    function nlFill(){
+      var a = nlShown[nlIndex];
+      if(!a) return;
+      var cta = NL_CTA[a.cta_type] || NL_CTA['7set'];
+      var href = nlSafeUrl(a.source_url);
+      nlReaderBody.innerHTML = '' +
+        '<div class="nl-r-head">' + nlBadge(a.category) + '<time class="nl-r-date" datetime="' + esc(a.date) + '">' + esc(nlDot(a.date)) + '</time></div>' +
+        '<h3 class="nl-r-title" id="nlReaderTitle">' + esc(a.title) + '</h3>' +
+        '<div class="nl-r-source">' +
+          '<span class="nl-src-k">Source</span>' +
+          '<span class="nl-src-name">' + esc(a.source_name) + (a.source_date ? ' · ' + esc(nlDot(a.source_date)) : '') + '</span>' +
+          (href ? '<a class="nl-src-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>' : '') +
+        '</div>' +
+        '<p class="nl-r-summary">' + esc(a.summary) + '</p>' +
+        '<div class="nl-r-tags"><span class="nl-tag-k">Matching Oils</span>' + nlTags(a.matched_oils) + '</div>' +
+        '<div class="nl-compare">' +
+          '<p class="nl-compare-k">디어미 오일과 비교 · 활용 포인트</p>' +
+          '<p class="nl-compare-t">' + esc(a.comparison_note) + '</p>' +
+        '</div>' +
+        '<div class="nl-r-cta">' +
+          '<a class="nl-cta-btn" href="' + esc(cta.href) + '">' + esc(cta.label) + '</a>' +
+          '<a class="nl-cta-ghost" href="https://pf.kakao.com/_QcHWX" target="_blank" rel="noopener">카톡 문의</a>' +
+        '</div>';
+      nlCount.textContent = (nlIndex + 1) + ' / ' + nlShown.length;
+      nlPrev.disabled = nlIndex <= 0;
+      nlNext.disabled = nlIndex >= nlShown.length - 1;
+      nlReaderBody.scrollTop = 0;
+    }
+
+    function nlOpenReader(i){
+      if(i < 0 || i >= nlShown.length) return;
+      nlIndex = i;
+      nlFill();
+      if(nlModal.hidden){
+        nlLastFocus = document.activeElement;
+        nlModal.hidden = false;
+        document.body.classList.add('nl-open');
+        try{ nlClose.focus(); }catch(e){}
+      }
+    }
+    function nlCloseReader(){
+      if(nlModal.hidden) return;
+      nlModal.hidden = true;
+      document.body.classList.remove('nl-open');
+      nlIndex = -1;
+      if(nlLastFocus && nlLastFocus.focus){ try{ nlLastFocus.focus(); }catch(e){} }
+    }
+    function nlStep(delta){
+      if(nlModal.hidden) return;
+      var next = nlIndex + delta;
+      if(next < 0 || next >= nlShown.length) return;
+      nlIndex = next;
+      nlFill();
+      nlReaderBody.scrollTop = 0;
+    }
+
+    nlTabs.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('button[data-cat]') : null;
+      if(!btn) return;
+      nlCat = btn.getAttribute('data-cat');
+      Array.prototype.forEach.call(nlTabs.children, function(c){
+        var on = c.getAttribute('data-cat') === nlCat;
+        c.className = on ? 'on' : '';
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      nlApply();
+    });
+
+    nlCards.addEventListener('click', function(e){
+      var card = e.target.closest ? e.target.closest('.nl-card') : null;
+      if(!card) return;
+      var idx = parseInt(card.getAttribute('data-idx'), 10);
+      if(!isNaN(idx)) nlOpenReader(idx);
+    });
+    nlClose.addEventListener('click', nlCloseReader);
+    nlPrev.addEventListener('click', function(){ nlStep(-1); });
+    nlNext.addEventListener('click', function(){ nlStep(1); });
+    nlModal.addEventListener('click', function(e){
+      if(e.target === nlModal) nlCloseReader();
+    });
+    document.addEventListener('keydown', function(e){
+      if(nlModal.hidden) return;
+      if(e.key === 'Escape' || e.keyCode === 27){ nlCloseReader(); }
+      else if(e.key === 'ArrowLeft'){ nlStep(-1); }
+      else if(e.key === 'ArrowRight'){ nlStep(1); }
+    });
+
+    fetch('../news/articles.json', { cache:'no-cache' })
+      .then(function(res){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data){
+        nlArticles = (data && Array.isArray(data.articles)) ? data.articles : [];
+        nlUpdated = (data && data.updated_at) ? data.updated_at : '';
+        nlBuildTabs();
+        nlApply();
+      })
+      .catch(function(){
+        nlState.hidden = false;
+        nlState.textContent = '소식 자료를 불러오지 못했어요. 잠시 후 다시 열어 보거나 카카오톡 채널 디어미 연구소로 문의해 주세요.';
+        nlMeta.textContent = '소식을 불러오지 못했어요';
+      });
   }
 })();
 </script>

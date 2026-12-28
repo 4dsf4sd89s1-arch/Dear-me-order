@@ -677,6 +677,49 @@
   .cmp-card dt{font-family:var(--serif);font-size:9.5px;letter-spacing:.1em;color:var(--bronze);padding-top:2px}
   .cmp-card dd{margin:0;font-size:12px;line-height:1.75;color:var(--espresso-soft);word-break:keep-all}
   .cmp-note{margin:16px 0 0;font-size:11px;line-height:1.8;color:var(--bronze-soft);word-break:keep-all}
+  /* oil compare — at-a-glance summary, pros & cautions, visual meters */
+  .cmp-sec-k{margin:0 0 10px;font-family:var(--serif);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+  .cmp-summary{margin:0 0 12px;padding:14px 15px 13px;border:1px solid var(--line);border-radius:2px;background:#FCFBF8}
+  .cmp-picks{display:grid;grid-template-columns:1fr;gap:8px}
+  @media (min-width:720px){.cmp-picks{grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))}}
+  .cmp-pick{min-width:0;padding:9px 12px 10px;border:1px solid var(--line-soft);border-radius:2px;background:var(--paper)}
+  .cmp-pick-n{display:block;font-family:var(--serif);font-size:14px;font-weight:500;line-height:1.4;color:var(--espresso);word-break:keep-all}
+  .cmp-pick-n::before{content:"→ ";font-family:var(--sans);font-size:11px;color:var(--bronze)}
+  .cmp-pick-k{display:block;margin-top:3px;font-size:9px;letter-spacing:.12em;font-weight:500;color:var(--sage)}
+  .cmp-pick-t{margin:2px 0 0;font-size:11.5px;line-height:1.65;color:var(--espresso-soft);word-break:keep-all}
+  .cmp-diffs{margin:12px 0 0;padding:11px 0 0;border-top:1px dashed var(--line);list-style:none}
+  .cmp-diffs li{display:grid;grid-template-columns:46px 1fr;gap:8px;font-size:11.5px;line-height:1.7;color:var(--espresso-soft);word-break:keep-all}
+  .cmp-diffs li + li{margin-top:4px}
+  .cmp-diff-k{align-self:start;margin-top:2px;font-family:var(--serif);font-size:9.5px;letter-spacing:.04em;line-height:1.5;color:var(--bronze);border:1px solid var(--line);border-radius:2px;text-align:center;background:var(--paper)}
+  .cmp-metrics{margin:0 0 16px;padding:14px 15px 13px;border:1px solid var(--line);border-radius:2px;background:var(--paper)}
+  .cmp-mrows{display:grid;gap:12px}
+  .cmp-mrow{display:grid;gap:6px}
+  .cmp-mhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .cmp-mlab{font-family:var(--serif);font-size:11px;letter-spacing:.06em;color:var(--espresso)}
+  .cmp-mhint{font-size:9.5px;letter-spacing:.02em;color:var(--bronze-soft);white-space:nowrap}
+  .cmp-mcells{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:8px}
+  .cmp-mcell{display:grid;gap:4px;min-width:0}
+  .cmp-mname{font-size:10.5px;line-height:1.3;color:var(--espresso-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cmp-meter{display:flex;gap:2px}
+  .cmp-meter i{flex:1 1 0;max-width:16px;height:5px;border-radius:1px;background:var(--stone)}
+  .cmp-meter-weight i.on{background:var(--bronze)}
+  .cmp-meter-last i.on{background:var(--espresso-soft)}
+  .cmp-meter-fresh i.on{background:var(--sage)}
+  .cmp-rl{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:0;line-height:1.4;font-weight:500;color:var(--espresso);white-space:normal}
+  .cmp-rl-sub{display:block;margin-top:1px;font-size:9px;letter-spacing:.02em;line-height:1.4;color:var(--bronze-soft)}
+  .cmp-pts{margin:0;padding:0;list-style:none}
+  .cmp-pts li{position:relative;padding-left:12px;line-height:1.7}
+  .cmp-pts li + li{margin-top:4px}
+  .cmp-pts li::before{position:absolute;left:0;top:0;font-size:10px;line-height:1.85;font-weight:600}
+  .cmp-pts-pro li::before{content:"✓";color:var(--sage)}
+  .cmp-pts-con li::before{content:"–";left:1px;color:var(--warn)}
+  .cmp-table tbody tr.cmp-row-pro td{background:var(--sage-bg)}
+  .cmp-table tbody tr.cmp-row-con td{background:#F8F2EB}
+  .cmp-card dl div.cmp-dl-pro,.cmp-card dl div.cmp-dl-con{margin:0 -8px;padding:9px 8px;border-bottom:0;border-radius:2px}
+  .cmp-card dl div.cmp-dl-pro{margin-top:8px;background:var(--sage-bg)}
+  .cmp-card dl div.cmp-dl-con{margin-top:4px;background:#F8F2EB}
+  .cmp-card dl div.cmp-dl-con + div{margin-top:4px}
+  .cmp-card dl div.cmp-dl-pro dt,.cmp-card dl div.cmp-dl-con dt{padding-top:1px}
 
   /* ---------- reviews / guestbook (#reviews) ---------- */
   .rv-form-card{margin-top:24px;border:1px solid var(--line);background:var(--paper);border-radius:2px;padding:20px 18px 18px}
@@ -1394,6 +1437,116 @@
     { n:'시나몬',       en:'Cinnamomum zeylanicum',       f:'스파이시', note:'계피 껍질의 달콤한 매운맛. 공간에 포근한 온도를 더합니다.', pair:'클로브 · 만다린' },
     { n:'제라늄',       en:'Pelargonium graveolens',      f:'플로럴',  note:'장미에 잎의 청초함을 더한 향. 균형 잡힌 여성스러운 마무리.', pair:'라벤더 · 베르가못' }
   ];
+
+  /* ===== 34종 오일 장단점 · 향의 결(무게감 w / 잔향 l / 상쾌함 r, 1~5) · 추천 대상 ===== */
+  var OIL_EXTRAS = {
+    '라벤더':       { w:2, l:3, r:3, want:'은은하고 균형 잡힌 꽃향으로 편안한 분위기를 원하는 분',
+                      pros:['많은 오일에 자연스럽게 어울리는 균형 잡힌 꽃향','부담 없이 은은하게 번지는 클래식한 편안함'],
+                      cons:['향이 무난해 한 가지로는 개성이 약하게 느껴질 수 있어요','꽃향이 진하게 느껴지면 1방울부터 시작해 보세요'] },
+    '페퍼민트':     { w:1, l:2, r:5, want:'머리를 맑게 깨우는 강한 청량감을 원하는 분',
+                      pros:['차가운 바람처럼 머리를 맑게 깨우는 청량함','호흡이 트이는 듯한 선명하고 개운한 향'],
+                      cons:['향이 강해 1방울만으로도 충분히 퍼져요','눈 주위와 늦은 밤에는 자극적으로 느껴질 수 있어요'] },
+    '블랙페퍼':     { w:3, l:4, r:2, want:'블렌드에 또렷하고 세련된 포인트를 더하고 싶은 분',
+                      pros:['마른 후추의 알싸함으로 블렌드에 또렷한 포인트를 줘요','다른 향을 무겁지 않게 잡아 주는 세련된 스파이스'],
+                      cons:['후추의 톡 쏘는 향이 호불호를 타요','전체 배합에 1방울 정도만 넣어도 충분히 드러나요'] },
+    '로즈마리':     { w:2, l:3, r:4, want:'집중이 필요할 때 맑고 짙은 허브향을 원하는 분',
+                      pros:['솔잎처럼 짙은 허브로 집중과 리프레시에 어울려요','청량함 속에 은은한 나무 결이 있어 차분하게 느껴져요'],
+                      cons:['향이 진하고 허브 특유의 날카로움이 있어요','자극적으로 느껴지면 양을 줄이고 희석해 주세요'] },
+    '로즈우드':     { w:2, l:3, r:2, want:'장미처럼 화사하면서 부드러운 가벼운 목향을 원하는 분',
+                      pros:['장미처럼 화사하면서도 부드러운 목향','우디 가운데 가장 가볍고 관능적이라 블렌드를 매끄럽게 해요'],
+                      cons:['우디치고는 잔향이 짧은 편이에요','원목에 따라 향의 결이 조금씩 다르게 느껴질 수 있어요'] },
+    '패출리':       { w:5, l:5, r:1, want:'흙을 닮은 깊고 무거운 잔향으로 중심을 잡고 싶은 분',
+                      pros:['흙과 이끼를 닮은 깊은 목향으로 블렌드를 단단히 받쳐요','소량만으로도 오래 남는 강한 잔향'],
+                      cons:['향이 매우 묵직하고 호불호가 크게 갈려요','많이 넣으면 다른 향을 덮어 버려 소량이 중요해요'] },
+    '클라리세이지': { w:2, l:3, r:3, want:'달콤하고 포근한 건초 같은 허브향을 원하는 분',
+                      pros:['달콤한 건초와 잎의 경계처럼 부드럽고 포근한 허브','라벤더·베르가못과 잘 어울려 기분을 편안하게 해요'],
+                      cons:['은은해서 향의 존재감이 다소 약하게 느껴질 수 있어요','달콤한 건초향이 부담스럽게 느껴질 수 있어요'] },
+    '바질':         { w:2, l:2, r:4, want:'생생한 잎의 향으로 기분을 가볍게 깨우고 싶은 분',
+                      pros:['생생한 잎의 향으로 무거워진 기분을 가볍게 깨워요','허브 가운데 신선하고 이국적인 매력'],
+                      cons:['향이 의외로 진해 소량만으로도 뚜렷해요','요리 속 바질을 연상시키는 향이라 호불호가 있어요'] },
+    '티트리':       { w:3, l:4, r:4, want:'공간을 깨끗하게 정리하는 강한 잎향을 원하는 분',
+                      pros:['강한 잎의 향으로 공간을 깨끗하게 정리하는 느낌','상쾌함이 오래 남아 환기·청소 후에 잘 어울려요'],
+                      cons:['약 같은 잎향이 강해 호불호가 뚜렷해요','피부에 닿을 때는 반드시 희석하고 패치 테스트해 주세요'] },
+    '유칼립투스':   { w:2, l:3, r:5, want:'숲속 공기처럼 시원하게 트이는 향을 원하는 분',
+                      pros:['숲속의 맑은 공기처럼 넓고 시원하게 트이는 향','환기와 호흡 케어에 잘 어울리는 청량함'],
+                      cons:['강한 청량감이 자극적으로 느껴질 수 있어요','어린아이 손이 닿지 않는 곳에 두고 소량만 써 주세요'] },
+    '그레이프프루트': { w:1, l:2, r:5, want:'상큼한 과즙과 씁쓸한 껍질이 어우러진 리프레시를 원하는 분',
+                      pros:['씁쓸한 껍질과 달콤한 과즙이 균형 잡힌 리프레시','상큼하면서도 단맛이 있어 기분 전환에 좋아요'],
+                      cons:['탑노트라 향이 빠르게 잦아들어요','피부에 바른 직후에는 자외선 노출을 피해 주세요'] },
+    '베르가못':     { w:1, l:2, r:4, want:'얼그레이처럼 우아한 시트러스로 블렌드를 매끄럽게 잇고 싶은 분',
+                      pros:['얼그레이 홍차 같은 우아하고 매끄러운 시트러스','어떤 향과도 부드럽게 이어 주는 조율사 같은 향'],
+                      cons:['향이 빨리 날아가는 편이에요','광독성 주의 — 피부에 바른 뒤 햇빛 노출을 피하고 저녁·공간용으로 쓰기 좋아요'] },
+    '시더우드':     { w:4, l:4, r:2, want:'건조하고 깨끗한 목재향으로 차분하게 중심을 잡고 싶은 분',
+                      pros:['마른 목재의 건조하고 깨끗한 향으로 블렌드를 단단히 잡아요','차분하면서도 무겁지 않은 클래식한 우디'],
+                      cons:['목재향이 다소 건조하고 딱딱하게 느껴질 수 있어요','탑노트가 약해 단독으로는 단조롭게 느껴질 수 있어요'] },
+    '사이프러스':   { w:3, l:3, r:3, want:'편백 숲처럼 맑고 고요한 목향을 원하는 분',
+                      pros:['편백 숲을 닮은 맑고 깨끗한 목향','공간을 정돈하고 고요하게 만드는 산뜻한 우디'],
+                      cons:['향의 개성이 은은해 기대보다 약하게 느껴질 수 있어요','목향에 따라 차갑게 느껴질 수 있어요'] },
+    '레몬':         { w:1, l:2, r:5, want:'가장 밝고 산뜻한 첫인상을 원하는 분',
+                      pros:['가장 직관적이고 밝은 시트러스로 무거운 공기를 쓸어내요','누구나 좋아하는 깔끔한 첫인상'],
+                      cons:['향이 빠르게 날아가는 탑노트예요','피부에 바른 뒤 자외선 노출을 피하고, 오래 보관한 오일은 산화를 주의해 주세요'] },
+    '카모마일저먼': { w:2, l:3, r:3, want:'사과처럼 달콤한 꽃향으로 마음을 부드럽게 감싸고 싶은 분',
+                      pros:['사과처럼 달콤한 꽃향으로 마음을 부드럽게 감싸요','예민해진 순간에 잘 어울리는 다정한 향'],
+                      cons:['달콤한 꽃향이 진하게 느껴질 수 있어요','농도에 따라 약한 약초향이 섞여 호불호가 있어요'] },
+    '만다린':       { w:1, l:2, r:4, want:'다정하고 포근한 귤 같은 시트러스를 원하는 분',
+                      pros:['다정한 귤의 달콤함으로 긴장을 풀어 주는 시트러스','포근함이 있어 가족이 있는 공간에 잘 어울려요'],
+                      cons:['향이 오래 머물지 않아 자주 보충이 필요해요','피부에 바른 뒤에는 자외선 노출을 피해 주세요'] },
+    '스피어민트':   { w:1, l:2, r:4, want:'부드럽고 달콤한 민트의 편안한 청량함을 원하는 분',
+                      pros:['페퍼민트보다 부드럽고 달콤한 편안한 청량함','만다린·라벤더와 어울려 부담 없이 산뜻해요'],
+                      cons:['청량감이 은은해 강한 민트를 기대하면 약하게 느껴져요','향이 빨리 날아가는 편이에요'] },
+    '클로브':       { w:4, l:5, r:1, want:'아주 소량으로 깊고 포근한 온기를 더하고 싶은 분',
+                      pros:['정향의 강한 온기로 겨울 같은 포근함을 더해요','아주 소량으로도 깊이와 잔향을 남겨요'],
+                      cons:['향이 매우 강해 많으면 전체를 지배해요','피부에 닿으면 따가울 수 있어 반드시 희석하고 소량만 써 주세요'] },
+    '로즈 앱솔루트': { w:4, l:5, r:1, want:'짙고 관능적인 장미의 깊이를 소량으로 더하고 싶은 분',
+                      pros:['짙고 관능적인 장미의 정수로 블렌드에 깊이를 더해요','소량으로도 우아한 꽃향의 중심을 완성해요'],
+                      cons:['향이 짙고 진해 많이 넣으면 무거워져요','점도가 있어 한 방울씩 천천히 떨어뜨려야 해요'] },
+    '진저':         { w:3, l:3, r:2, want:'생강처럼 따뜻하고 맑은 온기를 원하는 분',
+                      pros:['생강의 따뜻하고 맑은 온기로 겨울을 녹여요','레몬·시나몬과 어울려 따뜻한 스파이스 블렌드를 이뤄요'],
+                      cons:['생강 특유의 알싸함이 호불호를 타요','피부에 바를 때는 반드시 희석해 주세요'] },
+    '마조람':       { w:2, l:3, r:2, want:'따뜻하고 포근한 허브향으로 저녁을 편안하게 마무리하고 싶은 분',
+                      pros:['따뜻한 허브와 스파이스의 중간으로 부드러운 이완감','저녁에 긴장을 내려놓기 좋은 포근한 향'],
+                      cons:['향이 은은해 존재감이 약하게 느껴질 수 있어요','달콤한 약초향이 호불호를 타요'] },
+    '주니퍼베리':   { w:2, l:3, r:3, want:'열매 껍질의 톡 쏘는 청정함을 원하는 분',
+                      pros:['열매 껍질의 톡 쏘는 청정함으로 공간을 개운하게 정리해요','숲속 소나무를 닮은 맑은 에너지'],
+                      cons:['진을 연상시키는 향이라 호불호가 있어요','휘발성이 있어 향이 빠르게 사라질 수 있어요'] },
+    '레몬그라스':   { w:2, l:3, r:4, want:'풀 같은 푸름이 밝게 퍼지는 향으로 기분을 끌어올리고 싶은 분',
+                      pros:['레몬보다 풀 같은 푸름이 밝게 퍼져 기분을 끌어올려요','시트러스보다 조금 더 오래 남는 중간 노트'],
+                      cons:['풀 같은 시트러스가 호불호를 탈 수 있어요','피부에 바를 때는 희석하고 소량만 사용해 주세요'] },
+    '프랑킨센스':   { w:4, l:5, r:2, want:'수지의 맑은 연기처럼 깊고 오래가는 고요한 잔향을 원하는 분',
+                      pros:['수지의 맑은 연기처럼 호흡을 고르고 명상으로 이끄는 향','시간이 지날수록 깊어지는 고요한 잔향'],
+                      cons:['향이 묵직하고 진해 가볍게 느껴지길 바라면 무겁게 다가올 수 있어요','점도가 있어 한 방울씩 천천히 떨어뜨려 주세요'] },
+    '샌달우드':     { w:4, l:5, r:3, want:'크리미한 목재의 온기로 오래 남는 차분한 잔향을 원하는 분',
+                      pros:['크리미한 목재의 온기로 어떤 향이든 감싸는 베이스','잔향이 길고 부드러워 단독으로도 여유로워요'],
+                      cons:['향이 묵직하고 달콤한 목향이라 무겁게 느껴질 수 있어요','탑노트가 약해 단독으로는 밋밋하게 느껴질 수 있어요'] },
+    '자스민':       { w:4, l:4, r:2, want:'달콤하고 관능적인 꽃향으로 분위기의 온도를 올리고 싶은 분',
+                      pros:['밤에 피어나는 달콤한 열기로 감정의 온도를 올려요','관능적이고 풍성한 꽃향으로 블렌드의 주인공이 돼요'],
+                      cons:['달콤하고 진한 꽃향이 강해 호불호가 갈려요','많이 넣으면 무거워져 소량이 포인트예요'] },
+    '미르':         { w:5, l:5, r:1, want:'쌉싸름한 수지의 가장 깊은 바닥을 원하는 분',
+                      pros:['짙고 쌉싸름한 수지로 블렌드의 가장 깊은 바닥을 만들어요','오래 남는 묵직한 잔향으로 중심을 잡아요'],
+                      cons:['쌉싸름하고 약재 같은 향이 매우 강해 호불호가 커요','점도가 높아 한 방울씩 천천히, 반드시 희석해 주세요'] },
+    '메이창':       { w:1, l:3, r:5, want:'레몬그라스처럼 밝으면서 꽃과 나무가 더해진 부드러운 향을 원하는 분',
+                      pros:['레몬그라스에 꽃과 나무를 더한 밝고 부드러운 향','시트러스처럼 산뜻하면서도 잔향이 조금 더 길어요'],
+                      cons:['향이 가볍게 퍼져 진한 잔향을 기대하면 아쉬울 수 있어요','피부에 바를 때는 희석하고 소량만 사용해 주세요'] },
+    '베티버':       { w:5, l:5, r:1, want:'뿌리 깊은 흙향으로 잔향의 밑을 단단히 받치고 싶은 분',
+                      pros:['뿌리에서 올라오는 깊고 건조한 흙향으로 잔향의 밑을 받쳐요','소량으로도 오래 남아 블렌드를 고정시켜 줘요'],
+                      cons:['흙·이끼 같은 향이 매우 묵직해 호불호가 크게 갈려요','점도가 있어 한 방울씩 천천히 떨어뜨려 주세요'] },
+    '일랑일랑':     { w:4, l:4, r:2, want:'풍성한 꽃잎의 달콤함으로 저녁의 리듬을 낮추고 싶은 분',
+                      pros:['풍성한 꽃잎의 달콤함으로 리듬을 낮춰 주는 저녁 향','관능적이고 풍부해 단독으로도 분위기가 살아요'],
+                      cons:['단 향이 강해 많이 넣으면 어지럽게 느껴질 수 있어요','민감한 분은 소량부터 시작해 보세요'] },
+    '라임':         { w:1, l:1, r:5, want:'톡 쏘는 초록빛 산뜻함으로 아침을 선명하게 열고 싶은 분',
+                      pros:['톡 쏘는 초록빛 산뜻함으로 아침을 선명하게 열어요','짧고 강렬한 임팩트로 기분을 단번에 전환해요'],
+                      cons:['가장 향이 빨리 날아가는 짧은 탑노트예요','광독성 주의 — 피부에 바른 뒤 햇빛 노출을 피해 주세요'] },
+    '시나몬':       { w:4, l:4, r:1, want:'계피의 달콤한 매운맛으로 포근한 온도를 더하고 싶은 분',
+                      pros:['계피 껍질의 달콤한 매운맛으로 공간에 포근한 온기를 더해요','겨울·연말 분위기에 잘 어울리는 따뜻한 향'],
+                      cons:['향이 매우 뜨겁고 강해 소량만 써도 공간을 채워요','피부에는 반드시 희석하고 패치 테스트 후 사용해 주세요'] },
+    '제라늄':       { w:2, l:3, r:3, want:'장미에 잎의 청초함이 더해진 가벼운 플로럴을 원하는 분',
+                      pros:['장미에 잎의 청초함을 더한 균형 잡힌 향','플로럴 가운데 가볍고 산뜻해 데일리로 쓰기 좋아요'],
+                      cons:['잎의 청초한 향이 강해 꽃향만 기대하면 다르게 느껴질 수 있어요','피부에 바를 때는 희석하고 패치 테스트해 주세요'] }
+  };
+  OILS.forEach(function(o){
+    var x = OIL_EXTRAS[o.n];
+    if(x){ o.pros = x.pros; o.cons = x.cons; o.w = x.w; o.l = x.l; o.r = x.r; o.want = x.want; }
+  });
 
   var OIL_MAP = {};
   OILS.forEach(function(o){ OIL_MAP[o.n] = o; });
@@ -2312,34 +2465,102 @@
     cmpGo.disabled = cmpSelected.length < 2;
     cmpGo.textContent = cmpSelected.length < 2 ? '비교하기' : '비교하기 (' + cmpSelected.length + ')';
   }
+  var CMP_METRICS = [
+    { key:'w', short:'무게감', lab:'향의 무게감', hint:'가볍게 ← → 묵직하게', kind:'weight' },
+    { key:'l', short:'잔향',   lab:'잔향 지속력', hint:'짧게 ← → 오래', kind:'last' },
+    { key:'r', short:'상쾌함', lab:'상쾌함',     hint:'차분하게 ← → 산뜻하게', kind:'fresh' }
+  ];
+  function cmpHasBatchim(word){
+    var s = String(word || '');
+    if(!s) return false;
+    var ch = s.charCodeAt(s.length - 1);
+    if(ch >= 0xAC00 && ch <= 0xD7A3) return (ch - 0xAC00) % 28 !== 0;
+    return false;
+  }
+  function cmpJosa(word, withB, noB){ return word + (cmpHasBatchim(word) ? withB : noB); }
+  function cmpMeterHTML(val, kind){
+    var v = parseInt(val, 10);
+    if(!(v >= 1 && v <= 5)) v = 3;
+    var seg = '';
+    for(var i = 1; i <= 5; i++){ seg += '<i' + (i <= v ? ' class="on"' : '') + '></i>'; }
+    return '<span class="cmp-meter cmp-meter-' + kind + '" role="img" aria-label="5점 만점에 ' + v + '점">' + seg + '</span>';
+  }
+  function cmpListHTML(arr, kind){
+    if(!arr || !arr.length) return '';
+    return '<ul class="cmp-pts cmp-pts-' + kind + '">' + arr.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+  }
+  function cmpDiffText(m, hi, lo){
+    if(m.key === 'w') return cmpJosa(hi, '은', '는') + ' 향이 더 묵직하고, ' + cmpJosa(lo, '은', '는') + ' 더 가볍습니다.';
+    if(m.key === 'l') return cmpJosa(hi, '은', '는') + ' 잔향이 더 오래 남고, ' + cmpJosa(lo, '은', '는') + ' 더 빨리 잦아듭니다.';
+    return cmpJosa(hi, '은', '는') + ' 더 산뜻하고, ' + cmpJosa(lo, '은', '는') + ' 더 차분합니다.';
+  }
+  function cmpSummaryHTML(oils){
+    var picks = oils.map(function(o){
+      return '<div class="cmp-pick"><span class="cmp-pick-n">' + esc(o.n) + '</span>' +
+             '<span class="cmp-pick-k">이런 분께</span>' +
+             '<p class="cmp-pick-t">' + esc(o.want || '') + '</p></div>';
+    }).join('');
+    var diffs = CMP_METRICS.map(function(m){
+      var hi = oils[0], lo = oils[0];
+      oils.forEach(function(o){ if(o[m.key] > hi[m.key]) hi = o; if(o[m.key] < lo[m.key]) lo = o; });
+      return { m:m, hi:hi, lo:lo, range: hi[m.key] - lo[m.key] };
+    }).filter(function(x){ return x.range > 0; }).sort(function(a, b){ return b.range - a.range; });
+    var diffHTML = diffs.length ? '<ul class="cmp-diffs">' + diffs.map(function(x){
+      return '<li><span class="cmp-diff-k">' + esc(x.m.short) + '</span><span>' + esc(cmpDiffText(x.m, x.hi.n, x.lo.n)) + '</span></li>';
+    }).join('') + '</ul>' : '';
+    return '<div class="cmp-summary">' +
+      '<p class="cmp-sec-k">한눈에 맞비교 · 이런 분께 추천</p>' +
+      '<div class="cmp-picks" style="--cols:' + oils.length + '">' + picks + '</div>' + diffHTML +
+      '</div>';
+  }
+  function cmpMetricsHTML(oils){
+    return '<div class="cmp-metrics">' +
+      '<p class="cmp-sec-k">한눈에 보는 향의 결</p>' +
+      '<div class="cmp-mrows">' +
+      CMP_METRICS.map(function(m){
+        return '<div class="cmp-mrow">' +
+          '<div class="cmp-mhead"><span class="cmp-mlab">' + esc(m.lab) + '</span><span class="cmp-mhint">' + esc(m.hint) + '</span></div>' +
+          '<div class="cmp-mcells" style="--cols:' + oils.length + '">' +
+          oils.map(function(o){
+            return '<div class="cmp-mcell"><span class="cmp-mname">' + esc(o.n) + '</span>' + cmpMeterHTML(o[m.key], m.kind) + '</div>';
+          }).join('') +
+          '</div></div>';
+      }).join('') +
+      '</div></div>';
+  }
   function cmpRender(){
     var oils = cmpSelected.map(function(n){ return OIL_MAP[n]; }).filter(function(o){ return !!o; });
     if(!oils.length || !cmpBody) return;
     var rows = [
-      ['향 계열', function(o){ return o.f + ' · ' + FAMILIES[o.f].en + ' — ' + FAMILIES[o.f].short; }],
-      ['노트', function(o){ return o.note; }],
-      ['어울리는 케어', function(o){ return FAMILIES[o.f].care; }],
-      ['어울리는 공간', function(o){ return FAMILIES[o.f].space; }],
-      ['페어링', function(o){ return o.pair; }],
-      ['사용 메모', function(o){ return FAM_CAUTION[o.f] || ''; }]
+      { label: '<span class="cmp-rl">👍 장점</span><span class="cmp-rl-sub">잘 맞는 점</span>', cls:'cmp-row-pro', dlCls:'cmp-dl-pro', html: function(o){ return cmpListHTML(o.pros, 'pro'); } },
+      { label: '<span class="cmp-rl">⚠️ 아쉬운 점</span><span class="cmp-rl-sub">유의점</span>', cls:'cmp-row-con', dlCls:'cmp-dl-con', html: function(o){ return cmpListHTML(o.cons, 'con'); } },
+      { label: '향 계열', html: function(o){ return esc(o.f + ' · ' + FAMILIES[o.f].en + ' — ' + FAMILIES[o.f].short); } },
+      { label: '노트', html: function(o){ return esc(o.note); } },
+      { label: '어울리는 케어', html: function(o){ return esc(FAMILIES[o.f].care); } },
+      { label: '어울리는 공간', html: function(o){ return esc(FAMILIES[o.f].space); } },
+      { label: '페어링', html: function(o){ return esc(o.pair); } },
+      { label: '사용 메모', html: function(o){ return esc(FAM_CAUTION[o.f] || ''); } }
     ];
     var thead = '<tr><th scope="col"></th>' + oils.map(function(o){
       return '<th scope="col"><span class="cmp-th-name">' + esc(o.n) + '</span><span class="cmp-th-en">' + esc(o.en) + '</span><span class="cmp-th-fam">' + esc(o.f) + '</span></th>';
     }).join('') + '</tr>';
     var tbody = rows.map(function(r){
-      return '<tr><th scope="row">' + esc(r[0]) + '</th>' + oils.map(function(o){ return '<td>' + esc(r[1](o)) + '</td>'; }).join('') + '</tr>';
+      return '<tr' + (r.cls ? ' class="' + r.cls + '"' : '') + '><th scope="row">' + r.label + '</th>' + oils.map(function(o){ return '<td>' + r.html(o) + '</td>'; }).join('') + '</tr>';
     }).join('');
     var cards = oils.map(function(o){
       var dl = rows.map(function(r){
-        return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1](o)) + '</dd></div>';
+        var tag = r.dlCls ? '<div class="' + r.dlCls + '">' : '<div>';
+        return tag + '<dt>' + r.label + '</dt><dd>' + r.html(o) + '</dd></div>';
       }).join('');
       return '<article class="cmp-card"><div class="cmp-card-head"><span class="cmp-th-name">' + esc(o.n) + '</span><span class="cmp-th-en">' + esc(o.en) + '</span><span class="cmp-th-fam">' + esc(o.f) + '</span></div><dl>' + dl + '</dl></article>';
     }).join('');
     cmpBody.innerHTML =
       '<h3 class="cmp-title" id="cmpTitle">선택한 오일 ' + oils.length + '종 나란히 비교</h3>' +
+      cmpSummaryHTML(oils) +
+      cmpMetricsHTML(oils) +
       '<div class="cmp-desktop"><table class="cmp-table"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table></div>' +
       '<div class="cmp-mobile">' + cards + '</div>' +
-      '<p class="cmp-note">향의 느낌과 활용 메모는 디어미 34종 오일 아카이브의 향 계열 정보를 바탕으로 한 안내예요. 처음 쓰는 오일은 소량으로 패치 테스트해 주세요.</p>';
+      '<p class="cmp-note">👍 장점과 ⚠️ 아쉬운 점은 각 오일의 향 결·사용감을 정리한 안내이며, 의학적 효능을 뜻하지 않아요. 향 계열 정보는 디어미 34종 오일 아카이브를 바탕으로 했어요. 처음 쓰는 오일은 소량으로 패치 테스트해 주세요.</p>';
   }
   function cmpOpenModal(){
     if(cmpSelected.length < 2 || !cmpModal) return;
